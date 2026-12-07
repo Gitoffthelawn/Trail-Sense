@@ -20,6 +20,7 @@ import com.kylecorry.trail_sense.shared.extensions.TrailSenseReactiveFragment
 import com.kylecorry.trail_sense.shared.extensions.usePauseEffect
 import com.kylecorry.trail_sense.shared.extensions.useResumeEffect
 import com.kylecorry.trail_sense.shared.haptics.HapticSubsystem
+import com.kylecorry.trail_sense.shared.permissions.requestNotifications
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.shared.safeRoundToInt
 import com.kylecorry.trail_sense.shared.views.DialSelectView
@@ -27,6 +28,8 @@ import com.kylecorry.trail_sense.shared.views.Slider
 import com.kylecorry.trail_sense.shared.views.TileButton
 import com.kylecorry.trail_sense.tools.flashlight.domain.FlashlightMode
 import com.kylecorry.trail_sense.tools.flashlight.infrastructure.FlashlightSubsystem
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import java.time.Duration
 import java.time.Instant
 
@@ -47,7 +50,12 @@ class FragmentToolFlashlight : TrailSenseReactiveFragment(R.layout.fragment_tool
         val prefs = useService<UserPreferences>()
         val cache = useService<PreferencesSubsystem>().preferences
         val formatter = useService<FormatService>()
-        val modeFlow = useMemo(flashlight) { flashlight.mode.replay().flow }
+        val modeFlow = useMemo(flashlight) {
+            flow {
+                emit(flashlight.getMode())
+                emitAll(flashlight.mode.flow)
+            }
+        }
         val mode = useFlow(modeFlow, state = BackgroundMinimumState.Resumed) ?: flashlight.getMode()
         val hasFlashlight = flashlight.isAvailable()
         val maxBrightness = flashlight.brightnessLevels
@@ -92,7 +100,7 @@ class FragmentToolFlashlight : TrailSenseReactiveFragment(R.layout.fragment_tool
             brightnessSlider.addOnChangeListener { _, value, fromUser ->
                 if (fromUser && flashlight.brightnessLevels > 0) {
                     flashlight.setBrightness(value / flashlight.brightnessLevels.toFloat())
-                    flashlight.set(selectedMode)
+                    setMode(flashlight, selectedMode)
                 }
             }
         }
@@ -132,11 +140,11 @@ class FragmentToolFlashlight : TrailSenseReactiveFragment(R.layout.fragment_tool
                         } else {
                             FlashlightMode.Torch
                         }
-                        flashlight.set(selectedMode)
+                        setMode(flashlight, selectedMode)
                     }
                 } else {
                     selectedMode = option.mode
-                    flashlight.set(selectedMode)
+                    setMode(flashlight, selectedMode)
                 }
             }
         }
@@ -181,7 +189,7 @@ class FragmentToolFlashlight : TrailSenseReactiveFragment(R.layout.fragment_tool
             updateCountdown()
             val timer = CoroutineTimer { updateCountdown() }
             if (mode != FlashlightMode.Off && prefs.flashlight.shouldTimeout) {
-                // Line the timer up to the second so it better reflects the countdown
+                // WHY: Aligning the timer to the second better reflects the countdown
                 val initialDelayMillis = getRemainingTimeout(cache, prefs).toMillis() % 1000
                 timer.interval(1000, initialDelayMillis = initialDelayMillis)
             }
@@ -211,9 +219,18 @@ class FragmentToolFlashlight : TrailSenseReactiveFragment(R.layout.fragment_tool
     fun toggle() {
         val flashlight = FlashlightSubsystem.getInstance(requireContext())
         HapticSubsystem.getInstance(requireContext()).click()
-        flashlight.set(
+        setMode(
+            flashlight,
             if (flashlight.getMode() != FlashlightMode.Off) FlashlightMode.Off else selectedMode
         )
+    }
+
+    private fun setMode(flashlight: FlashlightSubsystem, mode: FlashlightMode) {
+        if (flashlight.getMode() == FlashlightMode.Off && mode != FlashlightMode.Off) {
+            requestNotifications { flashlight.set(mode) }
+        } else {
+            flashlight.set(mode)
+        }
     }
 
     private data class FlashlightOption(

@@ -39,6 +39,14 @@
             app:singleLineTitle="false"
             app:title="@string/pref_night_mode_fullscreen_title" />
 
+        <SwitchPreferenceCompat
+            android:summary="@string/pref_extend_tools_under_status_bar_summary"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="@string/pref_extend_tools_under_status_bar"
+            app:singleLineTitle="false"
+            app:title="@string/pref_extend_tools_under_status_bar_title" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -73,6 +81,14 @@
             app:singleLineTitle="false"
             app:title="@string/default_widget_theme"
             app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:summary="@string/use_app_theme_for_widgets_summary"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="@string/pref_use_app_theme_for_widgets"
+            app:singleLineTitle="false"
+            app:title="@string/use_app_theme_for_widgets" />
 
     </PreferenceCategory>
 </PreferenceScreen>

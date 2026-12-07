@@ -18,26 +18,24 @@ object WidgetHelper {
         theme: WidgetTheme?,
         @LayoutRes layoutId: Int
     ): RemoteViews {
-        if (theme?.themeId != null) {
-            Resources.reloadTheme(context, theme.themeId)
+        val prefs = getAppService<UserPreferences>()
+        val useDynamicColors = !prefs.useAppThemeForWidgets || prefs.useDynamicColors
+        val themeId = if (useDynamicColors) theme?.themeId else theme?.staticThemeId
+        val frameLayoutId = if (useDynamicColors) theme?.layoutId else theme?.staticLayoutId
+
+        if (themeId != null) {
+            Resources.reloadTheme(context, themeId)
         }
 
         val frame =
-            RemoteViews(context.packageName, theme?.layoutId ?: R.layout.widget_theme_in_app)
+            RemoteViews(context.packageName, frameLayoutId ?: R.layout.widget_theme_in_app)
         val child = RemoteViews(context.packageName, layoutId)
         frame.removeAllViews(R.id.widget_frame)
         frame.addView(R.id.widget_frame, child)
         return frame
     }
 
-    /**
-     * Sets the icon of an image view in a widget.
-     *
-     * On some devices, [android.graphics.drawable.Icon.createWithResource] does not reliably
-     * render vector drawables in RemoteViews, leaving the widget icon blank. When the experimental
-     * widget icon compatibility setting is enabled, the drawable is rendered to a bitmap in the app
-     * process instead, which avoids the issue by handing the launcher a fully rasterized image.
-     */
+    // WHY: On some devices Icon.createWithResource doesn't render vector drawables in RemoteViews, so the compatibility setting rasterizes them
     fun setIcon(
         context: Context,
         views: RemoteViews,

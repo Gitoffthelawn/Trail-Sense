@@ -8,6 +8,7 @@ import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.extensions.TrailSenseReactiveFragment
 import com.kylecorry.trail_sense.shared.extensions.useResumeEffect
 import com.kylecorry.trail_sense.shared.extensions.useToolEventListener
+import com.kylecorry.trail_sense.shared.permissions.requestNotifications
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.shared.views.DurationInputView
 import com.kylecorry.trail_sense.shared.views.MaterialSpinnerView
@@ -23,17 +24,14 @@ class FragmentToolWhiteNoise :
     TrailSenseReactiveFragment(R.layout.fragment_tool_white_noise) {
 
     override fun update() {
-        // Views
         val whiteNoiseButtonView = useView<TileButton>(R.id.white_noise_btn)
         val sleepTimerSwitchView = useView<MaterialSwitch>(R.id.sleep_timer_switch)
         val sleepTimerPickerView = useView<DurationInputView>(R.id.sleep_timer_picker)
         val soundSelectorView = useView<MaterialSpinnerView>(R.id.sound_spinner)
 
-        // Services
         val cache = useService<PreferencesSubsystem>().preferences
         val context = useAndroidContext()
 
-        // State
         val soundTypes = useMemo {
             listOf(
                 SleepSound.WhiteNoise to getString(R.string.sleep_sound_white_noise),
@@ -50,7 +48,6 @@ class FragmentToolWhiteNoise :
         val (playbackJustFinished, setPlaybackJustFinished) = useState(false)
         val (isTimerRunning, setIsTimerRunning) = useState(false)
 
-        // Effects
         useEffect(whiteNoiseButtonView, isPlaying) {
             whiteNoiseButtonView.setState(isPlaying)
         }
@@ -95,11 +92,10 @@ class FragmentToolWhiteNoise :
                     WhiteNoiseService.stop(requireContext())
                 } else {
                     val duration = sleepTimerPickerView.duration
-                    WhiteNoiseService.play(
-                        context,
-                        null,
-                        if (sleepTimerSwitchView.isChecked) duration else null
-                    )
+                    val useSleepTimer = sleepTimerSwitchView.isChecked
+                    requestNotifications {
+                        WhiteNoiseService.play(context, null, if (useSleepTimer) duration else null)
+                    }
                 }
             }
         }
@@ -120,7 +116,7 @@ class FragmentToolWhiteNoise :
                 updateCountdown()
 
                 val timer = CoroutineTimer { updateCountdown() }
-                // Line the timer up to the second so the countdown updates in sync with the white noise timer
+                // WHY: Aligned to the second so the countdown updates in sync with the white noise timer
                 val initialDelayMillis = Duration.between(now, stopTime).toMillis() % 1000
                 timer.interval(1000, initialDelayMillis = initialDelayMillis)
                 return@useEffectWithCleanup {
@@ -128,7 +124,7 @@ class FragmentToolWhiteNoise :
                     timer.stop()
                 }
             } else if (isTimerRunning) {
-                // The timer ended while the tool was closed and the finished event was not caught
+                // WHY: The timer may have ended while the tool was closed, so the finished event was missed
                 setIsTimerRunning(false)
                 setPlaybackJustFinished(true)
             }
@@ -147,7 +143,7 @@ class FragmentToolWhiteNoise :
             setIsPlaying(WhiteNoiseService.isRunning)
         }
 
-        // This intentionally clears the timer even when the user stops the playback
+        // WHY: The timer is cleared even when the user stops playback
         useEffect(sleepTimerSwitchView, sleepTimerPickerView, playbackJustFinished) {
             if (playbackJustFinished) {
                 sleepTimerSwitchView.isChecked = false

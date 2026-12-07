@@ -33,7 +33,6 @@ class GuideLoader(private val context: Context) {
         var guideSections = sections.map {
             val section = getSectionDetails(it, chapter)
 
-            // Level 3 headers in content
             val subsections = TextUtils.groupSections(
                 TextUtils.getSections(section.content ?: ""),
                 3,
@@ -51,7 +50,7 @@ class GuideLoader(private val context: Context) {
             )
         }
 
-        // Distribute the keywords from the first section to the rest of the sections (assuming the first section is the overview)
+        // WHY: The first section is assumed to be the overview, so its keywords apply to the rest of the sections
         if (guideSections.firstOrNull()?.title == null) {
             val keywords = guideSections.firstOrNull()?.keywords ?: emptySet()
             guideSections = guideSections.map {
@@ -59,7 +58,6 @@ class GuideLoader(private val context: Context) {
             }
         }
 
-        // Distribute keywords in section
         guideSections = guideSections.map { section ->
             val keywords = section.keywords
             val subsections = section.subsections.map {

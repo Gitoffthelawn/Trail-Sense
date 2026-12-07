@@ -142,7 +142,7 @@ class PathService(
         deletePathContents(path)
     }
 
-    // The backtrack lock must be held
+    // WHY: Callers must hold the backtrack lock
     private fun stopBacktrackingTo(pathId: Long) {
         if (cache.getLong(BACKTRACK_PATH_KEY) == pathId) {
             cache.remove(BACKTRACK_PATH_KEY)
@@ -339,19 +339,19 @@ class PathService(
             return
         }
 
-        if (metadata.duration == null && previous.time == null && point.time != null) {
+        if (metadata.times == null && previous.time == null && point.time != null) {
             updatePathMetadata(path.id)
             return
         }
 
         val distance = metadata.distance.meters().value +
                 previous.coordinate.distanceTo(point.coordinate)
-        val duration = if (metadata.duration != null && point.time != null) {
-            Range(metadata.duration.start, point.time)
+        val duration = if (metadata.times != null && point.time != null) {
+            Range(metadata.times.start, point.time)
         } else {
             null
         }
-        // Using the first point keeps the bounds calculation consistent when at the anti-meridian
+        // WHY: Using the first point keeps the bounds consistent at the anti-meridian
         val first = waypointRepo.getFirstInPath(path.id) ?: previous
         val bounds = Geography.getBounds(
             listOf(

@@ -33,6 +33,7 @@ import com.kylecorry.andromeda.core.tryOrLog
 import com.kylecorry.andromeda.core.tryOrNothing
 import com.kylecorry.andromeda.fragments.AndromedaActivity
 import com.kylecorry.andromeda.fragments.AndromedaFragment
+import com.kylecorry.andromeda.fragments.inBackground
 import com.kylecorry.andromeda.permissions.Permissions
 import com.kylecorry.luna.concurrency.onMain
 import com.kylecorry.trail_sense.R
@@ -48,6 +49,7 @@ import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.commands.ComposedCommand
 import com.kylecorry.trail_sense.shared.extensions.findNavController
 import com.kylecorry.trail_sense.shared.navigation.NavigationUtils.setupWithNavController
+import com.kylecorry.trail_sense.shared.permissions.IsNotificationPermissionRequired
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.shared.views.ErrorBannerView
 import com.kylecorry.trail_sense.shared.volume.VolumeAction
@@ -78,24 +80,16 @@ class MainActivity : AndromedaActivity() {
 
     private val themeProvider = ThemeProvider()
 
-    private val permissions = mutableListOf(
-        Manifest.permission.ACCESS_FINE_LOCATION,
-        Manifest.permission.ACCESS_COARSE_LOCATION
-    )
+    private var statusBarInset = 0
+    var extendsUnderStatusBar = false
+        private set
 
     private var appInitialized = false
     private var isOnboarding = false
 
-    init {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            permissions.add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
-
 
     override fun attachBaseContext(newBase: Context) {
-        // This is needed to prevent old colors from remaining when the theme changes
-        // Dynamic colors are only disabled until onCreate is called since it needs the activity to be created
+        // WHY: Applying the theme before attach clears stale colors after a theme change; dynamic colors need onCreate
         setColorTheme(themeProvider.getColorTheme(), false)
         super.attachBaseContext(newBase)
     }
@@ -115,7 +109,7 @@ class MainActivity : AndromedaActivity() {
 
         if (cache.getBoolean(getString(R.string.pref_onboarding_completed)) != true) {
             startActivity(Intent(this, OnboardingActivity::class.java))
-            // Calling finish() here can crash some devices, so we need to set the flag and finish in onStart()
+            // WHY: Calling finish() here crashes some devices, so it is deferred to onStart()
             isOnboarding = true
             return
         }
@@ -125,7 +119,6 @@ class MainActivity : AndromedaActivity() {
         _binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(_binding?.root)
 
-        // Handle black theme
         if (isBlackTheme) {
             window.decorView.rootView.setBackgroundColor(Color.BLACK)
             binding.bottomNavigation.setBackgroundColor(Color.BLACK)
@@ -154,14 +147,10 @@ class MainActivity : AndromedaActivity() {
         _binding = null
     }
 
-    /**
-     * Update the bottom nav selection based on the current navigation destination
-     */
     private fun updateBottomNavSelection() {
         val currentNavId = navController?.currentDestination?.id
         val tools = Tools.getTools(this)
         val selectedTool = tools.firstOrNull { it.isOpen(currentNavId ?: 0) }
-        // If the tool appears in the bottom nav, select it. Otherwise, select the Tools tab
         val idToSelect = if (selectedTool != null) {
             val isToolPinnedToNav =
                 binding.bottomNavigation.menu.findItem(selectedTool.navAction) != null
@@ -175,6 +164,12 @@ class MainActivity : AndromedaActivity() {
         }
 
         binding.bottomNavigation.menu.findItem(idToSelect)?.isChecked = true
+
+        extendsUnderStatusBar = userPrefs.extendToolsUnderStatusBar &&
+                selectedTool?.extendsUnderStatusBar(currentNavId ?: 0) == true
+        updateStatusBarInset()
+        // WHY: Screens already showing must re-read whether they apply the status bar inset
+        ViewCompat.requestApplyInsets(binding.root)
 
         lastKnownFragment = getFragment()?.javaClass?.simpleName
     }
@@ -211,14 +206,24 @@ class MainActivity : AndromedaActivity() {
             val insets =
                 windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            statusBarInset = insets.top
             v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                topMargin = insets.top
                 leftMargin = insets.left
                 rightMargin = insets.right
-                // Push the bottom navigation below the keyboard
                 bottomMargin = (ime.bottom - binding.bottomNavigation.height).coerceAtLeast(0)
             }
+            updateStatusBarInset()
             windowInsets
+        }
+    }
+
+    private fun updateStatusBarInset() {
+        val binding = _binding ?: return
+        binding.root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            topMargin = if (extendsUnderStatusBar) 0 else statusBarInset
+        }
+        binding.errorBanner.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            topMargin = if (extendsUnderStatusBar) statusBarInset else 0
         }
     }
 
@@ -250,6 +255,13 @@ class MainActivity : AndromedaActivity() {
                 updateBottomNavSelection()
             }
 
+            val permissions = mutableListOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+            if (IsNotificationPermissionRequired().isSatisfiedBy(this)) {
+                permissions.add(Manifest.permission.POST_NOTIFICATIONS)
+            }
             val previousPermissionStatus = permissions.map {
                 Permissions.hasPermission(this, it)
             }
@@ -267,7 +279,7 @@ class MainActivity : AndromedaActivity() {
     override fun onResume() {
         super.onResume()
         isRunning = true
-        updateAllWidgets()
+        inBackground { updateAllWidgets() }
         updateDeviceSurfaceRotation()
         FlashlightSubsystem.getInstance(this).startSystemMonitor()
         PedometerSubsystem.getInstance(this).recalculateState()
@@ -426,7 +438,6 @@ class MainActivity : AndromedaActivity() {
         val fragment = getFragment() as? AndromedaFragment ?: return null
         val tools = Tools.getTools(this)
 
-        // Sort order = High priority active, open tool, normal priority active
 
         val highPriorityAction = tools.flatMap { tool ->
             tool.volumeActions.filter {
@@ -513,18 +524,15 @@ class MainActivity : AndromedaActivity() {
                 false
             }
 
-        // Open the left most item by default (and clear the back stack)
         val initialItem = if (SafeMode.isEnabled()) {
             tools.first { it.id == Tools.SETTINGS }.navAction
         } else {
             binding.bottomNavigation.menu[0].itemId
         }
 
-        // Only initialize the nav graph once
         effect("navGraph") {
             initializeNavGraph(initialItem)
         }
-        // Bind to navigation
         navController?.let { binding.bottomNavigation.setupWithNavController(it, false) }
 
         updateBottomNavSelection()
@@ -575,13 +583,10 @@ class MainActivity : AndromedaActivity() {
         val windowInsetsController = WindowInsetsControllerCompat(window, window.decorView)
 
         if (shouldBeFullscreen) {
-            // Hide system bars (status bar and navigation bar)
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
-            // Set behavior to show bars temporarily when user swipes from edge
             windowInsetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         } else {
-            // Show system bars
             windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
         }
     }

@@ -25,8 +25,6 @@
     <string name="notification_storm_alert_title">புயல் எச்சரிக்கை</string>
     <string name="weather_no_change">எந்த மாற்றமும் இல்லை</string>
     <string name="weather_storm">புயல்</string>
-    <string name="very_soon">மிக விரைவில்</string>
-    <string name="soon">விரைவில்</string>
     <string name="sun_does_not_set">அமைக்கவில்லை</string>
     <string name="sun_does_not_rise">உயரவில்லை</string>
     <string name="sun_up_no_set">சூரியன் மேலே உள்ளது</string>
@@ -149,10 +147,6 @@
     <string name="pref_show_calibrate_on_navigate_dialog_title">வழிநடத்தும் முன் அளவீடு செய்யுங்கள்</string>
     <string name="pref_max_beacon_distance_title">அருகிலுள்ள பெக்கான் ஆரம்</string>
     <string name="pref_storm_alert_sensitivity_title">புயல் உணர்திறன்</string>
-    <string name="pref_pressure_history_title">அழுத்தம் வரலாறு</string>
-    <string name="pressure_48_hours">48 மணி நேரம்</string>
-    <string name="pressure_24_hours">24 மணி நேரம்</string>
-    <string name="pressure_12_hours">12 மணி நேரம்</string>
     <string name="pref_forecast_sensitivity_title">முன்னறிவிப்பு உணர்திறன்</string>
     <string name="pref_show_pressure_in_notification_title">அறிவிப்பில் அழுத்தத்தைக் காட்டுங்கள்</string>
     <string name="pref_sun_time_mode_title">சூரிய தோன்றுகை / சூரிய மறைவு நேரம்</string>
@@ -245,7 +239,6 @@
     <string name="overridden">மேலெழுதல்</string>
     <string name="on">ஆன்</string>
     <string name="export_path_error">பாதை ஏற்றுமதி செய்ய முடியவில்லை</string>
-    <string name="low_amount">குறைந்த (%s)</string>
     <string name="precipitation_drizzle">தூறல்</string>
     <string name="precipitation_snow">பனி</string>
     <string name="saving">சேமிப்பு</string>
@@ -444,7 +437,6 @@
     <string name="units_mmhg_short">மிமீ</string>
     <string name="old">பழைய</string>
     <string name="new_text">புதிய</string>
-    <string name="medium_amount">நடுத்தர (%s)</string>
     <plurals name="waypoints_to_be_deleted">
         <item quantity="one">%d வே பாயிண்ட் நீக்கப்படும்</item>
         <item quantity="other">%d வழுப்பொருட்கள் நீக்கப்படும்</item>
@@ -482,9 +474,6 @@
     <string name="pressure_system">அழுத்தம் அமைப்பு</string>
     <string name="high_pressure_system_description">நியாயமான வானிலை, தெளிவான வானம் மற்றும் குளிரான வெப்பநிலையுடன் தொடர்புடையது.</string>
     <string name="low_pressure_system_description">மோசமான வானிலை, மேகமூட்டமான வானம் மற்றும் வெப்பமான வெப்பநிலையுடன் தொடர்புடையது.</string>
-    <string name="weather_front">வானிலை முன்</string>
-    <string name="weather_warm_front">சூடான</string>
-    <string name="weather_cold_front">குளிர்</string>
     <string name="then_weather">பின்னர் %s</string>
     <string name="weather_clear">தெளிவான</string>
     <string name="weather_wind">காற்று</string>
@@ -715,7 +704,6 @@
     <string name="set">கணம்</string>
     <string name="location_disabled">இடம் முடக்கப்பட்டுள்ளது</string>
     <string name="gps_cache">கேச் சி.பி.எச்</string>
-    <string name="tomorrows_forecast">நாளைய முன்னறிவிப்பு</string>
     <string name="pref_daily_weather_notification_title">நாள்தோறும் வானிலை அறிவிப்பு</string>
     <string name="always_on">எப்போதும் இயக்கவும்</string>
     <string name="service_update_frequency">ஒவ்வொரு %s ஐப் புதுப்பிக்கிறது</string>
@@ -735,7 +723,6 @@
     <string name="pedometer">பெடோமீட்டர்</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">அதிகபட்ச %d விண்கற்கள் / ம</string>
     <string name="pref_meteor_showers_title">விண்கல் மழை</string>
-    <string name="pedometer_disclaimer">பெடோமீட்டரின் துல்லியம் மற்றும் பேட்டரி பயன்பாடு உங்கள் சாதனத்தின் உற்பத்தியாளரைப் பொறுத்தது மற்றும் ச்ட்ரைட் நீளம் உள்ளிடப்பட்டது. பாதையில் பயன்படுத்துவதற்கு முன்பு பேட்டரி வடிகால் மற்றும் துல்லியத்தை சரிபார்க்க வீட்டிற்கு சிறிது முயற்சி செய்யுங்கள்.</string>
     <string name="rename">மறுபெயரிடுங்கள்</string>
     <string name="no_maps">வரைபடங்கள் இல்லை</string>
     <string name="on_map">வரைபடத்தில்</string>
@@ -886,7 +873,6 @@
     <string name="no_paths">பாதைகள் இல்லை</string>
     <string name="path_exported">பாதை ஏற்றுமதி செய்யப்பட்டது</string>
     <string name="pick_file">கோப்பைத் தேர்ந்தெடுங்கள்</string>
-    <string name="high_amount">உயர் (%s)</string>
     <string name="lunar_eclipses">சந்திர கிரகணங்கள்</string>
     <string name="total">மொத்தம்</string>
     <string name="partial">பகுதி (%s)</string>
@@ -1021,7 +1007,6 @@
     <string name="clouds_clear">தெளிவான</string>
     <string name="manual">கையேடு</string>
     <string name="cloud_stratus_forecast" tools:ignore="PluralsCandidate">அடுத்த %d மணிநேரங்களுக்கு இது பனிமூட்டமாக இருந்தால் நியாயமான வானிலை குறிக்கலாம், இல்லையெனில் அது விரைவில் மழைப்பொழிவைக் குறிக்கலாம்.</string>
-    <string name="weather_overcast">மேகமூட்டமான</string>
     <string name="weather_precipitation">மழைப்பொழிவு</string>
     <string name="now">இப்போது</string>
     <string name="sensor_summary">திசைகாட்டி, சி.பி.எச், ஆல்டிமீட்டர், காற்றழுத்தமானி, முதலியன.</string>
@@ -1356,7 +1341,6 @@
     <string name="widget_theme_white_text">வெள்ளை உரை</string>
     <string name="default_widget_theme">இயல்புநிலை விட்செட் கருப்பொருள்</string>
     <string name="elevation_value">உயரம்: %s</string>
-    <string name="show_pressure_forecast">விளக்கப்படத்தில் அழுத்த முன்னறிவிப்பைக் காட்டு</string>
     <string name="moa_amount">%s MOA</string>
     <string name="mil_amount">%s மில்</string>
     <string name="uses_g1_drag_model">G1 இழுவை மாதிரியைப் பயன்படுத்துகிறது</string>

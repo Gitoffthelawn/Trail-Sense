@@ -40,7 +40,7 @@ class BacktrackSpeedometer(private val context: Context) : AbstractSensor(), ISp
     private var lastPointTime: Instant? = null
 
     private var pathObserver = Observer<List<PathPoint>> {
-        val waypoints = it.sortedBy { point -> point.time }
+        val waypoints = it.filter { point -> point.time != null }.sortedBy { point -> point.time }
         _speed = getSpeed(waypoints)
         lastPointTime = waypoints.lastOrNull()?.time
         notifyListeners()
@@ -49,7 +49,7 @@ class BacktrackSpeedometer(private val context: Context) : AbstractSensor(), ISp
     override val hasValidReading: Boolean
         get() = prefs.paths.backtrackEnabled && _speed != null
 
-    // Points are only recorded once the user has moved the minimum distance, so a missing point means they stopped
+    // WHY: Points are only recorded once the user has moved the minimum distance, so a missing point means they stopped
     override val speed: Speed
         get() {
             val stopped = Speed.from(0f, DistanceUnits.Meters, TimeUnits.Seconds)
@@ -90,7 +90,7 @@ class BacktrackSpeedometer(private val context: Context) : AbstractSensor(), ISp
                 return Speed.from(0f, DistanceUnits.Meters, TimeUnits.Seconds)
             }
 
-            val time = Duration.between(secondLast.time, last.time)
+            val time = Duration.between(secondLast.time ?: return null, last.time ?: return null)
             Speed.from(
                 distance / time.seconds.coerceAtLeast(1).toFloat(),
                 DistanceUnits.Meters,
@@ -100,7 +100,6 @@ class BacktrackSpeedometer(private val context: Context) : AbstractSensor(), ISp
     }
 
     override fun startImpl() {
-        // TODO: Listen for path changes for backtrack ID
         loadJob = scope.launch {
             val backtrack = pathService.getBacktrackPathId() ?: return@launch
             val waypoints = pathService.getWaypointsLive(backtrack)

@@ -86,7 +86,6 @@ class SolarPanelService(
             return original
         }
 
-        // Try again, but allowing negative values
         return Calculus.integral(
             0.0,
             Duration.between(start, end).seconds * secondsToHours,
@@ -110,18 +109,14 @@ class SolarPanelService(
         }
 
         val startAzimuth = if (location.isNorthernHemisphere) {
-            // East
             80.0
         } else {
-            // West
             -100.0
         }
 
         val endAzimuth = if (location.isNorthernHemisphere) {
-            // West
             280.0
         } else {
-            // East
             100.0
         }
 
@@ -145,7 +140,7 @@ class SolarPanelService(
                 2000
             )
         } else {
-            // When crossing days, hill climbing can get stuck in a local maximum
+            // WHY: When crossing days, hill climbing can get stuck in a local maximum
             SimulatedAnnealingOptimizer(
                 10.0,
                 1.0,

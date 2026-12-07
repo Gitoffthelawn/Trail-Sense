@@ -6,6 +6,7 @@ import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.GPS_WAIT_FOR_TIMEOUT
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickOk
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickRightToolbarButton
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isChecked
@@ -17,11 +18,8 @@ import com.kylecorry.trail_sense.test_utils.TestData
 import com.kylecorry.trail_sense.test_utils.TestUtils
 import com.kylecorry.trail_sense.test_utils.TestUtils.clickListItemMenu
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
-import com.kylecorry.trail_sense.test_utils.views.Side
-import com.kylecorry.trail_sense.test_utils.views.toolbarButton
+import com.kylecorry.trail_sense.test_utils.views.ListItem
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
-import org.junit.Assume.assumeFalse
-import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -29,19 +27,20 @@ import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import org.junit.Assume.assumeFalse
+import org.junit.Test
 
 class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
 
     @Test
     fun canCreateAndViewATideTable() {
-        // Wait for the disclaimer
         clickOk()
 
-        // Wait for the nearby tides to load
         hasText(string(R.string.navigation_nearby_category), waitForTime = GPS_WAIT_FOR_TIMEOUT)
-        click(toolbarButton(R.id.tide_title, Side.Right))
+        hasText(R.id.tide_title, Regex(".* \\(-?\\d+\\.\\d{2} ft\\)"))
+        hasText(ListItem.description, Regex("-?\\d+\\.\\d{2} ft • ${string(R.string.estimated)}"))
+        clickRightToolbarButton(R.id.tide_title)
 
-        // Tide list
         hasText(R.id.tide_list_title, string(R.string.tides))
         hasText(string(R.string.navigation_nearby_category))
         hasText(string(R.string.tide_model_auto))
@@ -62,35 +61,27 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
             )
         }
         clickOk()
-        click(toolbarButton(R.id.tide_title, Side.Right))
+        clickRightToolbarButton(R.id.tide_title)
 
         clickListItemMenu(string(R.string.edit))
 
         hasText(R.id.create_tide_title, string(R.string.tide_table))
 
-        // Verify the fields are set
         hasText(R.id.tide_name) { it.startsWith("Tide 1") }
 
-        // Select lunitidal interval
         click(R.id.estimate_algorithm_spinner)
         click(string(R.string.lunitidal_interval_auto))
         clickOk()
 
-        // Verify the fields are set
         hasText(R.id.estimate_algorithm_spinner, string(R.string.lunitidal_interval_auto))
 
-        // TODO: Manual lunitidal interval
-
-        // Save
-        click(toolbarButton(R.id.create_tide_title, Side.Right))
+        clickRightToolbarButton(R.id.create_tide_title)
 
         hasText(R.id.tide_list_title, string(R.string.tides))
         hasText("Tide 1")
 
-        // Open the tide
         click("Tide 1")
 
-        // Verify it is now using the lunitidal interval (just check times are shown)
         hasText(R.id.tide_title, string(R.string.high_tide))
     }
 
@@ -121,7 +112,7 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
         }
         clickOk()
 
-        click(toolbarButton(R.id.tide_title, Side.Right))
+        clickRightToolbarButton(R.id.tide_title)
         click("Boston")
         hasText(R.id.tide_title, "Boston")
         click(R.id.date_btn)
@@ -153,10 +144,8 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
     }
 
     private fun canCreateTide() {
-        // Click the add button
         click(R.id.add_btn)
 
-        // Enter the tide details
         hasText(R.id.create_tide_title, string(R.string.tide_table))
         input(R.id.tide_name, "Tide 1")
         isChecked(R.id.tide_frequency_semidiurnal)
@@ -179,7 +168,6 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
         clickOk()
         clickOk()
 
-        // TODO: Verify the time is set
         hasText(R.id.tide_time, index = 1) { it.isNotBlank() }
 
         click(R.id.tide_height, index = 1)
@@ -195,7 +183,7 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
 
         isNotVisible(R.id.tide_type, index = 1)
 
-        click(toolbarButton(R.id.create_tide_title, Side.Right))
+        clickRightToolbarButton(R.id.create_tide_title)
 
         hasText(R.id.tide_list_title, string(R.string.tides))
         hasText("Tide 1")
@@ -207,18 +195,16 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
         hasText(R.id.tide_title, string(R.string.high_tide))
         hasText(R.id.tide_title, "Tide 1")
 
-        // Verify that today is selected
         hasText(R.id.tide_list_date, string(R.string.today))
 
-        // Verify at least one high and low tide is shown
         var isHighFirst = false
-        hasText(com.kylecorry.andromeda.views.R.id.title) {
+        hasText(ListItem.title) {
             isHighFirst = it == string(R.string.high_tide)
             it == string(R.string.high_tide) || it == string(R.string.low_tide)
         }
 
         hasText(
-            com.kylecorry.andromeda.views.R.id.title, string(
+            ListItem.title, string(
                 if (isHighFirst) {
                     R.string.low_tide
                 } else {
@@ -227,12 +213,10 @@ class ToolTidesTest : ToolTestBase(Tools.TIDES, boston) {
             ), index = 1
         )
 
-        // TODO: Verify the times are correct
-        // TODO: Verify the chart
     }
 
     private fun canOpenTideList() {
-        click(toolbarButton(R.id.tide_title, Side.Right))
+        clickRightToolbarButton(R.id.tide_title)
 
         hasText(R.id.tide_list_title, string(R.string.tides))
         hasText("Tide 1")

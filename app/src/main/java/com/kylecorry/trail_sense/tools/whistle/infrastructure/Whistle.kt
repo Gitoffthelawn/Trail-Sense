@@ -24,7 +24,6 @@ private class WhistleGenerator {
         val adjustedBaseAmount = baseFrequencyAmount / totalAmount
         val adjustedDoubleAmount = doubleFrequencyAmount / totalAmount
 
-        // Calculate the shortest possible duration that is seamless
         val lcm = Arithmetic.leastCommonMultiple(1f / frequency, 1f / warbleFrequency)
         var duration = lcm.coerceIn(0f, 1f)
         if (duration == 0f) {
@@ -44,7 +43,6 @@ private class WhistleGenerator {
     }
 }
 
-// TODO: Replace with Andromeda SoundGenerator
 private class SoundGenerator2 {
 
     fun getSound(
@@ -52,7 +50,7 @@ private class SoundGenerator2 {
         durationSeconds: Float = 1f,
         sampleGenerator: (i: Int) -> Double
     ): AudioTrack {
-        // Adapted from https://stackoverflow.com/questions/2413426/playing-an-arbitrary-tone-with-android
+        // WHY: Tone generation adapted from https://stackoverflow.com/questions/2413426/playing-an-arbitrary-tone-with-android
         val size = (durationSeconds * sampleRate).toInt()
         val sound = ByteArray(2 * size)
 

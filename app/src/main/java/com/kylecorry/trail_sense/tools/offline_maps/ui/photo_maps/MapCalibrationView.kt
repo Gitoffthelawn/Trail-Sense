@@ -60,10 +60,7 @@ class MapCalibrationView : BasePhotoMapView {
     }
 
     override fun setOnGeoJsonFeatureClickListener(listener: ((GeoJsonFeature) -> Unit)?) {
-        // Not supported
     }
-
-    // TODO: Support dragging the coordinates
 
     private fun drawCalibrationPoints() {
         var calibrationPoints =
@@ -71,7 +68,6 @@ class MapCalibrationView : BasePhotoMapView {
                 index to point
             }
 
-        // Sort highlighted last
         calibrationPoints = calibrationPoints.sortedBy { it.first == highlightedIndex }
 
         for ((i, point) in calibrationPoints) {

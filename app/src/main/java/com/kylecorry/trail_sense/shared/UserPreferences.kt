@@ -275,6 +275,12 @@ class UserPreferences(ctx: Context) : IDeclinationPreferences {
     val useDynamicColorsOnCompass: Boolean
         get() = DynamicColors.isDynamicColorAvailable() && _useDynamicColorsOnCompass
 
+    val useAppThemeForWidgets by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_use_app_theme_for_widgets),
+        true
+    )
+
     var useCompactMode by BooleanPreference(
         cache,
         context.getString(R.string.pref_use_compact_mode),
@@ -293,7 +299,11 @@ class UserPreferences(ctx: Context) : IDeclinationPreferences {
         false
     )
 
-    // Calibration
+    val extendToolsUnderStatusBar by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_extend_tools_under_status_bar),
+        true
+    )
 
     override var useAutoDeclination: Boolean
         get() = cache.getBoolean(getString(R.string.pref_auto_declination)) ?: true
@@ -446,7 +456,6 @@ class UserPreferences(ctx: Context) : IDeclinationPreferences {
                 return value
             }
 
-            // The user hasn't made a selection, so default to all widgets
             return Tools.getTools(context)
                 .flatMap { it.widgets }
                 .filter { it.isEnabled(context) && it.canPlaceInApp }

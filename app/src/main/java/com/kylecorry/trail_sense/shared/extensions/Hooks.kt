@@ -1,6 +1,7 @@
 package com.kylecorry.trail_sense.shared.extensions
 
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.activity.ComponentDialog
 import androidx.activity.OnBackPressedCallback
@@ -14,6 +15,7 @@ import androidx.lifecycle.LiveData
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.kylecorry.andromeda.core.coroutines.BackgroundMinimumState
 import com.kylecorry.andromeda.core.sensors.IAltimeter
 import com.kylecorry.andromeda.core.sensors.ISpeedometer
 import com.kylecorry.andromeda.core.ui.ReactiveComponent
@@ -23,13 +25,17 @@ import com.kylecorry.andromeda.fragments.LifecycleHookTrigger
 import com.kylecorry.andromeda.fragments.ReactiveAndromedaFragment
 import com.kylecorry.andromeda.fragments.onBackPressed
 import com.kylecorry.andromeda.fragments.useBackgroundEffect
+import com.kylecorry.andromeda.fragments.useFlow
 import com.kylecorry.andromeda.fragments.useTopic
+import com.kylecorry.luna.topics.ITopic
 import com.kylecorry.andromeda.preferences.IPreferences
 import com.kylecorry.andromeda.sense.location.IGPS
 import com.kylecorry.andromeda.sense.orientation.IOrientationSensor
 import com.kylecorry.andromeda.signal.ICellSignalSensor
 import com.kylecorry.luna.time.CoroutineTimer
+import com.kylecorry.sol.math.MathExtensions.roundNearest
 import com.kylecorry.luna.time.TimerActionBehavior
+import com.kylecorry.sol.units.Bearing
 import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.sol.units.DistanceUnits
@@ -56,11 +62,12 @@ import com.kylecorry.trail_sense.shared.views.SearchView
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import java.time.Duration
 import java.util.UUID
 import kotlin.coroutines.CoroutineContext
-
-// Sensors
 
 fun ReactiveComponent.useGPSSensor(
     frequency: Duration = SensorService.DEFAULT_GPS_FREQUENCY,
@@ -104,14 +111,47 @@ fun ReactiveComponent.useSpeedometerSensor(gps: IGPS? = null): ISpeedometer {
     }
 }
 
-// Common sensor readings
 fun ReactiveAndromedaFragment.useGPSLocation(
     frequency: Duration = SensorService.DEFAULT_GPS_FREQUENCY
 ): Pair<Coordinate, Float?> {
     val gps = useGPSSensor(frequency, this::class.java.simpleName)
-    return useTopic(gps, gps.location to gps.horizontalAccuracy) {
+    return useTopicRefreshedOnResume(gps, gps.location to gps.horizontalAccuracy) {
         it.location to it.horizontalAccuracy
     }
+}
+
+private const val BEARING_PRECISION_DEGREES = 0.1f
+
+private class TimestampedValue<V>(val value: V, val elapsedNanos: Long)
+
+// WHY: useTopic keeps its last value while paused, so the topic is reread on resume to avoid showing stale data
+fun <T : ITopic, V> ReactiveAndromedaFragment.useTopicRefreshedOnResume(
+    topic: T,
+    default: V,
+    mapper: (T) -> V
+): V {
+    val live = useTopic(topic, TimestampedValue(default, 0L)) {
+        TimestampedValue(mapper(it), SystemClock.elapsedRealtimeNanos())
+    }
+    val (resumed, setResumed) = useState(TimestampedValue(default, 0L))
+    useLifecycleEffect(Lifecycle.Event.ON_RESUME, topic) {
+        setResumed(TimestampedValue(mapper(topic), SystemClock.elapsedRealtimeNanos()))
+    }
+    return if (resumed.elapsedNanos > live.elapsedNanos) resumed.value else live.value
+}
+
+fun <T : ITopic, V> ReactiveComponent.useDistinctTopic(
+    topic: T,
+    default: V,
+    mapper: (T) -> V
+): V {
+    val flow = useMemo(topic) {
+        topic.flow
+            .map { mapper(topic) }
+            .onStart { emit(mapper(topic)) }
+            .distinctUntilChanged()
+    }
+    return useFlow(flow, flow, state = BackgroundMinimumState.Resumed) ?: default
 }
 
 /**
@@ -156,23 +196,24 @@ fun ReactiveAndromedaFragment.useNavigationSensors(
     compassRef.current = compass
     val getBearing = {
         val current = compassRef.current
-        if (forceTrueNorth) current.getTrueNorthBearing() else current.bearing
+        val bearing = if (forceTrueNorth) current.getTrueNorthBearing() else current.bearing
+        Bearing.from(bearing.value.roundNearest(BEARING_PRECISION_DEGREES))
     }
 
     val defaultCompassReading = useMemo(compass) { getBearing() }
 
-    val (location, locationAccuracy, gpsSpeed) = useTopic(
+    val (location, locationAccuracy, gpsSpeed) = useTopicRefreshedOnResume(
         gps,
         defaultGpsReading
     ) {
         Triple(gps.location, gps.horizontalAccuracy?.let { Distance.meters(it) }, gps.speed)
     }
 
-    val speed = useTopic(speedometer, defaultSpeedReading) {
+    val speed = useTopicRefreshedOnResume(speedometer, defaultSpeedReading) {
         speedometer.speed
     }
 
-    val (elevation, elevationAccuracy) = useTopic(
+    val (elevation, elevationAccuracy) = useTopicRefreshedOnResume(
         altimeter,
         defaultElevationReading
     ) {
@@ -183,7 +224,7 @@ fun ReactiveAndromedaFragment.useNavigationSensors(
         }
     }
 
-    val bearing = useTopic(compass, defaultCompassReading) { getBearing() }
+    val bearing = useDistinctTopic(compass, defaultCompassReading) { getBearing() }
 
     val values = useMemo(
         location,
@@ -302,6 +343,10 @@ fun <T> T.useUnsavedChangesPrompt(hasChanges: Boolean) where T : Fragment, T : R
 fun ReactiveComponent.useSearch(view: SearchView, onSearch: (String) -> Unit) {
     useEffect(view) {
         view.setOnSearchListener(onSearch)
+        // WHY: Text entered before the first update would otherwise be missed
+        if (view.query.isNotEmpty()) {
+            onSearch(view.query)
+        }
     }
 }
 
@@ -340,8 +385,6 @@ fun ReactiveComponent.useLoadingIndicator(isLoading: Boolean, indicator: ILoadin
         }
     }
 }
-
-// Preferences
 
 fun <T> ReactiveComponent.usePreference(
     key: String,
@@ -574,7 +617,6 @@ fun ReactiveComponent.useResumeEffect(vararg values: Any?, action: () -> Unit) {
 }
 
 
-// LiveData
 fun <T : Any, V> ReactiveComponent.useLiveData(
     data: LiveData<T>,
     default: V,
@@ -583,7 +625,6 @@ fun <T : Any, V> ReactiveComponent.useLiveData(
     val (state, setState) = useState(default)
     val owner = useLifecycleOwner()
 
-    // Note: This does not change when the mapper changes
     useEffect(data, owner) {
         data.observe(owner) {
             setState(mapper(it))

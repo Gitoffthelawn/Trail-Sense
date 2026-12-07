@@ -20,7 +20,6 @@ import com.kylecorry.sol.science.geography.formatting.OSGBCoordinateFormat
 import com.kylecorry.sol.science.geography.formatting.USNGCoordinateFormat
 import com.kylecorry.sol.science.geography.formatting.UTMCoordinateFormat
 import com.kylecorry.sol.science.meteorology.Precipitation
-import com.kylecorry.sol.science.meteorology.WeatherCondition
 import com.kylecorry.sol.science.shared.Season
 import com.kylecorry.sol.time.Time.toEpochMillis
 import com.kylecorry.sol.time.Time.toZonedDateTime
@@ -42,8 +41,6 @@ import com.kylecorry.trail_sense.shared.domain.BuiltInCoordinateFormat
 import com.kylecorry.trail_sense.shared.domain.Probability
 import com.kylecorry.trail_sense.tools.paths.domain.hiking.HikingDifficulty
 import com.kylecorry.trail_sense.tools.offline_maps.domain.photo_maps.projections.MapProjectionType
-import com.kylecorry.trail_sense.tools.weather.domain.RelativeArrivalTime
-import com.kylecorry.trail_sense.tools.weather.domain.forecasting.arrival.WeatherArrivalTime
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -59,65 +56,6 @@ class FormatService private constructor(private val context: Context) {
 
     private val prefs by lazy { UserPreferences(context) }
     private val strings by lazy { ResourceCache(context.resources) }
-
-    @DrawableRes
-    fun getWeatherImage(condition: WeatherCondition?): Int {
-        return when (condition) {
-            WeatherCondition.Clear -> R.drawable.sunny
-            WeatherCondition.Overcast -> R.drawable.cloudy
-            WeatherCondition.Precipitation -> R.drawable.ic_precipitation
-            WeatherCondition.Storm -> R.drawable.storm
-            WeatherCondition.Wind -> R.drawable.wind
-            WeatherCondition.Rain -> R.drawable.light_rain
-            WeatherCondition.Snow -> R.drawable.ic_precipitation_snow
-            WeatherCondition.Thunderstorm -> R.drawable.storm
-            null -> R.drawable.steady
-        }
-    }
-
-    fun formatWeather(condition: WeatherCondition?): String {
-        return when (condition) {
-            WeatherCondition.Clear -> strings.getString(R.string.weather_clear)
-            WeatherCondition.Overcast -> strings.getString(R.string.weather_overcast)
-            WeatherCondition.Precipitation -> strings.getString(R.string.weather_precipitation)
-            WeatherCondition.Storm -> strings.getString(R.string.weather_storm)
-            WeatherCondition.Wind -> strings.getString(R.string.weather_wind)
-            WeatherCondition.Rain -> strings.getString(R.string.precipitation_rain)
-            WeatherCondition.Snow -> strings.getString(R.string.precipitation_snow)
-            WeatherCondition.Thunderstorm -> strings.getString(R.string.weather_thunderstorm)
-            null -> strings.getString(R.string.weather_no_change)
-        }
-    }
-
-    fun formatWeatherArrival(arrival: WeatherArrivalTime?): String {
-        if (arrival?.isExact != true) {
-            return when (arrival?.toRelative(Instant.now())) {
-                RelativeArrivalTime.Now -> strings.getString(R.string.now)
-                RelativeArrivalTime.VerySoon -> strings.getString(R.string.very_soon)
-                RelativeArrivalTime.Soon -> strings.getString(R.string.soon)
-                RelativeArrivalTime.Later -> strings.getString(R.string.later)
-                null -> ""
-            }.lowercase()
-        }
-
-        val time = arrival.time
-        val duration = Duration.between(Instant.now(), time)
-
-        if (duration < Duration.ofMinutes(1)) {
-            return strings.getString(R.string.now).lowercase()
-        }
-
-        if (duration > Duration.ofHours(20)) {
-            return strings.getString(R.string.later).lowercase()
-        }
-
-        val datetime = time.toZonedDateTime()
-
-        return strings.getString(
-            R.string.at_time,
-            formatTime(datetime.toLocalTime(), includeSeconds = false)
-        )
-    }
 
     fun formatProbability(probability: Probability): String {
         return when (probability) {
@@ -507,7 +445,6 @@ class FormatService private constructor(private val context: Context) {
         return strings.getString(R.string.pressure_format, amt, symbol)
     }
 
-    // TODO: Rewrite this
     fun formatSpeed(metersPerSecond: Float): String {
         val distanceUnits = prefs.distanceUnits
         val isMetric = distanceUnits == UserPreferences.DistanceUnits.Meters
@@ -625,7 +562,6 @@ class FormatService private constructor(private val context: Context) {
         units: List<DistanceUnits>,
         metric: Boolean = prefs.baseDistanceUnits == DistanceUnits.Meters
     ): List<DistanceUnits> {
-        // TODO: Secondary sort by size
         val metricUnits =
             listOf(DistanceUnits.Centimeters, DistanceUnits.Meters, DistanceUnits.Kilometers)
         return units.sortedBy {
@@ -641,7 +577,6 @@ class FormatService private constructor(private val context: Context) {
         units: List<WeightUnits>,
         metric: Boolean = prefs.weightUnits == WeightUnits.Kilograms
     ): List<WeightUnits> {
-        // TODO: Secondary sort by size
         val metricUnits =
             listOf(WeightUnits.Grams, WeightUnits.Kilograms)
         return units.sortedBy {
@@ -677,7 +612,7 @@ class FormatService private constructor(private val context: Context) {
     }
 
     fun getBulletSpeedUnitName(unit: DistanceUnits, short: Boolean = false): String {
-        // Only supports Feet and Meters
+        // WHY: Bullet speed only supports Feet and Meters
         if (short) {
             return when (unit) {
                 DistanceUnits.Feet -> context.getString(R.string.speed_format_feet_per_second, "")

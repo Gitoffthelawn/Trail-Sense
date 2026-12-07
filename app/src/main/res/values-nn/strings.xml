@@ -103,8 +103,6 @@
     <string name="no_data">Ingen data</string>
     <string name="weather_no_change">Som før</string>
     <string name="weather_storm">Storm</string>
-    <string name="very_soon">Svært snart</string>
-    <string name="soon">Snart</string>
     <string name="sun_does_not_set">gjeng ikkje ned</string>
     <string name="sun_does_not_rise">gjeng ikkje opp</string>
     <string name="sun_up_no_set">Sola har stade opp</string>
@@ -196,10 +194,6 @@
     <string name="pref_show_calibrate_on_navigate_dialog_title">Still inn før du byrjar å finna fram</string>
     <string name="pref_max_beacon_distance_title">Fråstand til vardar i nærleiken</string>
     <string name="pref_storm_alert_sensitivity_title">Stormvarleik</string>
-    <string name="pref_pressure_history_title">Lufttrykkhistorie</string>
-    <string name="pressure_48_hours">48 timar</string>
-    <string name="pressure_24_hours">24 timar</string>
-    <string name="pressure_12_hours">12 timar</string>
     <string name="pressure_4_hours">4 timar</string>
     <string name="pref_monitor_weather_summary">i bakgrunnen</string>
     <string name="pref_monitor_weather_title">Fylg vêret</string>
@@ -230,7 +224,6 @@
     <string name="whistle_signal_acknowledged">Motteke</string>
     <string name="whistle_signal_come_here">Kom hit</string>
     <string name="pedometer">Stegteljar</string>
-    <string name="pedometer_disclaimer">Grannsemda og straumbruket på stegteljaren spørst på mobilen din og kor lange steg du har skrive at du tek. Freist han heime og sjå at straumbruket og stegtalet er rett før du tek han på tur.</string>
     <string name="activity_recognition_permission_denied">Manglar fysisk aktivitet-løyve; fær ikkje skrutt på stegteljaren. Du kan gje løyve i innstillingane.</string>
     <string name="pref_pedometer_history_days_title">Stegsoge</string>
     <string name="tool_category_signaling">Varsling</string>
@@ -480,13 +473,9 @@
     <string name="pressure_system">Lufttrykksystem</string>
     <string name="high_pressure_system_description">Gjev gjerne fint og kjøligare vêr med klår himmel.</string>
     <string name="low_pressure_system_description">Gjev gjerne dåleg og varmare vêr med skya himmel.</string>
-    <string name="weather_front">Vêrfront</string>
-    <string name="weather_warm_front">Varm</string>
-    <string name="weather_cold_front">Kald</string>
     <string name="cloud_stratus_forecast" tools:ignore="PluralsCandidate">Kan gje klår himmel i dei neste %d timane om det er skodde, elles kan det tyde på at det snart vert nedbør.</string>
     <string name="then_weather">so %s</string>
     <string name="weather_clear">Klår himmel</string>
-    <string name="weather_overcast">Skya</string>
     <string name="weather_precipitation">Nedbør</string>
     <string name="weather_wind">Vind</string>
     <string name="wind_speed">Vindsnøggleik</string>

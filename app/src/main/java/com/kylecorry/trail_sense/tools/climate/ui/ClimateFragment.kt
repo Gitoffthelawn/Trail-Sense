@@ -9,13 +9,19 @@ import com.kylecorry.andromeda.views.chart.Chart
 import com.kylecorry.trail_sense.shared.views.Toolbar
 import com.kylecorry.sol.math.MathExtensions.roundPlaces
 import com.kylecorry.sol.math.Range
+import com.kylecorry.sol.math.Vector2
+import com.kylecorry.sol.math.MathExtensions.toDegrees
+import com.kylecorry.sol.units.Bearing
+import com.kylecorry.sol.units.CompassDirection
 import com.kylecorry.sol.science.meteorology.KoppenGeigerClimateGroup
 import com.kylecorry.sol.science.meteorology.KoppenGeigerSeasonalPrecipitationPattern
 import com.kylecorry.sol.science.meteorology.KoppenGeigerTemperaturePattern
 import com.kylecorry.sol.science.meteorology.Meteorology
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.sol.units.DistanceUnits
+import com.kylecorry.sol.units.Speed
 import com.kylecorry.sol.units.Temperature
+import com.kylecorry.sol.units.TimeUnits
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.Units
@@ -27,35 +33,40 @@ import com.kylecorry.trail_sense.shared.views.DatePickerView
 import com.kylecorry.trail_sense.shared.views.ElevationInputView
 import com.kylecorry.trail_sense.tools.climate.domain.BiologicalActivityType
 import com.kylecorry.trail_sense.tools.climate.domain.PhenologyService
+import com.kylecorry.trail_sense.tools.climate.infrastructure.ClimateSubsystem
 import com.kylecorry.trail_sense.tools.weather.infrastructure.subsystem.WeatherSubsystem
 import com.kylecorry.luna.hooks.Ref
 import java.time.LocalDate
 import java.time.Month
+import java.time.Year
+import kotlin.math.atan2
 
 class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climate) {
 
     override fun update() {
-        // Views
         val locationInput = useView<CoordinateInputView>(R.id.location)
         val elevationInput = useView<ElevationInputView>(R.id.elevation)
         val datePickerInput = useView<DatePickerView>(R.id.display_date)
         val titleView = useView<Toolbar>(R.id.climate_title)
         val temperatureChartView = useView<Chart>(R.id.temperature_chart)
         val precipitationChartView = useView<Chart>(R.id.precipitation_chart)
+        val windChartView = useView<Chart>(R.id.wind_chart)
+        val cloudCoverChartView = useView<Chart>(R.id.cloud_cover_chart)
         val climateZoneTitleView = useView<TextView>(R.id.climate_zone_title)
         val climateZoneDescriptionView = useView<TextView>(R.id.climate_zone_description)
         val temperatureTitleView = useView<TextView>(R.id.temperature_title)
         val precipitationTitleView = useView<TextView>(R.id.precipitation_title)
+        val windTitleView = useView<TextView>(R.id.wind_title)
+        val cloudCoverTitleView = useView<TextView>(R.id.cloud_cover_title)
         val ecologyTitleView = useView<TextView>(R.id.ecology)
         val ecologyDescriptionView = useView<TextView>(R.id.ecology_description)
 
-        // Services
         val locationSubsystem = useService<LocationSubsystem>()
         val weatherSubsystem = useService<WeatherSubsystem>()
+        val climateSubsystem = useService<ClimateSubsystem>()
         val formatter = useService<FormatService>()
         val prefs = useService<UserPreferences>()
 
-        // Prefs
         val temperatureUnits = useMemo(prefs) {
             prefs.temperatureUnits
         }
@@ -70,7 +81,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             }
         }
 
-        // State
         val (date, setDate) = useState(LocalDate.now())
         val (location, setLocation) = useState(locationSubsystem.location)
         val (elevation, setElevation) = useState(locationSubsystem.elevation.convertTo(distanceUnits))
@@ -80,7 +90,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             dateRef.current = date
         }
 
-        // Charts
         val temperatureChart = useMemo(temperatureChartView) {
             YearlyTemperatureRangeChart(temperatureChartView) {
                 setDate(it)
@@ -90,6 +99,18 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
         val precipitationChart = useMemo(precipitationChartView) {
             MonthlyPrecipitationChart(precipitationChartView) {
                 setDate(dateRef.current.withDayOfMonth(15).withMonth(it.value))
+            }
+        }
+
+        val windChart = useMemo(windChartView) {
+            YearlyClimateChart(windChartView) {
+                setDate(it)
+            }
+        }
+
+        val cloudCoverChart = useMemo(cloudCoverChartView) {
+            YearlyClimateChart(cloudCoverChartView) {
+                setDate(it)
             }
         }
 
@@ -115,6 +136,14 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             weatherSubsystem.getMonthlyPrecipitation(location)
         }
 
+        val wind = useBackgroundMemo(date.year, location, cancelWhenRerun = true) {
+            getDaysOfYear(date.year).map { it to climateSubsystem.getPrevailingWind(location, it) }
+        }
+
+        val cloudCover = useBackgroundMemo(date.year, location, cancelWhenRerun = true) {
+            getDaysOfYear(date.year).map { it to climateSubsystem.getCloudCover(location, it) }
+        }
+
         val climateClassification = useMemo(
             temperatures,
             precipitation
@@ -132,7 +161,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
                 )
             }
 
-        // View effects
         useEffectWithCleanup(
             lifecycleHookTrigger.onResume(),
             locationInput,
@@ -144,7 +172,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
 
             titleView.subtitle.text = getString(R.string.historic_temperature_years, 30)
 
-            // Set initial values
             val roundedElevation = Distance.from(
                 elevation.value.roundPlaces(
                     Units.getDecimalPlaces(distanceUnits)
@@ -155,7 +182,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             locationInput.coordinate = location
             datePickerInput.date = LocalDate.now()
 
-            // On change listeners
             locationInput.setOnCoordinateChangeListener {
                 setLocation(it ?: locationSubsystem.location)
             }
@@ -196,7 +222,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             datePickerInput.date = date
         }
 
-        // Temperature
         useEffect(temperatures, temperatureTitleView, date) {
             val range = temperatures?.firstOrNull { it.first == date }?.second ?: return@useEffect
             val lowValue = formatter.formatTemperature(
@@ -217,7 +242,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             temperatureChart.highlight(date)
         }
 
-        // Precipitation
         useEffect(precipitation, precipitationTitleView, date) {
             val value = precipitation?.get(date.month)?.convertTo(precipitationDistanceUnits)
                 ?: return@useEffect
@@ -238,7 +262,40 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             precipitationChart.highlight(date.month)
         }
 
-        // Climate zone
+        useEffect(wind, windTitleView, date) {
+            val value = wind?.firstOrNull { it.first == date }?.second ?: return@useEffect
+            windTitleView.text = getString(
+                R.string.climate_wind_amount,
+                formatter.formatSpeed(value.magnitude()),
+                formatter.formatDirection(getWindSourceDirection(value))
+            )
+        }
+
+        useEffect(wind, windChart, date) {
+            wind ?: return@useEffect
+            windChart.plot(
+                wind.map { it.first to toDisplaySpeed(it.second.magnitude(), distanceUnits.isMetric) },
+                wind.filter { it.first.dayOfMonth == 15 }.associate {
+                    it.first.month to formatter.formatDirection(getWindSourceDirection(it.second))
+                }
+            )
+            windChart.highlight(date)
+        }
+
+        useEffect(cloudCover, cloudCoverTitleView, date) {
+            val value = cloudCover?.firstOrNull { it.first == date }?.second
+            cloudCoverTitleView.text = getString(
+                R.string.climate_cloud_cover_amount,
+                value?.let { formatter.formatPercentage(it * 100) } ?: getString(R.string.dash)
+            )
+        }
+
+        useEffect(cloudCover, cloudCoverChart, date) {
+            cloudCover ?: return@useEffect
+            cloudCoverChart.plot(cloudCover.map { it.first to it.second * 100 }, maximum = 100f)
+            cloudCoverChart.highlight(date)
+        }
+
         useEffect(climateClassification, climateZoneTitleView, climateZoneDescriptionView) {
             climateClassification?.let {
                 climateZoneTitleView.text = it.first
@@ -246,7 +303,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             }
         }
 
-        // Activity
         useEffect(activityPatterns, ecologyDescriptionView, formatter) {
             val activeEntries = activityPatterns?.entries
                 ?.filter { it.value.isNotEmpty() }
@@ -283,6 +339,22 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
         cleanupEffects()
     }
 
+    private fun getDaysOfYear(year: Int): List<LocalDate> {
+        return (1..Year.of(year).length()).map { LocalDate.ofYearDay(year, it) }
+    }
+
+    private fun toDisplaySpeed(metersPerSecond: Float, isMetric: Boolean): Float {
+        val distanceUnits = if (isMetric) DistanceUnits.Kilometers else DistanceUnits.Miles
+        return Speed.from(metersPerSecond, DistanceUnits.Meters, TimeUnits.Seconds)
+            .convertTo(distanceUnits, TimeUnits.Hours)
+            .value
+    }
+
+    private fun getWindSourceDirection(wind: Vector2): CompassDirection {
+        val towardBearing = atan2(wind.x, wind.y).toDegrees()
+        return Bearing.from(towardBearing + 180).direction
+    }
+
     private fun isActivityWrapped(activePeriods: List<Range<LocalDate>>): Boolean {
         if (activePeriods.size != 2) {
             return false
@@ -291,7 +363,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
         val first = activePeriods[0]
         val second = activePeriods[1]
 
-        // If the first is on Jan 1 and the second ends on Dec 31, then it's wrapped
         return first.start.dayOfYear == 1 && second.end.month == Month.DECEMBER && second.end.dayOfMonth == 31
     }
 
@@ -353,8 +424,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
         temperatures: List<Pair<LocalDate, Range<Temperature>>>,
         precipitation: Map<Month, Distance>
     ): Pair<String, String> {
-
-        // TODO: List out dangers
 
         val monthlyAverageTemperatures = temperatures
             .filter { it.first.dayOfMonth == 15 }
@@ -431,7 +500,6 @@ class ClimateFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_climat
             climate.seasonalPrecipitationPattern == KoppenGeigerSeasonalPrecipitationPattern.IceCap -> getString(
                 R.string.climate_ice_cap
             )
-            // TODO: Break these down (ex. borreal, tiaga)
             climate.climateGroup == KoppenGeigerClimateGroup.Temperate -> getString(R.string.climate_temperate)
             climate.climateGroup == KoppenGeigerClimateGroup.Continental -> getString(R.string.climate_continental)
             else -> getString(R.string.unknown)

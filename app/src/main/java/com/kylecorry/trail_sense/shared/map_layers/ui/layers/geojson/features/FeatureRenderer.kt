@@ -27,7 +27,11 @@ abstract class FeatureRenderer : IGeoJsonFeatureRenderer {
     private var viewState: MapViewState? = null
 
     override fun setFeatures(features: List<GeoJsonFeature>) {
-        this@FeatureRenderer.features = filterFeatures(features)
+        val filtered = filterFeatures(features)
+        if (filtered.isEmpty() && this.features.isEmpty()) {
+            return
+        }
+        this.features = filtered
         invalidate()
         notifyListeners()
     }
@@ -52,7 +56,6 @@ abstract class FeatureRenderer : IGeoJsonFeatureRenderer {
     )
 
     override fun draw(context: Context, drawer: ICanvasDrawer, map: IMapView) {
-        // Avoid drawing while in safe mode
         if (SafeMode.isEnabled()) {
             return
         }
@@ -104,7 +107,6 @@ abstract class FeatureRenderer : IGeoJsonFeatureRenderer {
         map: IMapView,
         pixel: PixelCoordinate
     ): Boolean {
-        // Do nothing by default
         return false
     }
 }

@@ -53,6 +53,7 @@ class PreferenceMigrator private constructor() {
 
     private val lock = Any()
 
+    @Suppress("TooGenericExceptionCaught")
     fun migrate(context: Context) {
         synchronized(lock) {
             val prefs = PreferencesSubsystem.getInstance(context).preferences
@@ -60,7 +61,18 @@ class PreferenceMigrator private constructor() {
             if (startVersion < version) {
                 getAppService<Logger>().info(TAG, "Migrating preferences from version $startVersion to $version")
             }
-            migrate(prefs) { migration -> migration.action(context, prefs) }
+            migrate(prefs) { migration ->
+                // WHY: A corrupted preference shouldn't stop the app from starting
+                try {
+                    migration.action(context, prefs)
+                } catch (e: Exception) {
+                    getAppService<Logger>().error(
+                        TAG,
+                        "Migration from ${migration.fromVersion} to ${migration.toVersion} failed",
+                        e
+                    )
+                }
+            }
         }
     }
 
@@ -97,8 +109,9 @@ class PreferenceMigrator private constructor() {
         internal const val LEGACY_LAST_UPDATE = "last_update"
         internal const val LEGACY_LAST_HORIZONTAL_ACCURACY = "last_horizontal_accuracy"
         internal const val LEGACY_LAST_VERTICAL_ACCURACY = "last_vertical_accuracy"
+        internal const val LEGACY_AUTO_LOCATION = "pref_auto_location"
 
-        internal const val version = 40
+        internal const val version = 42
         internal val migrations = listOf(
             PreferenceMigration(0, 1) { _, prefs ->
                 if (prefs.contains("pref_enable_experimental")) {
@@ -205,7 +218,7 @@ class PreferenceMigrator private constructor() {
                 if (wasLegacyCompass) {
                     userPrefs.compass.source = CompassSource.Orientation
                 } else if (sources.contains(CompassSource.RotationVector)) {
-                    // The rotation vector is accurate, no need for smoothing
+                    // WHY: The rotation vector is accurate, so it doesn't need smoothing
                     userPrefs.compass.compassSmoothing = 1
                 }
                 userPrefs.compass.source = sources.firstOrNull() ?: CompassSource.CustomMagnetometer
@@ -214,7 +227,7 @@ class PreferenceMigrator private constructor() {
             PreferenceMigration(14, 15) { context, _ ->
                 val userPrefs = UserPreferences(context)
 
-                // By grabbing the preferences, it will solidify the defaults
+                // WHY: Reading the preferences persists their defaults
                 userPrefs.use24HourTime
                 userPrefs.distanceUnits
                 userPrefs.weightUnits
@@ -223,13 +236,12 @@ class PreferenceMigrator private constructor() {
             },
             PreferenceMigration(15, 16) { context, prefs ->
                 if (prefs.getBoolean("cache_dialog_tool_cliff_height") != null) {
-                    // Enable the cliff height tool since it was previously used
+                    // WHY: A cached cliff height dialog means the user already used the tool
                     val userPrefs = UserPreferences(context)
                     userPrefs.isCliffHeightEnabled = true
                 }
             },
             PreferenceMigration(16, 17) { context, prefs ->
-                // Replace the old tool quick actions with the generic tool quick action
                 val individualQuickActionPrefs = listOf(
                     context.getString(R.string.pref_navigation_quick_action_left),
                     context.getString(R.string.pref_navigation_quick_action_right),
@@ -272,7 +284,7 @@ class PreferenceMigrator private constructor() {
                 }
             },
             PreferenceMigration(17, 18) { context, prefs ->
-                // Disable the map layer by default for returning users to not be disruptive
+                // WHY: Returning users keep the map layer off so the change isn't disruptive
                 val key = "pref_navigation_map_layer_enabled"
                 prefs.putBoolean(key, !AppState.isReturningUser)
             },
@@ -301,23 +313,17 @@ class PreferenceMigrator private constructor() {
             PreferenceMigration(20, 21) { context, prefs ->
 
                 val disabledByDefault = listOf(
-                    // Elevation
                     "pref_photo_maps_elevation_layer_enabled",
                     "pref_navigation_elevation_layer_enabled",
-                    // Hillshade
                     "pref_photo_maps_hillshade_layer_enabled",
                     "pref_navigation_hillshade_layer_enabled",
-                    // Contour
                     "pref_photo_maps_contour_layer_enabled",
                     "pref_navigation_contour_layer_enabled",
-                    // Base map
                     "pref_photo_maps_base_map_layer_enabled",
                     "pref_navigation_base_map_layer_enabled",
-                    // Cell towers
                     "pref_map_cell_tower_layer_enabled",
                     "pref_photo_maps_cell_tower_layer_enabled",
                     "pref_navigation_cell_tower_layer_enabled",
-                    // Navigation
                     "pref_navigation_navigation_layer_enabled",
                 )
 
@@ -328,19 +334,15 @@ class PreferenceMigrator private constructor() {
                 }
 
                 val halfOpacityByDefault = listOf(
-                    // Elevation
                     "pref_map_elevation_layer_opacity",
                     "pref_photo_maps_elevation_layer_opacity",
                     "pref_navigation_elevation_layer_opacity",
-                    // Hillshade
                     "pref_map_hillshade_layer_opacity",
                     "pref_photo_maps_hillshade_layer_opacity",
                     "pref_navigation_hillshade_layer_opacity",
-                    // Contour
                     "pref_map_contour_layer_opacity",
                     "pref_photo_maps_contour_layer_opacity",
                     "pref_navigation_contour_layer_opacity",
-                    // Photo maps
                     "pref_navigation_map_layer_opacity",
                 )
 
@@ -394,21 +396,18 @@ class PreferenceMigrator private constructor() {
                     MyLocationGeoJsonSource.SOURCE_ID,
                 )
 
-                // Navigation
                 repo.setActiveLayerIds(
                     "navigation", allLayers.filter {
                         isMapLayerEnabled(prefs, "navigation", it)
                     }
                 )
 
-                // Map
                 repo.setActiveLayerIds(
                     "map", allLayers.filter {
                         isMapLayerEnabled(prefs, "map", it)
                     }
                 )
 
-                // Photo Map
                 repo.setActiveLayerIds(
                     "photo_maps", allLayers.filter {
                         it == PhotoMapTileSource.SOURCE_ID || isMapLayerEnabled(
@@ -439,7 +438,7 @@ class PreferenceMigrator private constructor() {
                 if (distanceKm != null) {
                     val metrics = context.resources.displayMetrics
                     val density = metrics.density
-                    // compassSize mirrors RadarCompassView: width - 2*dp(24) - 2*dp(2)
+                    // WHY: Matches RadarCompassView's compass size: width - 2*dp(24) - 2*dp(2)
                     val compassSize = metrics.widthPixels - (2 * 24 + 2 * 2) * density
                     if (compassSize > 0f) {
                         val resolutionPixels = (distanceKm * 1000f) / (compassSize / 2f)
@@ -451,7 +450,6 @@ class PreferenceMigrator private constructor() {
                 prefs.remove(viewDistanceKey)
             },
             PreferenceMigration(26, 27) { context, prefs ->
-                // Enable the offline maps layer by default for the navigation and map tools
                 val repo = getAppService<MapLayerPreferenceRepo>()
                 val idealOrdering = listOf(
                     BaseMapTileSource.SOURCE_ID,
@@ -551,7 +549,7 @@ class PreferenceMigrator private constructor() {
             PreferenceMigration(34, 35) { context, prefs ->
                 val backtrackEnabledKey = context.getString(R.string.pref_backtrack_enabled)
                 val backtrackFrequencyKey = context.getString(R.string.pref_backtrack_frequency)
-                // If the user enabled backtrack in the past but didn't change the frequency, default to the original 15 minutes so they aren't surprised
+                // WHY: Users who enabled backtrack before keep the original 15 minute default so they aren't surprised
                 if (prefs.contains(backtrackEnabledKey) && !prefs.contains(backtrackFrequencyKey)) {
                     prefs.putDuration(backtrackFrequencyKey, Duration.ofMinutes(15))
                 }
@@ -559,24 +557,19 @@ class PreferenceMigrator private constructor() {
             PreferenceMigration(35, 36) { context, prefs ->
                 val weatherMonitorEnabledKey = context.getString(R.string.pref_monitor_weather)
                 val weatherFrequencyKey = context.getString(R.string.pref_weather_update_frequency)
-                // If the user enabled the weather monitor in the past but didn't change the frequency, default to the original 15 minutes so they aren't surprised
+                // WHY: Users who enabled the weather monitor before keep the original 15 minute default so they aren't surprised
                 if (prefs.contains(weatherMonitorEnabledKey) && !prefs.contains(weatherFrequencyKey)) {
                     prefs.putDuration(weatherFrequencyKey, Duration.ofMinutes(15))
                 }
             },
             PreferenceMigration(36, 37) { context, prefs ->
-                val key = context.getString(R.string.pref_auto_location)
-                val source = if (prefs.getBoolean(key) == false) {
-                    GPSLocationSource.Manual
-                } else {
-                    GPSLocationSource.GPS
-                }
-                prefs.remove(key)
-                prefs.putString(key, source.id)
+                val autoLocation = prefs.getBoolean(LEGACY_AUTO_LOCATION) ?: return@PreferenceMigration
+                val source = if (autoLocation) GPSLocationSource.GPS else GPSLocationSource.Manual
+                prefs.putString(context.getString(R.string.pref_location_source), source.id)
+                prefs.remove(LEGACY_AUTO_LOCATION)
             },
             PreferenceMigration(37, 38) { _, prefs ->
                 val repo = getAppService<MapLayerPreferenceRepo>()
-                // Navigation is above paths and below beacons
                 val idealOrdering = listOf(
                     BaseMapTileSource.SOURCE_ID,
                     ElevationMapTileSource.SOURCE_ID,
@@ -602,7 +595,6 @@ class PreferenceMigrator private constructor() {
                 for (mapId in mapIds) {
                     val layers = repo.getActiveLayerIds(mapId)
                     if (NavigationGeoJsonSource.SOURCE_ID in layers) {
-                        // Returning users keep their existing placement
                         if (AppState.isReturningUser) {
                             continue
                         }
@@ -629,7 +621,7 @@ class PreferenceMigrator private constructor() {
                 val showWhileNavigatingKey = "pref_navigation_show_on_lock_screen"
                 val showWhileOpenKey = "pref_navigation_keep_unlocked"
                 val modeKey = context.getString(R.string.pref_navigation_lock_screen_mode)
-                // Showing while open also covers navigating, so it takes priority
+                // WHY: Showing while open also covers navigating, so it takes priority
                 val mode = when {
                     prefs.getBoolean(showWhileOpenKey) == true -> "open"
                     prefs.getBoolean(showWhileNavigatingKey) == true -> "navigating"
@@ -647,6 +639,19 @@ class PreferenceMigrator private constructor() {
                     sessionState.putLong(Navigator.BEACON_DESTINATION_ID_KEY, it)
                 }
                 prefs.remove(Navigator.BEACON_DESTINATION_ID_KEY)
+            },
+            PreferenceMigration(40, 41) { context, prefs ->
+                val key = context.getString(R.string.pref_barometer_pressure_smoothing)
+                if (prefs.getInt(key) != 0) {
+                    prefs.remove(key)
+                }
+            },
+            PreferenceMigration(41, 42) { context, prefs ->
+                val key = context.getString(R.string.pref_pressure_history)
+                // WHY: The pressure chart no longer offers 4 hours, so the closest option replaces it
+                if (prefs.getString(key) == "4") {
+                    prefs.putString(key, "6")
+                }
             }
         )
 

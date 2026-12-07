@@ -141,8 +141,6 @@
     <!--Weather Tab - Forecasts-->
     <string name="weather_no_change">No change</string>
     <string name="weather_storm">Storm</string>
-    <string name="very_soon">Very soon</string>
-    <string name="soon">Soon</string>
     <!--Astronomy Tab-->
     <string name="sun_does_not_set">does not set</string>
     <string name="sun_does_not_rise">does not rise</string>
@@ -203,6 +201,8 @@
     <string name="theme_sunset_sunrise">Sunrise/sunset</string>
     <string name="pref_night_mode_fullscreen_title">Fullscreen in night mode</string>
     <string name="pref_night_mode_fullscreen_summary">Hide system UI for better night vision preservation</string>
+    <string name="pref_extend_tools_under_status_bar_title">Extend tools under the status bar</string>
+    <string name="pref_extend_tools_under_status_bar_summary">Let tools like the map and camera tools fill the screen behind the status bar</string>
     <string name="coordinate_format_decimal_degrees">Decimal degrees</string>
     <!--A coordinate format as such:  X° X.XXX' N-->
     <string name="coordinate_format_degrees_decimal_minutes">Degrees decimal minutes</string>
@@ -290,10 +290,6 @@
     <string name="pref_navigation_show_azimuth_indicator_summary">Highlight the current bearing on the compass</string>
     <!--Settings - Weather-->
     <string name="pref_storm_alert_sensitivity_title">Storm sensitivity</string>
-    <string name="pref_pressure_history_title">Pressure history</string>
-    <string name="pressure_48_hours">48 hours</string>
-    <string name="pressure_24_hours">24 hours</string>
-    <string name="pressure_12_hours">12 hours</string>
     <string name="pressure_4_hours">4 hours</string>
     <string name="pref_monitor_weather_summary">In the background</string>
     <string name="pref_monitor_weather_title">Monitor weather</string>
@@ -318,6 +314,7 @@
     <string name="pref_category_about">About</string>
     <string name="pref_app_version_title">Version</string>
     <string name="pref_github_title">GitHub</string>
+    <string name="pref_release_notes_title">Release notes</string>
     <string name="pref_email_title">Email developer</string>
     <string name="continue_button">CONTINUE</string>
     <!--Preference Keys (DO NOT TRANSLATE)-->
@@ -334,6 +331,7 @@
     <string name="pref_compass_filter_amt" translatable="false">pref_compass_filter_amt</string>
     <string name="pref_theme" translatable="false">pref_theme</string>
     <string name="pref_night_mode_fullscreen" translatable="false">pref_night_mode_fullscreen</string>
+    <string name="pref_extend_tools_under_status_bar" translatable="false">pref_extend_tools_under_status_bar</string>
     <string name="pref_display_multi_beacons" translatable="false">pref_display_multi_beacons</string>
     <string name="pref_nearby_linear_only" translatable="false">pref_nearby_linear_only</string>
     <string name="pref_storm_alert_sensitivity" translatable="false">pref_storm_alert_sensitivity</string>
@@ -368,10 +366,11 @@
     <string name="pref_auto_declination" translatable="false">pref_auto_declination</string>
     <string name="pref_declination_override_gps_btn" translatable="false">pref_declination_override_gps_btn</string>
     <string name="pref_holder_location" translatable="false">pref_holder_location</string>
-    <string name="pref_auto_location" translatable="false">pref_auto_location</string>
+    <string name="pref_location_source" translatable="false">pref_location_source</string>
     <string name="pref_holder_pressure" translatable="false">pref_holder_pressure</string>
     <string name="pref_show_pressure_in_notification" translatable="false">pref_show_pressure_in_notification</string>
     <string name="pref_open_source_licenses" translatable="false">pref_open_source_licenses</string>
+    <string name="pref_release_notes" translatable="false">pref_release_notes</string>
     <string name="pref_gps_request_permission" translatable="false">pref_gps_request_permission</string>
     <string name="pref_latitude_override" translatable="false">pref_latitude_override</string>
     <string name="pref_longitude_override" translatable="false">pref_longitude_override</string>
@@ -432,6 +431,7 @@
     <string name="pref_privacy_policy_title">Privacy policy</string>
     <string name="pref_privacy_policy" translatable="false">pref_privacy_policy</string>
     <string name="privacy_policy_url" translatable="false">https://kylecorry.com/Trail-Sense/privacy_policy.html</string>
+    <string name="release_notes_url" translatable="false">https://kylecorry.com/Trail-Sense/release-notes/</string>
     <string name="tool_solar_panel_summary">Position solar panels for optimal power production</string>
     <string name="tool_solar_panel_title">Solar Panel Aligner</string>
     <string name="solar_panel_instructions">Place your phone on the face of the solar panel to begin.</string>
@@ -675,7 +675,7 @@
     <string name="gps_cache">GPS cache</string>
     <string name="guide_light_meter_description">How to determine the beam distance of flashlights</string>
     <string name="todays_forecast">Today\'s forecast</string>
-    <string name="tomorrows_forecast">Tomorrow\'s forecast</string>
+    <string name="tonights_forecast">Tonight\'s forecast</string>
     <string name="pref_daily_weather_notification" translatable="false">pref_daily_weather_notification</string>
     <string name="pref_daily_weather_notification_title">Daily weather notification</string>
     <string name="always_on">Always on</string>
@@ -683,6 +683,7 @@
     <string name="battery_usage">%s battery usage</string>
     <string name="high">High</string>
     <string name="moderate">Moderate</string>
+    <string name="medium">Medium</string>
     <string name="low">Low</string>
     <string name="no_gps_signal">No GPS Signal</string>
     <string name="pref_navigation_quick_action_left" translatable="false">pref_navigation_quick_action_left</string>
@@ -715,7 +716,6 @@
     <string name="meteor_shower">Meteor shower</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">Max %d meteors / h</string>
     <string name="pref_meteor_showers_title">Meteor showers</string>
-    <string name="pedometer_disclaimer">The accuracy and battery usage of the pedometer is dependent on your device\'s manufacturer and the step length entered. Try it out at home for a bit to verify battery drain and accuracy before using on the trail.</string>
     <string name="rename">Rename</string>
     <string name="no_maps">No maps</string>
     <string name="on_map">On map</string>
@@ -988,9 +988,6 @@
     <string name="path_exported">Path exported</string>
     <string name="export_path_error">Could not export path</string>
     <string name="pick_file">Pick file</string>
-    <string name="low_amount">Low (%s)</string>
-    <string name="medium_amount">Medium (%s)</string>
-    <string name="high_amount">High (%s)</string>
     <string name="lunar_eclipses">Lunar eclipses</string>
     <string name="total">Total</string>
     <string name="partial">Partial (%s)</string>
@@ -1242,22 +1239,54 @@
     <string name="pressure_system">Pressure system</string>
     <string name="high_pressure_system_description">Associated with fair weather, clear skies, and cooler temperatures.</string>
     <string name="low_pressure_system_description">Associated with poor weather, overcast skies, and warmer temperatures.</string>
-    <string name="weather_front">Weather Front</string>
-    <string name="weather_warm_front">Warm</string>
-    <string name="weather_cold_front">Cold</string>
     <!--%d is an hour, ex. 3-->
     <string name="cloud_stratus_forecast" tools:ignore="PluralsCandidate">May indicate fair weather for the next %d hours if it is foggy, otherwise it may indicate precipitation soon.</string>
     <!--Indicates the next weather to occur, ex then clear or then overcast-->
     <string name="then_weather">then %s</string>
     <!--Clear weather, lack of clouds-->
     <string name="weather_clear">Clear</string>
-    <!--Overcast weather, full of clouds-->
-    <string name="weather_overcast">Overcast</string>
+    <!--Weather with a few clouds, 1 or 2 eighths of the sky covered-->
+    <string name="weather_mostly_clear">Mostly clear</string>
+    <!--Weather with scattered clouds, 3 or 4 eighths of the sky covered-->
+    <string name="weather_partly_cloudy">Partly cloudy</string>
+    <!--Weather with more than half of the sky covered by clouds, 5 to 8 eighths-->
+    <string name="weather_cloudy">Cloudy</string>
     <string name="weather_precipitation">Precipitation</string>
     <string name="weather_wind">Wind</string>
     <string name="wind_speed">Wind speed</string>
     <!--As in, Precipitation Later-->
     <string name="later">Later</string>
+    <string name="weather_within_hours" tools:ignore="PluralsCandidate">within %d hours</string>
+    <!--Shown under a forecast condition, ex. Slight chance within 3 hours.-->
+    <string name="weather_likelihood_slight_chance">Slight chance</string>
+    <!--Shown under a forecast condition, ex. Possible within 3 hours.-->
+    <string name="weather_likelihood_possible">Possible</string>
+    <!--Shown under a forecast condition, ex. Likely within 3 hours.-->
+    <string name="weather_likelihood_likely">Likely</string>
+    <!--%1$s is how likely the weather is, ex. Likely. %2$s is when it arrives, ex. within 3 hours.-->
+    <string name="weather_likelihood_arrival">%1$s %2$s</string>
+    <string name="weather_in_hour_range">in %1$d to %2$d hours</string>
+    <string name="weather_time_range">%1$s – %2$s</string>
+    <string name="weather_forecast">Forecast</string>
+    <!--The weather monitor is the background process that records barometer readings to forecast the weather. It is not a physical device.-->
+    <string name="weather_monitor_off_banner">Weather monitor is off. The forecast won\'t update in the background.</string>
+    <string name="turn_on">Turn on</string>
+    <!--%s is a duration of recorded pressure readings, ex. 6h. Reads as, Based on 6h of readings.-->
+    <string name="weather_based_on_readings">Based on %s of readings</string>
+    <string name="weather_updated_time_ago">Updated %s ago</string>
+    <string name="weather_not_enough_history">Recording pressure. The forecast needs %s of readings.</string>
+    <!--%s is a duration, ex. 3h.-->
+    <string name="weather_readings_out_of_date">No pressure readings in the last %s. The forecast will update after the next reading.</string>
+    <!--The usual temperature range for this place and time of year, based on historic data. Not an example value. %1$s is the low and %2$s is the high, ex. Typical 40°F to 60°F.-->
+    <string name="typical_temperature_range">Typical %1$s to %2$s</string>
+    <string name="dew_point_value">Dew point %s</string>
+    <string name="seen_time_ago">Seen %s ago</string>
+    <string name="pressure_system_value">Pressure system: %s</string>
+    <string name="pressure_falling_fast">Falling fast</string>
+    <string name="pressure_falling">Falling</string>
+    <string name="pressure_steady">Steady</string>
+    <string name="pressure_rising">Rising</string>
+    <string name="pressure_rising_fast">Rising fast</string>
     <string name="now">Now</string>
     <string name="pref_show_map_previews" translatable="false">pref_show_map_previews</string>
     <string name="pref_show_map_previews_title">Show map previews</string>
@@ -1392,7 +1421,6 @@
     <string name="reset_calibration">Reset calibration</string>
     <string name="pref_reset_thermometer_calibration_button" translatable="false">pref_reset_thermometer_calibration_button</string>
     <string name="pref_thermometer_user_guide_button" translatable="false">pref_thermometer_user_guide_button</string>
-    <string name="pref_debug_weather_timing" translatable="false">pref_debug_weather_timing</string>
     <string name="backup">Backup</string>
     <string name="restore">Restore</string>
     <string name="pref_backup_settings" translatable="false">pref_backup_settings</string>
@@ -1476,6 +1504,9 @@
     <string name="pref_use_compact_mode" translatable="false">pref_use_compact_mode</string>
     <string name="compass_dynamic_colors">Compass dynamic colors</string>
     <string name="compass_dynamic_colors_summary">Use dynamic colors for cardinal directions</string>
+    <string name="pref_use_app_theme_for_widgets" translatable="false">pref_use_app_theme_for_widgets</string>
+    <string name="use_app_theme_for_widgets">Use app theme for widgets</string>
+    <string name="use_app_theme_for_widgets_summary">Widgets follow the app\'s dynamic colors setting instead of always using system colors</string>
     <string name="screen_flashlight_full_name">Screen flashlight</string>
     <string name="view_in_3d">View in 3D</string>
     <string name="locate">Locate</string>
@@ -1777,6 +1808,8 @@
     <string name="speed">Speed</string>
     <string name="climate_temperature_amount">Temperature: %s</string>
     <string name="climate_precipitation_amount">Precipitation: %s monthly total</string>
+    <string name="climate_wind_amount">Wind: %1$s from %2$s</string>
+    <string name="climate_cloud_cover_amount">Cloud cover: %s</string>
     <string name="source_era5">Source: ERA5</string>
     <string name="source_merra_2">Source: MERRA-2</string>
     <string name="climate_tropical_monsoon">Tropical monsoon</string>
@@ -1824,6 +1857,8 @@
     <string name="pref_high_detail_mode_summary">Loads more tiles for higher quality. Uses more memory.</string>
     <string name="pref_map_keep_unlocked" translatable="false">pref_map_keep_unlocked</string>
     <string name="pref_map_high_detail_mode" translatable="false">pref_map_high_detail_mode</string>
+    <string name="pref_show_zoom_buttons" translatable="false">pref_show_zoom_buttons</string>
+    <string name="pref_show_zoom_buttons_title">Show zoom buttons</string>
     <string name="pref_navigation_high_detail_mode" translatable="false">pref_navigation_high_detail_mode</string>
     <string name="declination">Declination</string>
     <string name="pref_pedometer_use_alarm_for_distance_alert" translatable="false">pref_pedometer_use_alarm_for_distance_alert</string>
@@ -1946,8 +1981,6 @@
     <string name="default_widget_theme">Default widget theme</string>
     <string name="navigation_cancelled">Navigation cancelled</string>
     <string name="elevation_value">Elevation: %s</string>
-    <string name="pref_show_pressure_forecast" translatable="false">pref_show_pressure_forecast</string>
-    <string name="show_pressure_forecast">Show pressure forecast on chart</string>
     <!--Minute of angle (for shooting)-->
     <string name="moa_amount">%s MOA</string>
     <!--mil (for shooting)-->

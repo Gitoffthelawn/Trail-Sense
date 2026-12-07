@@ -1,136 +1,84 @@
 # Weather Forecast
 
-This documents the Sol weather forecast algorithm. It is a rule-based forecast derived from the pressure history and logged clouds.
+The weather forecast is five small neural networks trained on hourly observations from 508 weather stations around the world. They run on the device and don't need the Internet. The training, the calibration and the export are in the Trail Sense Earth Model project (`generate-weather-model.py`). Before it exports, it checks that the forecast responds to pressure the way a forecaster expects, such as a faster fall raising the chance of precipitation and storms.
 
-## Inputs and Output
+## Inputs
 
-Inputs:
+- **Pressure**: The sea level pressure minus 1013 hPa, and its change over the past 1, 2, 3, 4, 6, 8, 10, 12, 15, 18, 21, 24, 30, 36, 42 and 48 hours. The daily pressure tide is removed first.
+- **Has pressure**: 1 if there is a recent pressure history, otherwise 0. Without one, the pressure inputs are 0.
+- **History length**: The hours from the oldest reading in the past 48 hours to the latest.
+- **Time**: The solar time of day and the time of year, each as a sine and cosine. The time of year is shifted by half a year in the southern hemisphere.
+- **Climate**: The historic low and high temperatures for the day, the log of the historic monthly precipitation, the historic mean wind for the day (east and north), and the historic mean cloud cover for the day.
+- **Logged clouds**: For the past hour and for 1 to 4 hours ago, whether a clear sky was logged and each cloud type logged.
 
-- **Pressure readings**: Barometer readings over time.
-- **Cloud readings**: Logged clouds over time. A reading with no cloud genus means a clear sky.
-- **Daily temperature range**: The expected low and high for the next 24 hours (or less), if available.
-- **Time**: The time to forecast from.
-- **Pressure change threshold**: The pressure change rate (hPa/hr) at which pressure is considered rising or falling.
-- **Storm change threshold**: The pressure change rate (hPa/hr) at which a falling pressure is considered a storm.
+Every network takes the same 51 inputs, in the order of `WeatherModel.FEATURES`.
 
-Output is a list of two forecasts:
+## Outputs
 
-1. **Now**: The conditions, front, pressure system, and pressure tendency, along with the time the conditions arrive (if known).
-2. **Later**: The conditions and pressure system expected after the current conditions.
+Each network gives the chance of its conditions in the next 3 hours, in 3 to 6 hours, and in 6 to 14 hours, as the NWS defines them. A window counts when at least half of its hours have a report.
 
-Conditions are a combination of clear, overcast, precipitation (with rain or snow, if known), storm, thunderstorm, and wind.
+| Network       | Outputs                                                                                                     | Windows          |
+|---------------|-------------------------------------------------------------------------------------------------------------|------------------|
+| Precipitation | At least 0.25 mm of precipitation (any precipitation code where no depth is reported), and whether most of it is snow or ice | 0-3, 3-6, 6-14 h |
+| Wind          | A sustained wind of 20 mph or a 35 knot gust                                                                | 0-3, 3-6, 6-14 h |
+| Cloud         | Mean sky cover of at least 1, 3 and 5 eighths                                                               | 0-3, 3-6, 6-14 h |
+| Thunder       | Thunderstorm                                                                                                | 0-3, 3-6, 6-14 h |
+| Storm         | Thunder, Wind Advisory wind (sustained 31 mph or a 46 mph gust), heavy precipitation (a + code or 7.6 mm in an hour), or freezing precipitation | 0-3 h |
 
-## Preparing the Observations
+Each chance is calibrated with a piecewise linear map fitted on stations held out of training, so a 30% chance happens about 30% of the time. A map has 16 knots: 11 for equal shares of the chances, and 5 that split the top share down to 2,000 chances each, so rare high chances (such as a storm) aren't flattened to the rate of the top share. Wind and cloud have a map for each latitude band (below 23.5, 23.5 to 35, 35 to 55, and 55 degrees or more). Every output has a separate map for when clouds are logged.
 
-Only readings from the 48 hours before the forecast time are used, in time order.
+The app shows:
 
-Clouds are only used if at least one was logged in the last 24 hours. Otherwise, all clouds are ignored, so the forecast is based on pressure alone.
+- **Precipitation, wind and thunderstorm** in each window where the chance reaches the threshold for the forecast sensitivity. The medium threshold maximizes HSS; low and high forecast the event 2/3 and 1.5 times as often.
+- **Rain or snow** in place of precipitation, by whether the snow chance for that window reaches its threshold.
+- **The sky** (clear, mostly clear, partly cloudy or cloudy) in each window, whichever is likeliest.
+- **The storm alert** when the storm chance in the next 3 hours reaches the threshold for the storm sensitivity, which maximizes the F0.5 score at medium.
 
-## Forecast Factors
+## Architecture
 
-### Pressure Tendency
+Each network has:
 
-The tendency compares the latest pressure reading with the reading closest to 3 hours before it (not including the latest reading itself). The change rate is the pressure difference divided by the time between those two readings.
+- 51 inputs, standardized.
+- Two hidden layers of ReLU units. The units that L2 regularization shrank to nothing are removed, leaving 26 and 13 (precipitation), 29 and 14 (wind), 32 and 19 (cloud), 16 and 5 (thunder), and 18 and 6 (storm).
+- A sigmoid for each output, or a softmax over outputs that can't happen together (the cloud levels in a window) with an implicit case where none of them happen.
 
-| Characteristic | Change rate (hPa/hr)                   |
-|----------------|----------------------------------------|
-| Falling fast   | At most `-(threshold + 2/3)`           |
-| Falling        | At most `-threshold`                   |
-| Steady         | Between the falling and rising limits  |
-| Rising         | At least `threshold`                   |
-| Rising fast    | At least `threshold + 2/3`             |
+They are trained with Adam on the cross entropy of each output, with L2 regularization of 3e-4, for 120 epochs with a cosine learning rate decay. Training includes copies of each sample with a shorter, thinned and noisy pressure history, as a phone records it, and copies with no pressure history.
 
-If there are fewer than two pressure readings, or both readings are at the same time, the tendency is steady with no change.
+## Files
 
-### Pressure System
+The networks are app assets, one file per network in `app/src/main/assets/weather/`. `WeatherModel` reads them for each forecast, so they don't stay in memory. Each file is little-endian:
 
-Based on the latest pressure reading. There is no pressure system if there are no readings.
+- `TSWN`, the format version (int32), the number of inputs, the number of layers, then each layer's number of outputs (int32).
+- The softmax groups: their count, then each group's size and output indices (int32).
+- Each layer's weights (outputs x inputs, row by row) then biases (float32). The standardization is folded into the first layer, so it takes the raw inputs.
+- The chances: their count, then for each its name (int32 length and UTF-8), the outputs it adds up (count and indices), the number of calibration maps without logged clouds (1, or 4 for the latitude bands), each of those maps and then the map for logged clouds (16 chances then 16 calibrated chances, float32), and the low, medium and high thresholds (float32, NaN when not compared to one).
 
-- **High**: At least 1022.689 hPa.
-- **Low**: At most 1009.144 hPa.
-- Otherwise, neither.
+`WeatherNetworkTest` checks the app's chances against `app/src/test/resources/weather/weather_model_golden.csv`, which the export writes.
 
-### Cloud Patterns
+## Accuracy
 
-The clouds are compared against sequences of cloud groups that indicate a front is approaching. The cloud history must match a pattern exactly to indicate a front. The most recent reading must be in the pattern's last group. Going backward in time, each reading must belong to the current group or the group before it. A reading that doesn't belong (including a clear sky) or a skipped group means there is no match. The oldest reading must be in the pattern's first group.
+Heidke skill score (HSS) at the medium threshold at stations held out of training (5 folds by station). 1 is perfect and 0 is no better than chance. Pooled scores reward telling wet or cold places from dry or warm ones, so the station mean (the mean of each station's score) shows the skill at one place. The station mean only counts stations with at least 100 samples, 10 of them with the condition. Logged clouds are stood in for by the cloud types or clear sky each station reports. Snow is only scored when there is precipitation, and the sky levels are scored at the threshold that maximizes HSS.
 
-The cloud groups are:
+| Condition                        | No clouds, station mean | No clouds, pooled | Clouds, station mean | Clouds, pooled |
+|----------------------------------|-------------------------|-------------------|----------------------|----------------|
+| Precipitation, next 3 h          | 0.18                    | 0.32              | 0.33                 | 0.45           |
+| Precipitation, 3 to 6 h          | 0.14                    | 0.31              | 0.21                 | 0.36           |
+| Precipitation, 6 to 14 h         | 0.18                    | 0.32              | 0.21                 | 0.35           |
+| Snow, next 3 h                   | 0.59                    | 0.83              | 0.65                 | 0.87           |
+| Snow, 3 to 6 h                   | 0.59                    | 0.83              | 0.67                 | 0.87           |
+| Snow, 6 to 14 h                  | 0.57                    | 0.82              | 0.66                 | 0.86           |
+| Wind, next 3 h                   | 0.13                    | 0.29              | 0.13                 | 0.26           |
+| Wind, 3 to 6 h                   | 0.12                    | 0.28              | 0.12                 | 0.25           |
+| Wind, 6 to 14 h                  | 0.12                    | 0.30              | 0.12                 | 0.27           |
+| Thunderstorm, next 3 h           | 0.11                    | 0.17              | 0.30                 | 0.31           |
+| Thunderstorm, 3 to 6 h           | 0.08                    | 0.13              | 0.13                 | 0.17           |
+| Thunderstorm, 6 to 14 h          | 0.10                    | 0.20              | 0.12                 | 0.21           |
+| Storm, next 3 h                  | 0.13                    | 0.17              | 0.25                 | 0.28           |
+| Mostly clear or more, next 3 h   | 0.12                    | 0.41              | 0.46                 | 0.73           |
+| Partly cloudy or more, next 3 h  | 0.17                    | 0.36              | 0.43                 | 0.60           |
+| Cloudy, next 3 h                 | 0.16                    | 0.35              | 0.36                 | 0.52           |
+| Mostly clear or more, 6 to 14 h  | 0.10                    | 0.41              | 0.22                 | 0.55           |
+| Partly cloudy or more, 6 to 14 h | 0.17                    | 0.37              | 0.24                 | 0.46           |
+| Cloudy, 6 to 14 h                | 0.15                    | 0.35              | 0.22                 | 0.40           |
 
-- **Cirro**: Cirrus, cirrocumulus, cirrostratus.
-- **Alto**: Altocumulus, altostratus.
-- **Warm**: Stratus, nimbostratus.
-- **Cold**: Cumulus, cumulonimbus.
-
-| Pattern                    | Indicates   |
-|----------------------------|-------------|
-| Cirro, alto, warm          | Warm front  |
-| Nimbostratus               | Warm front  |
-| Cirro, alto, cold          | Cold front  |
-| Cumulonimbus               | Cold front  |
-| Cirro, alto                | A front (unknown type) |
-
-### Fronts
-
-A cold front is indicated by the clouds, or by the pressure rising (rising or rising fast). A warm front is indicated by the pressure falling (falling or falling fast) or by the clouds, but only if it is not already a cold front. If neither applies, there is no front.
-
-The forecast also tracks the front indicated by the clouds alone, which is used by the storm and wind predictions.
-
-### Current Cloud
-
-The most recent cloud reading, if it is within 3 hours of the forecast time. Stratus, nimbostratus, stratocumulus, and altostratus are overcast clouds.
-
-## Current Conditions
-
-Each condition is predicted independently, so there can be several at once.
-
-| Condition     | Likely when                                                                                                                                                                                  |
-|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Storm         | The pressure is not rising, and either the clouds indicate a cold front or the pressure is falling by at least the storm threshold (in hPa/hr).                                              |
-| Thunderstorm  | A storm is likely, the front is cold, and the daily high is above 55°F (about 12.8°C). Without a daily temperature range, this is never likely.                                              |
-| Precipitation | The pressure is not rising, and either there is a warm front or the clouds indicate any front.                                                                                               |
-| Wind          | The pressure is changing rapidly (rising fast or falling fast), or the clouds indicate a cold front and the pressure is not rising.                                                          |
-| Clear         | If there is a current cloud, and it is a clear sky. If there is no current cloud, the pressure system is high and the pressure is steady or rising. Never if the current cloud is overcast.  |
-| Overcast      | If there is a current cloud, and it is an overcast cloud. If there is no current cloud, the pressure system is low and the pressure is steady or falling.                                    |
-
-Some conditions imply others, which are then added:
-
-- A storm adds precipitation and wind.
-- Precipitation adds overcast, and a precipitation type if the daily temperature range is known: rain if the low is above 0°C, snow if the high is at most 0°C. If the range spans freezing, no type is added.
-
-## Later Conditions
-
-The later forecast is based on where the weather is heading. It has no front or tendency, and precipitation is never predicted.
-
-| Forecast        | Likely when                                                                                                                                                              |
-|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Clear later     | There is a cold front and the pressure system is not low, or the current cloud is a clear sky or overcast cloud with a high pressure system and steady pressure.         |
-| Overcast later  | There is a warm front and the pressure system is not high, or the current cloud is a clear sky or overcast cloud with a low pressure system and steady pressure.         |
-| High pressure   | There is a cold front and the pressure system is not low, or the pressure system is high and steady.                                                                     |
-| Low pressure    | There is a warm front and the pressure system is not high, or the pressure system is low and steady.                                                                     |
-
-The later pressure system is high if high pressure is likely, otherwise low if low pressure is likely, otherwise none.
-
-## Arrival Time
-
-The arrival time is the time the current conditions are expected to begin, or unknown.
-
-- If there is exactly one condition, and it is wind or a clear or overcast sky with steady pressure, the conditions are already here, so the arrival time is the forecast time.
-- If precipitation is not one of the conditions, the arrival time is unknown.
-- Otherwise, it is estimated from the clouds. Each cloud type is expected to be followed by precipitation after a delay from when it was logged.
-
-  | Cloud                       | Delay (hours) |
-  |-----------------------------|---------------|
-  | Cirrus                      | 12 to 24      |
-  | Cirrocumulus                | 8 to 12       |
-  | Cirrostratus                | 10 to 15      |
-  | Altocumulus                 | 0 to 12       |
-  | Altostratus                 | 0 to 8        |
-  | Stratus, cumulus            | 0 to 3        |
-  | Nimbostratus, cumulonimbus  | 0             |
-  | Stratocumulus, clear sky    | No estimate   |
-
-  Only the clouds in the first front pattern that matches are used, or all clouds if none matches (a match here does not need to be exact). Starting with the most recent cloud, each delay range (offset by the time the cloud was logged) is intersected with the others, stopping at the first range that doesn't overlap. The arrival time is the middle of the resulting range, or unknown if there is none.
-
-## Missing Current Conditions
-
-If no current conditions are predicted (ex. a steady pressure with no clouds), they are inferred from earlier forecasts. Starting with the most recent pressure or cloud reading before the forecast time, and moving back through the readings, the forecast is recalculated as of each reading's time. This stops once it reaches readings more than 8 hours old. The first earlier forecast with conditions is used, preferring its later conditions over its current ones. Those conditions replace the current conditions of the forecast. Everything else, including the arrival time, is unchanged.
+The calibrated chances are within 0.007 of the observed rate at held out stations. At stations on continents held out of training (folds by longitude), they are within 0.005 for precipitation, thunderstorm and storm, 0.006 for wind, and 0.024 for the sky levels without logged clouds.

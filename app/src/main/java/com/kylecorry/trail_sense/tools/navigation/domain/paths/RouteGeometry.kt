@@ -25,9 +25,6 @@ internal class Snap(
     val offset: Float
 )
 
-/**
- * Spatial queries over a polyline, with positions given as distances along it.
- */
 internal class RouteGeometry(private val routePoints: List<Coordinate>) {
     private val latitudes = DoubleArray(routePoints.size) { routePoints[it].latitude }
     private val longitudes = DoubleArray(routePoints.size) { routePoints[it].longitude }
@@ -35,7 +32,6 @@ internal class RouteGeometry(private val routePoints: List<Coordinate>) {
     private val lastSegment = routePoints.lastIndex - 1
     val length: Float = cumulativeDistances.last()
 
-    /** The distance along the route to the point at [pointIndex]. */
     fun distanceAt(pointIndex: Int): Float = cumulativeDistances[pointIndex]
 
     /**
@@ -86,7 +82,6 @@ internal class RouteGeometry(private val routePoints: List<Coordinate>) {
         return interpolate(segment, fractionAlong(segment, distance))
     }
 
-    // Projects the plane's origin onto the part of the segment between minDistance and maxDistance
     private fun projectOnto(
         segment: Int,
         plane: LocalPlane,
@@ -109,7 +104,6 @@ internal class RouteGeometry(private val routePoints: List<Coordinate>) {
         )
     }
 
-    // How far along the line from a to b the closest point to the origin is
     private fun closestFractionToOrigin(a: Vector2, b: Vector2): Float {
         val ab = b - a
         val squaredLength = ab.squaredMagnitude()
@@ -124,8 +118,6 @@ internal class RouteGeometry(private val routePoints: List<Coordinate>) {
         return Snap(segment, fraction, clamped, location.distanceTo(interpolate(segment, fraction)))
     }
 
-    // The first segment that ends at or after the distance. The last segment is never searched
-    // since it is the fallback.
     private fun segmentContaining(distance: Float): Int {
         return BinarySearch.firstIndex(lastSegment) { cumulativeDistances[it + 1] >= distance }
     }
@@ -146,18 +138,11 @@ internal class RouteGeometry(private val routePoints: List<Coordinate>) {
         return Coordinate(latitude, longitudes[segment] + fraction * longitudeChange)
     }
 
-    /**
-     * A flat approximation of the area around [origin] in meters east (x) and north (y) of it. It is
-     * accurate over the distances that route segments span, and much cheaper than geodesic math.
-     */
+    // WHY: A flat approximation is accurate over route segment distances and much cheaper than geodesic math
     private class LocalPlane(origin: Coordinate) {
         private val originLatitude = origin.latitude
         private val originLongitude = origin.longitude
         private val metersPerDegreeLongitude = METERS_PER_DEGREE * Trigonometry.cosDegrees(originLatitude)
-
-        fun toMeters(coordinate: Coordinate): Vector2 {
-            return toMeters(coordinate.latitude, coordinate.longitude)
-        }
 
         fun toMeters(latitude: Double, longitude: Double): Vector2 {
             return Vector2(

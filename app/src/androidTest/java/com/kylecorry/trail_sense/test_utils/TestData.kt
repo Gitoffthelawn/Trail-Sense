@@ -50,6 +50,7 @@ import com.kylecorry.trail_sense.tools.tides.infrastructure.persistence.TideTabl
 import com.kylecorry.sol.science.oceanography.Tide
 import com.kylecorry.trail_sense.tools.weather.domain.RawWeatherObservation
 import com.kylecorry.trail_sense.tools.weather.infrastructure.persistence.WeatherRepo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import java.time.Duration
 import java.time.Instant
@@ -64,7 +65,7 @@ object TestData {
      * Removes all seeded and recorded data (paths, beacons, readings, etc.)
      */
     fun clear() {
-        AppDatabase.getInstance(context).clearAllTables()
+        runBlocking(Dispatchers.IO) { AppDatabase.getInstance(context).clearAllTables() }
     }
 
     fun addBeacon(
@@ -167,7 +168,8 @@ object TestData {
         age: Duration,
         altitudeMeters: Float = 0f,
         temperatureCelsius: Float = 15f,
-        humidity: Float? = null
+        humidity: Float? = null,
+        location: Coordinate = Coordinate.zero
     ) = runBlocking {
         WeatherRepo.getInstance(context).add(
             Reading(
@@ -176,7 +178,8 @@ object TestData {
                     pressureHpa,
                     altitudeMeters,
                     temperatureCelsius,
-                    humidity = humidity
+                    humidity = humidity,
+                    location = location
                 ),
                 Instant.now().minus(age)
             )
@@ -193,7 +196,8 @@ object TestData {
         duration: Duration,
         endAge: Duration = Duration.ofMinutes(1),
         interval: Duration = Duration.ofMinutes(15),
-        altitudeMeters: Float = 0f
+        altitudeMeters: Float = 0f,
+        location: Coordinate = Coordinate.zero
     ) {
         val steps = (duration.toMinutes() / interval.toMinutes()).toInt()
         for (i in 0..steps) {
@@ -201,7 +205,8 @@ object TestData {
             addWeatherReading(
                 startHpa + (endHpa - startHpa) * fraction,
                 endAge + interval.multipliedBy((steps - i).toLong()),
-                altitudeMeters
+                altitudeMeters,
+                location = location
             )
         }
     }

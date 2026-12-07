@@ -168,7 +168,6 @@
     <string name="no_gps_signal">Nincs GPS Jel</string>
     <string name="meteor_shower">Meteorzivatar</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">Max %d meteor / ó</string>
-    <string name="pedometer_disclaimer">A lépésszámláló pontossága és akkumulátorhasználata függ az eszközöd gyártójától és a megadott lépéshossztól. Próbáld ki egy kicsit otthon, hogy ellenőrizd az akkuhasználatot és a pontosságot, mielőtt terepen használnád.</string>
     <string name="rename">Átnevezés</string>
     <string name="no_maps">Nincsenek térképek</string>
     <string name="previous">Előző</string>
@@ -256,7 +255,6 @@
     <string name="precise_nautical_miles_format">%s teng. mérf.</string>
     <string name="disclaimer_message_title">Felelősségi Nyilatkozat</string>
     <string name="app_disclaimer_message_title">Felelősségi Nyilatkozat / felhasználási feltételek</string>
-    <string name="pressure_48_hours">48 óra</string>
     <string name="true_north">Valós észak</string>
     <string name="compass_auto_declination">Elhajlás automatikus állítása</string>
     <string name="pref_num_visible_beacons_title">Közeli jelzőpontok</string>
@@ -397,7 +395,6 @@
     <string name="pref_adjust_for_temperature_summary">Hőmérséklet használata tengerszinti nyomás-átalakításokban</string>
     <string name="pref_display_multi_beacons_title">Közeli jelzőpontok mutatása</string>
     <string name="pref_display_multi_beacons_summary">Legközelebbi jelzőpontok mutatása az iránytűn</string>
-    <string name="pressure_12_hours">12 óra</string>
     <string name="pressure_4_hours">4 óra</string>
     <string name="pref_sun_time_mode_title">Napkelte / Napnyugta időpontjai</string>
     <string name="error_occurred_message">A Trail Sense hibába futott. Kérlek, írj e-mailt a fejlesztőnek a hiba javításához.</string>
@@ -487,8 +484,6 @@
     <string name="old">Régi</string>
     <string name="navigate">Navigálás</string>
     <string name="no_paths">Nincsenek ösvények</string>
-    <string name="low_amount">Alacsony (%s)</string>
-    <string name="medium_amount">Közepes (%s)</string>
     <string name="lunar_eclipse">Holdfogyatkozás</string>
     <string name="astronomy_alerts">Csillagászati figyelmeztetések</string>
     <string name="tilt">Dőlés</string>
@@ -551,7 +546,6 @@
     <string name="precise_percent_format">%s%%</string>
     <string name="battery_capacity_format">%s mAh</string>
     <string name="charging_slow">Lassú töltés (%s)</string>
-    <string name="soon">Hamarosan</string>
     <string name="other">Egyéb</string>
     <string name="one">1</string>
     <string name="water_boil_timer_done_title">A vízforralás kész</string>
@@ -561,7 +555,6 @@
     <string name="weather_no_change">Változatlan marad</string>
     <string name="waning_crescent">Fogyó sarló</string>
     <string name="weather_storm">Vihar</string>
-    <string name="very_soon">Nagyon hamar</string>
     <string name="third_quarter">Utolsó negyed</string>
     <string name="first_quarter">Első negyed</string>
     <string name="waxing_crescent">Növekvő sarló</string>
@@ -590,7 +583,6 @@
     <string name="pref_monitor_weather_summary">A háttérben</string>
     <string name="pref_monitor_weather_title">Időjárás monitorozása</string>
     <string name="always">Mindig</string>
-    <string name="pressure_24_hours">24 óra</string>
     <string name="pref_open_source_licenses_title">Licenszek</string>
     <string name="pref_center_sun_and_moon_title">Nap/Hold középen tartása</string>
     <string name="pref_email_title">E-mailezés a fejlesztővel</string>
@@ -669,7 +661,6 @@
     <string name="gps_cache">GPS gyorsítótár</string>
     <string name="guide_light_meter_description">Hogyan határozzuk meg zseblámpák hatósugarát</string>
     <string name="todays_forecast">Mai előrejelzés</string>
-    <string name="tomorrows_forecast">Holnapi előrejelzés</string>
     <string name="service_update_frequency">Frissít %s-nként</string>
     <string name="screen_flashlight">Kijelző</string>
     <string name="pedometer">Lépésszámláló</string>
@@ -707,7 +698,6 @@
     <string name="packing_lists">Csomagjegyzékek</string>
     <string name="base_elevation">Kezdő magasság</string>
     <string name="no_packing_lists">Nincsenek csomagjegyzékek</string>
-    <string name="high_amount">Magas (%s)</string>
     <string name="lunar_eclipses">Holdfogyatkozások</string>
     <string name="total">Teljes</string>
     <string name="partial">Részleges (%s)</string>
@@ -761,7 +751,6 @@
     <string name="never">Soha</string>
     <string name="pref_adjust_for_temperature_title">Faktor hőmérsékletben</string>
     <string name="pref_show_sun_moon_compass_title">Nap/Hold mutatása az iránytűn</string>
-    <string name="pref_pressure_history_title">Nyomás előzmények</string>
     <string name="calibrate_compass_dialog_content">Forgasd a készüléket 8-as alakban vagy minden irányba néhányszor, nyomd meg a(z) %s-t ha végeztél.</string>
     <string name="sun_actual">Valós</string>
     <string name="two">2</string>
@@ -866,11 +855,7 @@
     <string name="camera_unavailable">Kamera nem elérhető</string>
     <string name="high_pressure">Magas</string>
     <string name="pressure_system">Nyomásrendszer</string>
-    <string name="weather_front">Időjárási Front</string>
-    <string name="weather_warm_front">Meleg</string>
-    <string name="weather_cold_front">Hideg</string>
     <string name="weather_clear">Tiszta</string>
-    <string name="weather_overcast">Felhős</string>
     <string name="weather_wind">Szél</string>
     <string name="later">Később</string>
     <string name="pref_show_map_previews_title">Térkép előnézetek mutatása</string>

@@ -32,7 +32,6 @@ class ToolDeclinationFragment : TrailSenseReactiveFragment(R.layout.fragment_too
         val loadingIndicator = useMemo(locationView, loadingView) {
             MultiLoadingIndicator(
                 listOf(
-                    // TODO: Disable the coordinate view instead
                     ViewLoadingIndicator(locationView, true),
                     ViewLoadingIndicator(loadingView)
                 )
@@ -41,7 +40,7 @@ class ToolDeclinationFragment : TrailSenseReactiveFragment(R.layout.fragment_too
 
         useLoadingIndicator(!isLocationUpToDate, loadingIndicator)
 
-        // Purposely excluding initial location from this hook
+        // WHY: initialLocation is deliberately left out of this hook's keys
         useEffect(locationView) {
             locationView.coordinate = initialLocation
             locationView.setOnCoordinateChangeListener {

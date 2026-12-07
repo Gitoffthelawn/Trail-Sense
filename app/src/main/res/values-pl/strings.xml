@@ -40,11 +40,7 @@
     <string name="today">Dziś</string>
     <string name="tomorrow">Jutro</string>
     <string name="yesterday">Wczoraj</string>
-    <string name="pressure_48_hours">48 godzin</string>
-    <string name="pressure_24_hours">24 godziny</string>
-    <string name="pressure_12_hours">12 godzin</string>
     <string name="pressure_4_hours">4 godziny</string>
-    <string name="pref_pressure_history_title">Historia ciśnienia</string>
     <string name="waning_crescent">Ubywający sierp</string>
     <string name="new_moon">Nów</string>
     <string name="advanced">Zaawansowane</string>
@@ -386,7 +382,6 @@
     <string name="tool_light_meter_title">Światłomierz</string>
     <string name="beam_distance">%s odległość wiązki</string>
     <string name="pref_daily_weather_time_title">Czas codziennej prognozy pogody</string>
-    <string name="tomorrows_forecast">Prognoza na jutro</string>
     <string name="battery_power_ac">AC</string>
     <string name="low">Niskie</string>
     <string name="moderate">Średnia</string>
@@ -581,7 +576,6 @@
     <string name="clear_amounts">Wyczyść ilości</string>
     <string name="desired_amount">Docelowa ilość</string>
     <string name="packed_amount">Zapakowana ilość</string>
-    <string name="pedometer_disclaimer">Dokładność oraz użycie baterii przez krokomierz zależą od producenta urządzenia oraz wprowadzonej długości kroku. Wypróbuj przez chwilę w domu, aby sprawdzić dokładność oraz użycie baterii przed korzystaniem na szlaku.</string>
     <string name="action_inventory_clear_confirm">Wyczyścić wszystkie spakowane ilości\?</string>
     <string name="lightning_dangerously_close">Błyskawica niebezpiecznie blisko</string>
     <string name="partial">Częściowe (%s)</string>
@@ -589,9 +583,6 @@
     <string name="astronomy_alerts">Alerty astronomiczne</string>
     <string name="lunar_eclipse">Zaćmienie księżyca</string>
     <string name="lunar_eclipses">Zaćmienia księżyca</string>
-    <string name="high_amount">Wysoka (%s)</string>
-    <string name="medium_amount">Średnia (%s)</string>
-    <string name="low_amount">Niska (%s)</string>
     <string name="pick_file">Wybierz plik</string>
     <string name="no_paths">Brak ścieżek</string>
     <string name="navigate">Nawigacja</string>
@@ -684,8 +675,6 @@
     <string name="keep_forever">Zachowaj na zawsze</string>
     <string name="weather_no_change">Bez zmian</string>
     <string name="weather_storm">Burza</string>
-    <string name="very_soon">Niebawem</string>
-    <string name="soon">Niedługo</string>
     <string name="dashed">Przerywany</string>
     <string name="distance_unset">Odległość nieustawiona</string>
     <string name="pref_clinometer_lock_with_volume_buttons_title">Blokuj przyciskami głośności</string>
@@ -829,7 +818,6 @@
     <string name="no">Nie</string>
     <string name="historic_temperatures">Historyczne temperatury</string>
     <string name="historic_temperatures_full_disclaimer" tools:ignore="PluralsCandidate">Temperatury są oparte na %d letniej średniej danych historycznych oraz mogą nie odzwierciedlać aktualnych warunków pogodowych.</string>
-    <string name="weather_cold_front">Zimno</string>
     <string name="tool_climate_summary">Wyświetl historyczne temperatury</string>
     <string name="cold">Zimno</string>
     <string name="print">Drukuj</string>
@@ -840,7 +828,6 @@
         <item quantity="other">%d pływów</item>
     </plurals>
     <string name="rotation_amount">Rotacja: %s</string>
-    <string name="weather_warm_front">Ciepło</string>
     <string name="now">Teraz</string>
     <string name="altimeter_cache">Pamięć podręczna wysokościomierza</string>
     <plurals name="waypoints_deleted">
@@ -899,7 +886,6 @@
     <string name="weather_clear">Bezchmurno</string>
     <string name="weather_precipitation">Opad</string>
     <string name="solar_eclipse">Zaćmienie słońca</string>
-    <string name="weather_front">Front pogodowy</string>
     <string name="low_tide_letter">O</string>
     <string name="altocumulus_forecast" tools:ignore="PluralsCandidate">Mogą wskazywać na opady lub burzę w ciągu najbliższych %d godzin.</string>
     <string name="gps_satellites">Satelity GPS</string>
@@ -979,7 +965,6 @@
     <string name="low_pressure_system_description">Kojarzony ze złą pogodą, zachmurzonym niebem oraz cieplejszymi temperaturami.</string>
     <string name="cloud_stratus_forecast" tools:ignore="PluralsCandidate">Mogą wskazywać na dobrą pogodę w ciągu najbliższych %d godzin, jeśli jest mgliście, w przeciwnym razie mogą wskazywać na nadchodzące opady.</string>
     <string name="then_weather">następnie %s</string>
-    <string name="weather_overcast">Pochmurno</string>
     <string name="blank">Pusta</string>
     <string name="compass_source_legacy_ts">Starsze (Trail Sense)</string>
     <string name="compass_source_legacy_android">Starsze (Android)</string>
@@ -1383,7 +1368,6 @@
     <string name="battery_tip_other">Wyłącz urządzenie, wymuś zatrzymanie aplikacji, wyłącz lub odinstaluj aplikacje, wyłącz automatyczną aktualizację/kopie zapasową.</string>
     <string name="default_widget_theme">Domyślny motyw widżetu</string>
     <string name="elevation_value">Wysokość: %s</string>
-    <string name="show_pressure_forecast">Pokaż prognozę ciśnienia na wykresie</string>
     <string name="moa_amount">%s MOA</string>
     <string name="mil_amount">%s mil</string>
     <string name="uses_g1_drag_model">Użyj modelu oporu G1</string>

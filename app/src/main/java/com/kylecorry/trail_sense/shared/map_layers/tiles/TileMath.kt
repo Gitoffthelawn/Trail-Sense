@@ -19,7 +19,6 @@ object TileMath {
         bounds: CoordinateBounds,
         zoom: Int
     ): List<Tile> {
-        // If the bounds crosses the -180/180 line, split this into 2 calls - one for each hemisphere
         if (Coordinate.toLongitude(bounds.west) > Coordinate.toLongitude(bounds.east)) {
             val leftBounds = CoordinateBounds(
                 bounds.south,
@@ -48,7 +47,6 @@ object TileMath {
         val yMin = northEast.y.coerceAtMost(n - 1)
         val yMax = southWest.y.coerceAtMost(n - 1)
 
-        // If range is greater than 100, return an empty list
         if (xMax - xMin > 100 || yMax - yMin > 100) {
             return emptyList()
         }

@@ -28,7 +28,6 @@ import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.main.MainActivity
 import com.kylecorry.trail_sense.main.TrailSenseApplicationInitializer
-import com.kylecorry.trail_sense.main.persistence.AppDatabase
 import com.kylecorry.trail_sense.settings.migrations.PreferenceMigrator
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.extensions.findNavController
@@ -102,11 +101,15 @@ object TestUtils {
         }
     }
 
+    fun backIfPossible() {
+        back(requireSuccess = false)
+    }
+
     fun closeKeyboard() {
         val isKeyboardOpen = device.executeShellCommand("dumpsys input_method")
             .contains("mInputShown=true")
         if (isKeyboardOpen) {
-            back(false)
+            backIfPossible()
         }
     }
 
@@ -154,14 +157,9 @@ object TestUtils {
         throw Exception("Expected exception")
     }
 
-    // STARTUP
-    /**
-     * Setup the application to match the actual application (Trail Sense application)
-     */
     fun setupApplication() {
         WorkManagerTestInitHelper.initializeTestWorkManager(context)
-        // Drop the DB
-        AppDatabase.getInstance(context).clearAllTables()
+        TestData.clear()
         TrailSenseApplicationInitializer.initialize(context)
         setupDefaultPreferences()
     }
@@ -189,9 +187,13 @@ object TestUtils {
     }
 
     fun finishCurrentActivity() {
+        // MainActivity is stopped when another app (ex. system settings) is on top. Its task still
+        // needs to be removed, otherwise the system removes it later and kills the next test's process.
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            ActivityLifecycleMonitorRegistry.getInstance()
-                .getActivitiesInStage(Stage.RESUMED)
+            val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+            Stage.entries
+                .filter { it != Stage.DESTROYED }
+                .flatMap { monitor.getActivitiesInStage(it) }
                 .filterIsInstance<MainActivity>()
                 .firstOrNull()
                 ?.finishAndRemoveTask()
@@ -261,7 +263,6 @@ object TestUtils {
         click(R.id.close_button)
     }
 
-    // PERMISSIONS
     fun mainPermissionsGranted(): TestRule {
         val permissions = mutableListOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
@@ -293,7 +294,6 @@ object TestUtils {
         return GrantPermissionRule.grant(*permissions.toTypedArray())
     }
 
-    // PREFERENCES
     fun setupDefaultPreferences() {
         val prefs = PreferencesSubsystem.getInstance(context).preferences
         prefs.clear()
@@ -316,7 +316,6 @@ object TestUtils {
         userPrefs.useCompactMode = true
     }
 
-    // WAITING
     fun waitForIdle() {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
     }
@@ -341,7 +340,6 @@ object TestUtils {
         throw Exception("Timeout")
     }
 
-    // NOTIFICATIONS
     fun openNotificationShade() {
         device.openNotification()
     }
@@ -350,7 +348,6 @@ object TestUtils {
         device.swipe(0, device.displayHeight, 0, 0, 10)
     }
 
-    // Helpers
     fun matchesSelfOrChild(
         parent: UiObject2,
         depth: Int = 10,
@@ -552,7 +549,6 @@ object TestUtils {
     }
 
     fun handleExactAlarmsDialog() {
-        // TODO: Add the option to grant the permission
         if (!Permissions.hasPermission(
                 context,
                 SpecialPermission.SCHEDULE_EXACT_ALARMS

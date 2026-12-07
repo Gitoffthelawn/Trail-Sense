@@ -17,6 +17,7 @@ import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.alerts.NotificationSubsystem
 import com.kylecorry.trail_sense.shared.logging.Logger
+import com.kylecorry.trail_sense.shared.permissions.requestNotifications
 import com.kylecorry.trail_sense.shared.permissions.requestScheduleExactAlarms
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.tools.turn_back.TurnBackToolRegistration
@@ -57,7 +58,6 @@ class TurnBackAlarmReceiver : BroadcastReceiver() {
             notification
         )
 
-        // Clear the times
         prefs.preferences.remove(TurnBackFragment.PREF_TURN_BACK_TIME)
         prefs.preferences.remove(TurnBackFragment.PREF_TURN_BACK_RETURN_TIME)
     }
@@ -96,17 +96,15 @@ class TurnBackAlarmReceiver : BroadcastReceiver() {
             scheduler.cancel()
         }
 
-        // TODO: Extract this out of the receiver
-        /**
-         * Enable turn back alerts and request permissions if needed
-         */
         fun <T> enable(
             fragment: T,
             shouldRequestPermissions: Boolean
         ) where T : Fragment, T : IPermissionRequester {
             if (shouldRequestPermissions) {
-                fragment.requestScheduleExactAlarms {
-                    start(fragment.requireContext())
+                fragment.requestNotifications {
+                    fragment.requestScheduleExactAlarms {
+                        start(fragment.requireContext())
+                    }
                 }
             } else {
                 start(fragment.requireContext())

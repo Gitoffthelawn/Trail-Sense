@@ -185,6 +185,23 @@ class HikingServiceTest {
     }
 
     @Test
+    fun slopesNextToAMissingElevationAreFlat() {
+        val slopes = HikingService.getSlopes(path(100f, null, 100f))
+
+        assertEquals(listOf(0f, 0f), slopes.map { it.third })
+    }
+
+    @Test
+    fun slopeBetweenPointsAtTheSameLocationIsFlat() {
+        val path = listOf(
+            PathPoint(0, 1, coordinate(0.0), 100f),
+            PathPoint(1, 1, coordinate(0.0), 110f)
+        )
+
+        assertEquals(0f, HikingService.getSlopes(path).single().third)
+    }
+
+    @Test
     fun aSinglePointHasNoSlopes() {
         assertTrue(HikingService.getSlopes(path(0f)).isEmpty())
     }
@@ -227,6 +244,18 @@ class HikingServiceTest {
             "The spike should be pulled toward its neighbors, was ${corrected[7].elevation}"
         )
         assertEquals(15, corrected.size)
+    }
+
+    @Test
+    fun correctingElevationsOfPointsAtTheSameLocationFallsBackToOrder() {
+        val points = List(20) {
+            PathPoint(it.toLong(), 1, coordinate(0.0), if (it == 10) 200f else 100f)
+        }
+
+        val corrected = HikingService.correctElevations(points)
+
+        assertEquals(20, corrected.size)
+        assertTrue(corrected[10].elevation!! < 200f, "The spike should be reduced")
     }
 
     @Test

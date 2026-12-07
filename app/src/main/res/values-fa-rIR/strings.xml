@@ -40,11 +40,7 @@
     <string name="today">امروز</string>
     <string name="tomorrow">فردا</string>
     <string name="yesterday">دیروز</string>
-    <string name="pressure_48_hours">48 ساعته</string>
-    <string name="pressure_24_hours">24 ساعته</string>
-    <string name="pressure_12_hours">12 ساعته</string>
     <string name="pressure_4_hours">4 ساعته</string>
-    <string name="pref_pressure_history_title">تاریخچه فشار</string>
     <string name="pref_monitor_weather_summary">در پس زمینه</string>
     <string name="pref_monitor_weather_title">نظارت بر هوا</string>
     <string name="pref_ruler_calibration_title">مقیاس خطکش</string>
@@ -67,7 +63,6 @@
     <string name="waxing_crescent">هلال افزاینده</string>
     <string name="always">همیشه</string>
     <string name="sun_moon_compass_when_up">وقتی بالا هست</string>
-    <string name="high_amount">بالا (%s)</string>
     <string name="dash">-</string>
     <plurals name="water_boil_timer_content">
         <item quantity="one">%d ثانیه تا قابل شرب</item>
@@ -89,7 +84,6 @@
     <string name="lux_format">%s lx</string>
     <string name="beacon_export_error">نمی‌توان چراغ‌ها را صادر کرد</string>
     <string name="beam_distance">فاصله پرتو %s</string>
-    <string name="tomorrows_forecast">پیش بینی فردا</string>
     <string name="none">هیچ یک</string>
     <string name="meteor_shower">بارش شهابی</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">حداکثر %d شهاب سنگ در ساعت</string>
@@ -131,8 +125,6 @@
     <string name="pedometer">گام شمار</string>
     <string name="unit_yards">حیاط ها</string>
     <string name="milliliter_format">%s ml</string>
-    <string name="low_amount">پایین (%s)</string>
-    <string name="medium_amount">متوسط (%s)</string>
     <string name="precipitation_chance">شانس بارندگی: %s</string>
     <string name="on">روشن</string>
     <string name="subtract">تفریق کردن</string>
@@ -442,7 +434,6 @@
     <string name="hygiene">بهداشت</string>
     <string name="battery_usage_restricted">مصرف باتری محدود شده است</string>
     <string name="clinometer_rotate_device">گوشی خود را به صورت عمودی نگه دارید</string>
-    <string name="soon">به زودی</string>
     <string name="diamond">الماس</string>
     <string name="elevation_from_pressure">تنظیم نادیده گرفتن از فشارسنج</string>
     <string name="pref_elevation_override_title">نادیده گرفتن ارتفاع</string>
@@ -584,7 +575,6 @@
     <string name="alerts">هشدارها</string>
     <string name="notification_storm_alert_text">ممکن است یک طوفان نزدیک شود</string>
     <string name="weather_no_change">بدون تغییر</string>
-    <string name="very_soon">خیلی زود</string>
     <string name="sunset_alert_channel_title">هشدار غروب آفتاب</string>
     <string name="moon_phase">فاز ماه</string>
     <string name="clinometer_title">کلینومتر</string>
@@ -784,7 +774,6 @@
     <string name="always_on">همیشه روشن</string>
     <string name="battery_usage">مصرف باتری %s</string>
     <string name="low_tide">کم</string>
-    <string name="pedometer_disclaimer">دقت و استفاده از باتری گام شمار به سازنده دستگاه شما و طول گام وارد شده بستگی دارد. قبل از استفاده در مسیر، کمی آن را در خانه امتحان کنید تا تخلیه و دقت باتری را بررسی کنید.</string>
     <string name="rename">تغییر نام دهید</string>
     <string name="no_maps">بدون نقشه</string>
     <string name="minutes_format">%s m</string>

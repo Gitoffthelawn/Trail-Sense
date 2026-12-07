@@ -5,6 +5,8 @@ import android.graphics.Color
 import com.kylecorry.andromeda.canvas.ICanvasDrawer
 import com.kylecorry.andromeda.core.ui.Colors
 import com.kylecorry.andromeda.core.units.PixelCoordinate
+import com.kylecorry.sol.units.Coordinate
+import com.kylecorry.trail_sense.shared.map_layers.ui.layers.IMapViewProjection
 import com.kylecorry.andromeda.geojson.GeoJsonFeature
 import com.kylecorry.andromeda.geojson.GeoJsonPoint
 import com.kylecorry.sol.math.geometry.Rectangle
@@ -47,6 +49,9 @@ class GeoJsonPointRenderer : FeatureRenderer() {
     private var lastWidth = 0
     private var cachedBounds = Rectangle(0f, 0f, 0f, 0f)
     private var markers = listOf<MapMarker>()
+    private var anchors = emptyList<PixelCoordinate>()
+    private var anchorProjection: IMapViewProjection? = null
+    private var anchorUserLocation: Coordinate? = null
     private var showLabels = false
 
     private var onClickListener: (feature: GeoJsonFeature) -> Boolean = { false }
@@ -83,7 +88,6 @@ class GeoJsonPointRenderer : FeatureRenderer() {
     }
 
 
-    // TODO: Instead of map markers, render the geojson directly
     private fun convertFeaturesToMarkers(drawer: ICanvasDrawer, features: List<GeoJsonFeature>) {
         if (bitmapLoader == null) {
             bitmapLoader = DrawerBitmapLoader(drawer)
@@ -110,10 +114,8 @@ class GeoJsonPointRenderer : FeatureRenderer() {
                 val isSelected =
                     selectedFeatureId != null && feature.id?.toString() == selectedFeatureId
 
-                // Add highlight ring behind the marker when selected
                 if (isSelected) {
                     val ringSize = maxOf(size, iconSize)
-                    // Outer ring
                     newMarkers.add(
                         CircleMapMarker(
                             if (moveWithUserLocation) null else point.coordinate,
@@ -128,7 +130,6 @@ class GeoJsonPointRenderer : FeatureRenderer() {
                         ) { false }
                     )
 
-                    // Inner ring
                     newMarkers.add(
                         CircleMapMarker(
                             if (moveWithUserLocation) null else point.coordinate,
@@ -220,9 +221,9 @@ class GeoJsonPointRenderer : FeatureRenderer() {
             }
 
             markers = newMarkers
+            anchorProjection = null
 
             featuresChanged = false
-            notifyListeners()
         }
     }
 
@@ -234,22 +235,34 @@ class GeoJsonPointRenderer : FeatureRenderer() {
     ) {
         convertFeaturesToMarkers(drawer, features)
         val bounds = getBounds(drawer)
-        markers.forEach {
-            val anchor = map.toPixel(it.location ?: map.userLocation)
+        updateAnchors(map)
+        markers.forEachIndexed { index, marker ->
+            val anchor = anchors[index]
             if (bounds.contains(anchor.toVector2(bounds.top))) {
-                it.draw(
+                marker.draw(
                     drawer,
                     anchor,
-                    if (it.scaleToLocationAccuracy) {
+                    if (marker.scaleToLocationAccuracy) {
                         map.userLocationAccuracy?.meters()?.value ?: 0f
                     } else {
                         map.layerScale
                     },
-                    (if (it.rotateWithUser) map.userAzimuth.value else map.mapAzimuth) + map.mapRotation,
+                    (if (marker.rotateWithUser) map.userAzimuth.value else map.mapAzimuth) + map.mapRotation,
                     map.resolutionPixels
                 )
             }
         }
+    }
+
+    private fun updateAnchors(map: IMapView) {
+        val projection = map.mapProjection
+        val userLocation = map.userLocation
+        if (projection === anchorProjection && userLocation == anchorUserLocation) {
+            return
+        }
+        anchors = markers.map { projection.toPixels(it.location ?: userLocation) }
+        anchorProjection = projection
+        anchorUserLocation = userLocation
     }
 
     override fun onClick(drawer: ICanvasDrawer, map: IMapView, pixel: PixelCoordinate): Boolean {
@@ -285,8 +298,7 @@ class GeoJsonPointRenderer : FeatureRenderer() {
         if (drawer.canvas.height != lastHeight || drawer.canvas.width != lastWidth) {
             lastHeight = drawer.canvas.height
             lastWidth = drawer.canvas.width
-            // Rotating by map rotation wasn't working around 90/270 degrees - this is a workaround
-            // It will just render slightly more of the path than needed, but never less (since 45 is when the area is at its largest)
+            // WHY: Rotating by the map rotation failed near 90/270 degrees, and 45 gives the largest area so it never renders too little
             cachedBounds = drawer.getBounds(45f)
         }
         return cachedBounds

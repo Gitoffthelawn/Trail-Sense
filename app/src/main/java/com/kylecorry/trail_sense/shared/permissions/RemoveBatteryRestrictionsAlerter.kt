@@ -17,8 +17,11 @@ class RemoveBatteryRestrictionsAlerter(private val fragment: Fragment) : IAlerte
             Snackbar.LENGTH_LONG,
             context.getString(R.string.learn_more)
         ) {
+            if (!fragment.isAdded) {
+                return@snackbar
+            }
             fragment.requestIgnoreBatteryOptimizations { isGranted ->
-                // Let the user know they did it right since this process is confusing
+                // WHY: The battery optimization process is confusing, so confirm it worked
                 if (isGranted) {
                     Alerts.toast(context, context.getString(R.string.battery_usage_allowed))
                 }

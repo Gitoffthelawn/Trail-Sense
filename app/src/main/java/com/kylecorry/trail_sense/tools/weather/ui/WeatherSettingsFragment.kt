@@ -10,32 +10,24 @@ import com.kylecorry.andromeda.core.coroutines.BackgroundMinimumState
 import com.kylecorry.andromeda.fragments.AndromedaPreferenceFragment
 import com.kylecorry.andromeda.fragments.inBackground
 import com.kylecorry.andromeda.pickers.Pickers
-import com.kylecorry.luna.concurrency.onDefault
 import com.kylecorry.luna.concurrency.onMain
-import com.kylecorry.sol.math.statistics.Statistics
-import com.kylecorry.sol.units.Pressure
-import com.kylecorry.sol.units.PressureUnits
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.FormatService
-import com.kylecorry.trail_sense.shared.Units
 import com.kylecorry.trail_sense.shared.UserPreferences
-import com.kylecorry.trail_sense.shared.debugging.isDebug
 import com.kylecorry.trail_sense.shared.io.IOFactory
 import com.kylecorry.trail_sense.shared.permissions.RequestRemoveBatteryRestrictionCommand
+import com.kylecorry.trail_sense.shared.permissions.requestNotifications
 import com.kylecorry.trail_sense.shared.preferences.setupNotificationSetting
 import com.kylecorry.trail_sense.shared.requireMainActivity
-import com.kylecorry.trail_sense.shared.safeRoundToInt
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
 import com.kylecorry.trail_sense.tools.tools.infrastructure.observe
 import com.kylecorry.trail_sense.tools.weather.WeatherToolRegistration
 import com.kylecorry.trail_sense.tools.weather.infrastructure.WeatherCsvConverter
-import com.kylecorry.trail_sense.tools.weather.infrastructure.WeatherPreferences
 import com.kylecorry.trail_sense.tools.weather.infrastructure.alerts.CurrentWeatherAlerter
 import com.kylecorry.trail_sense.tools.weather.infrastructure.commands.ChangeWeatherFrequencyCommand
 import com.kylecorry.trail_sense.tools.weather.infrastructure.persistence.WeatherRepo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
 
@@ -93,18 +85,30 @@ class WeatherSettingsFragment : AndromedaPreferenceFragment() {
 
         prefMonitorWeather?.isEnabled = !weatherMonitorService.isBlocked()
         prefMonitorWeather?.setOnPreferenceClickListener {
-            inBackground {
-                if (prefs.weather.shouldMonitorWeather) {
-                    weatherMonitorService.enable()
-                    RequestRemoveBatteryRestrictionCommand(this@WeatherSettingsFragment).execute()
-                } else {
-                    weatherMonitorService.disable()
+            if (prefs.weather.shouldMonitorWeather) {
+                requestNotifications {
+                    inBackground {
+                        weatherMonitorService.enable()
+                        RequestRemoveBatteryRestrictionCommand(this@WeatherSettingsFragment).execute()
+                    }
                 }
+            } else {
+                inBackground { weatherMonitorService.disable() }
             }
             true
         }
         prefShowDailyWeatherNotification?.setOnPreferenceClickListener {
-            restartWeatherMonitor()
+            if (prefShowDailyWeatherNotification?.isChecked == true) {
+                requestNotifications { restartWeatherMonitor() }
+            } else {
+                restartWeatherMonitor()
+            }
+            true
+        }
+        prefStormAlerts?.setOnPreferenceClickListener {
+            if (prefStormAlerts?.isChecked == true) {
+                requestNotifications {}
+            }
             true
         }
 
@@ -146,11 +150,11 @@ class WeatherSettingsFragment : AndromedaPreferenceFragment() {
 
         val forecastSensitivity =
             preferenceScreen.findPreference<ListPreference>(getString(R.string.pref_forecast_sensitivity))
-        forecastSensitivity?.entries = getForecastSensitivities(userPrefs.pressureUnits)
+        forecastSensitivity?.entries = getSensitivities()
 
         val stormSensitivity =
             preferenceScreen.findPreference<ListPreference>(getString(R.string.pref_storm_alert_sensitivity))
-        stormSensitivity?.entries = getStormSensitivities(userPrefs.pressureUnits)
+        stormSensitivity?.entries = getSensitivities()
 
         onClick(preference(R.string.pref_export_weather_csv)) {
             exportWeatherData()
@@ -161,38 +165,6 @@ class WeatherSettingsFragment : AndromedaPreferenceFragment() {
             CurrentWeatherAlerter.WEATHER_CHANNEL_ID,
             getString(R.string.weather_monitor)
         )
-
-        if (isDebug()) {
-            val timingPref = preference(R.string.pref_debug_weather_timing)
-            timingPref?.isVisible = true
-
-            inBackground {
-                onDefault {
-                    val readings = WeatherRepo.getInstance(requireContext()).getAll()
-                        .zipWithNext { a, b -> Duration.between(a.time, b.time).seconds / 60f }
-
-                    if (readings.isEmpty()) {
-                        return@onDefault
-                    }
-
-                    val mean = Statistics.mean(readings).safeRoundToInt()
-                    val stdev = Statistics.stdev(readings, mean = mean.toFloat()).safeRoundToInt()
-                    val max = readings.maxOrNull()?.safeRoundToInt() ?: 0
-                    val median = Statistics.median(readings).safeRoundToInt()
-                    val quantile75 = Statistics.quantile(readings, 0.75f).safeRoundToInt()
-                    val quantile90 = Statistics.quantile(readings, 0.9f).safeRoundToInt()
-                    onMain {
-                        timingPref?.summary = "Mean: $mean\n" +
-                                "Stdev: $stdev\n" +
-                                "Max: $max\n" +
-                                "Median: $median\n" +
-                                "75th: $quantile75\n" +
-                                "90th: $quantile90"
-                    }
-                }
-            }
-
-        }
 
         prefMuteStormAlarmAtNight?.summary = getString(
             R.string.alarm_time_range,
@@ -225,52 +197,8 @@ class WeatherSettingsFragment : AndromedaPreferenceFragment() {
         }
     }
 
-    private fun getForecastSensitivities(units: PressureUnits): Array<CharSequence> {
-        val hpa = listOf(
-            Pressure.from(WeatherPreferences.HPA_FORECAST_LOW, PressureUnits.Hpa),
-            Pressure.from(WeatherPreferences.HPA_FORECAST_MEDIUM, PressureUnits.Hpa),
-            Pressure.from(WeatherPreferences.HPA_FORECAST_HIGH, PressureUnits.Hpa),
-        )
-
-        val stringValues = hpa.map {
-            getString(
-                R.string.pressure_tendency_format_2, formatService.formatPressure(
-                    it.convertTo(units),
-                    Units.getDecimalPlaces(units) + 1,
-                    false
-                )
-            )
-        }
-
-        return arrayOf(
-            getString(R.string.low_amount, stringValues[0]),
-            getString(R.string.medium_amount, stringValues[1]),
-            getString(R.string.high_amount, stringValues[2])
-        )
-    }
-
-    private fun getStormSensitivities(units: PressureUnits): Array<CharSequence> {
-        val hpa = listOf(
-            Pressure.from(WeatherPreferences.HPA_STORM_LOW, PressureUnits.Hpa),
-            Pressure.from(WeatherPreferences.HPA_STORM_MEDIUM, PressureUnits.Hpa),
-            Pressure.from(WeatherPreferences.HPA_STORM_HIGH, PressureUnits.Hpa),
-        )
-
-        val stringValues = hpa.map {
-            getString(
-                R.string.pressure_tendency_format_2, formatService.formatPressure(
-                    it.convertTo(units),
-                    Units.getDecimalPlaces(units) + 1,
-                    false
-                )
-            )
-        }
-
-        return arrayOf(
-            getString(R.string.low_amount, stringValues[0]),
-            getString(R.string.medium_amount, stringValues[1]),
-            getString(R.string.high_amount, stringValues[2])
-        )
+    private fun getSensitivities(): Array<CharSequence> {
+        return arrayOf(getString(R.string.low), getString(R.string.medium), getString(R.string.high))
     }
 
     private fun exportWeatherData() {

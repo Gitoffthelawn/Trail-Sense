@@ -41,7 +41,6 @@
     <string name="no_data">Ingen data</string>
     <string name="weather_no_change">Uforandret</string>
     <string name="weather_storm">Storm</string>
-    <string name="very_soon">Meget snart</string>
     <string name="sun_does_not_rise">står ikke op</string>
     <string name="sun_up_no_set">Solen er stået op</string>
     <string name="sun_down_no_set">Solen er gået ned</string>
@@ -100,7 +99,6 @@
     <string name="notification_storm_alert_title">Stormvarsel</string>
     <string name="storm_alerts">Stormvarsler</string>
     <string name="sunset_alert_notification_text">Solen går ned kl. %s</string>
-    <string name="soon">Snart</string>
     <string name="waning_gibbous">Aftagende gibbous</string>
     <string name="waxing_crescent">Voksende halvmåne</string>
     <string name="sunset_alert_channel_title">Solnedgangsalarm</string>
@@ -239,15 +237,12 @@
     <string name="pref_display_multi_beacons_summary">Vis nærmeste beacons på kompasset</string>
     <string name="pref_show_calibrate_on_navigate_dialog_title">Kalibrer før navigation</string>
     <string name="pref_show_linear_compass_title">Vis lineært kompas</string>
-    <string name="pref_pressure_history_title">Trykhistorie</string>
     <string name="pref_forecast_sensitivity_title">Prognosefølsomhed</string>
     <string name="sun_astronomical">Astronomisk</string>
     <string name="pref_category_about">Om</string>
     <string name="pref_flashlight_toggle_with_volume_summary">Mens Trail Sense er åben</string>
     <string name="pref_tiles_enabled_summary">Kan forhindre batterispareapps i at stoppe Trail Sense fuldstændigt</string>
-    <string name="low_amount">Lav (%s)</string>
     <string name="sighting_compass">Sigtekompas</string>
-    <string name="medium_amount">Middel (%s)</string>
     <string name="tilt">Inklination</string>
     <string name="kwh_per_meter_squared_format">%s kWh / m²</string>
     <string name="precipitation_snow_grains">Snekorn</string>
@@ -405,7 +400,6 @@
     <string name="frequency">Frekvens</string>
     <string name="permission_alarms_and_reminders">Alarmer og påmindelser</string>
     <string name="tide_semidiurnal">Halvdaglig</string>
-    <string name="weather_overcast">Overskyet</string>
     <string name="then_weather">så %s</string>
     <string name="weather_clear">Klart</string>
     <string name="take_photo">Tag foto</string>
@@ -530,9 +524,6 @@
     <string name="path_slope_steep">Stejl</string>
     <string name="path_slope">Hældning</string>
     <string name="clouds_clear">Klart</string>
-    <string name="weather_front">Vejrfront</string>
-    <string name="weather_warm_front">Varm</string>
-    <string name="weather_cold_front">Kold</string>
     <plurals name="path_group_summary">
         <item quantity="one">%d sti</item>
         <item quantity="other">%d stier</item>
@@ -557,8 +548,6 @@
     <string name="pref_display_multi_beacons_title">Vis beacons i nærheden</string>
     <string name="pref_max_beacon_distance_title">Radius til nærliggende beacons</string>
     <string name="pref_storm_alert_sensitivity_title">Stormfølsomhed</string>
-    <string name="pressure_24_hours">24 timer</string>
-    <string name="pressure_12_hours">12 timer</string>
     <string name="pref_monitor_weather_summary">I baggrunden</string>
     <string name="pref_monitor_weather_title">Overvåg vejret</string>
     <string name="pref_show_temperature_in_notification_title">Vis temperatur i notifikation</string>
@@ -670,7 +659,6 @@
     <string name="location_disabled">Placering er deaktiveret</string>
     <string name="guide_light_meter_description">Hvordan stråleafstanden for lommelygter bestemmes</string>
     <string name="todays_forecast">Dagens vejrudsigt</string>
-    <string name="tomorrows_forecast">Morgendagens vejrudsigt</string>
     <string name="pref_daily_weather_notification_title">Daglig vejrmelding</string>
     <string name="service_update_frequency">Opdaterer hver %s</string>
     <string name="battery_usage">%s batteriforbrug</string>
@@ -746,7 +734,6 @@
     <string name="no_resolution">Ingen opløsning</string>
     <string name="elevation_override_resolution">Aktiver autokalibrering i indstillinger.</string>
     <string name="delete_path">Slet sti\?</string>
-    <string name="high_amount">Høj (%s)</string>
     <string name="lunar_eclipse">Måneformørkelse</string>
     <plurals name="waypoints_to_be_deleted">
         <item quantity="one">%d rutepunkt bliver slettet</item>
@@ -841,7 +828,6 @@
     <string name="altimeter_mode_gps_barometer">GPS + Barometer</string>
     <string name="pref_use_sea_level_pressure_title">Tryk på havniveau</string>
     <string name="pref_num_visible_beacons_title">Beacons i nærheden</string>
-    <string name="pressure_48_hours">48 timer</string>
     <string name="pressure_4_hours">4 timer</string>
     <string name="pref_sunset_alert_time_title">Alarmtid for solnedgang</string>
     <string name="pref_app_version_title">Version</string>
@@ -878,7 +864,6 @@
     <string name="network_no_signal">Intet signal</string>
     <string name="tool_light_meter_title">Lysmåler</string>
     <string name="previous">Tidligere</string>
-    <string name="pedometer_disclaimer">Skridttællerens nøjagtighed og batteriforbrug afhænger af din enheds producent og den indtastede skridtlængde. Prøv det derhjemme et stykke tid for at kontrollere batteriets afladning og nøjagtighed, før du bruger det på stien.</string>
     <string name="actual_frequency_disclaimer">Den faktiske frekvens kan variere, da nogle enheder har baggrundsgrænser.</string>
     <string name="camera_permission_denied">Kameratilladelse nægtet, kan ikke aktivere kamerafunktioner. Du kan aktivere det i indstillinger.</string>
     <string name="whistle_signal_acknowledged">Bekræftet</string>

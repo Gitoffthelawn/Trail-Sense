@@ -6,7 +6,10 @@ import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.test_utils.TestUtils.waitFor
 import com.kylecorry.trail_sense.test_utils.notifications.hasTitle
 import com.kylecorry.trail_sense.test_utils.notifications.notification
+import com.kylecorry.trail_sense.test_utils.views.Side
 import com.kylecorry.trail_sense.test_utils.views.TestView
+import com.kylecorry.trail_sense.test_utils.views.quickAction
+import com.kylecorry.trail_sense.test_utils.views.toolbarButton
 import com.kylecorry.trail_sense.test_utils.views.click
 import com.kylecorry.trail_sense.test_utils.views.getScrollableView
 import com.kylecorry.trail_sense.test_utils.views.hasText
@@ -143,9 +146,12 @@ object AutomationLibrary {
 
     fun hasDataPoint(value: Regex, label: String, waitForTime: Long? = null) {
         waitFor(resolveWaitForTime(waitForTime)) {
-            val values = getTexts(R.id.data_point_title)
-            val labels = getTexts(R.id.data_point_desc)
-            val dataPoints = values.zip(labels)
+            // Pair within each tile, a partially visible tile would misalign separate lists of values and labels
+            val dataPoints = TestUtils.device.findObjects(byResId(R.id.data_point, packageName)).mapNotNull {
+                val value = it.findObject(byResId(R.id.data_point_title, packageName))?.text
+                val label = it.findObject(byResId(R.id.data_point_desc, packageName))?.text
+                if (value != null && label != null) value to label else null
+            }
             assertTrue(
                 "Expected data point $value / $label but was $dataPoints",
                 dataPoints.any { (v, l) -> value.matches(v.trim()) && l.trim() == label }
@@ -246,7 +252,6 @@ object AutomationLibrary {
                 withWaitForTimeOverride(waitForTime, block)
             }
         } catch (_: Throwable) {
-            // Do nothing
         }
     }
 
@@ -255,6 +260,22 @@ object AutomationLibrary {
      */
     fun clickOkIfShown() {
         optional(OPTIONAL_WAIT_FOR_TIMEOUT) { clickOk() }
+    }
+
+    fun doesNotHaveText(text: String, exact: Boolean = false, waitForTime: Long? = null) {
+        not(waitForTime) { hasText(text, exact = exact) }
+    }
+
+    fun clickLeftToolbarButton(@androidx.annotation.IdRes toolbarId: Int) {
+        click(toolbarButton(toolbarId, Side.Left))
+    }
+
+    fun clickRightToolbarButton(@androidx.annotation.IdRes toolbarId: Int) {
+        click(toolbarButton(toolbarId, Side.Right))
+    }
+
+    fun clickQuickAction(quickActionId: Int, holdDuration: Long? = null) {
+        click({ quickAction(quickActionId) }, holdDuration = holdDuration)
     }
 
     fun not(waitForTime: Long? = null, block: () -> Unit) {
@@ -393,6 +414,17 @@ object AutomationLibrary {
         waitFor(resolveWaitForTime(waitForTime)) {
             view.longClick()
         }
+    }
+
+    /** Deletes a list item through its overflow menu and confirms the dialog. */
+    fun deleteListItem(itemTitle: String? = null) {
+        val delete = string(R.string.delete)
+        if (itemTitle == null) {
+            TestUtils.clickListItemMenu(delete)
+        } else {
+            TestUtils.clickListItemMenu(itemTitle, delete)
+        }
+        clickOk()
     }
 
     fun clickOk(index: Int = 0, waitForTime: Long? = null) {
@@ -544,16 +576,13 @@ object AutomationLibrary {
                 withWaitForTimeOverride(attemptTimeout) {
                     action()
                 }
-                // Action succeeded, no need to scroll further
                 return
             } catch (e: Throwable) {
-                // Action failed, try scrolling
                 var scrolled = false
                 waitFor(resolveWaitForTime(waitForTime)) {
                     scrolled = viewLookup().scroll(direction, amountPerScroll)
                 }
                 if (!scrolled && failedScrollCount > 2) {
-                    // Couldn't scroll further
                     break
                 }
 
@@ -566,7 +595,6 @@ object AutomationLibrary {
                 }
             }
         }
-        // Try action one last time after all scrolling
         withWaitForTimeOverride(SCROLL_WAIT_FOR_TIMEOUT) {
             action()
         }
@@ -583,15 +611,12 @@ object AutomationLibrary {
                 withWaitForTimeOverride(waitForTime) {
                     action()
                 }
-                // Action succeeded, no need to go back further
                 return
             } catch (e: Throwable) {
-                // Action failed, try going back
                 TestUtils.back(false)
                 backsDone++
             }
         }
-        // Try action one last time after all backs
         withWaitForTimeOverride(waitForTime) {
             action()
         }

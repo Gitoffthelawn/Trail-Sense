@@ -41,11 +41,7 @@
     <string name="today">Heute</string>
     <string name="tomorrow">Morgen</string>
     <string name="yesterday">Gestern</string>
-    <string name="pressure_48_hours">48 Stunden</string>
-    <string name="pressure_24_hours">24 Stunden</string>
-    <string name="pressure_12_hours">12 Stunden</string>
     <string name="pressure_4_hours">4 Stunden</string>
-    <string name="pref_pressure_history_title">Luftdruckverlauf</string>
     <string name="pref_ruler_calibration_summary">Kalibrierungsprotokoll:
 \n
 \nDiesen Wert auf 1 setzen.
@@ -443,7 +439,6 @@
     <string name="low_tide">Ebbe</string>
     <string name="high_tide">Flut</string>
     <string name="tides">Gezeiten</string>
-    <string name="tomorrows_forecast">Vorhersage für morgen</string>
     <string name="guide_light_meter_description">Reichweite einer Taschenlampe herausfinden</string>
     <string name="set">Festlegen</string>
     <string name="tool_light_meter_title">Lichtmeter</string>
@@ -459,7 +454,6 @@
     <string name="previous">Zurück</string>
     <string name="no_maps">Keine Karten</string>
     <string name="rename">Umbenennen</string>
-    <string name="pedometer_disclaimer">Der Akkuverbrauch und die Genauigkeit des Schrittzählers hängt vom Hersteller des Geräts und der angegeben Schrittgröße ab. Teste es kurz zu Hause, um den Energieverbrauch und die Genauigkeit festzustellen, bevor du es unterwegs verwendest.</string>
     <string name="experimental">Experimentell</string>
     <string name="import_gpx">GPX importieren</string>
     <string name="importing_map">Karte importieren</string>
@@ -653,9 +647,6 @@
     <string name="partial">Partiell (%s)</string>
     <string name="total">Total</string>
     <string name="lunar_eclipses">Mondfinsternisse</string>
-    <string name="high_amount">Hoch (%s)</string>
-    <string name="medium_amount">Mittel (%s)</string>
-    <string name="low_amount">Niedrig (%s)</string>
     <string name="pick_file">Datei auswählen</string>
     <string name="export_path_error">Pfad konnte nicht exportiert werden</string>
     <string name="path_exported">Pfad exportiert</string>
@@ -811,7 +802,6 @@
 \n
 \n- und vieles mehr!</string>
     <string name="steps">Schritte</string>
-    <string name="soon">Bald</string>
     <string name="off">Aus</string>
     <plurals name="tides_entered_count">
         <item quantity="one">%d Gezeit</item>
@@ -838,7 +828,6 @@
     <string name="average_speed_pedometer">Durchschnittsgeschwindigkeit (Schrittzähler)</string>
     <string name="average_speed_backtrack">Durchschnittsgeschwindigkeit (Rückweg)</string>
     <string name="weather_no_change">Unverändert</string>
-    <string name="very_soon">Sehr bald</string>
     <string name="distance_alert">Distanzwarnung</string>
     <string name="reset_distance_title">Distanz zurücksetzen\?</string>
     <string name="move_to">Verschieben nach</string>
@@ -899,18 +888,14 @@
     <string name="altostratus_forecast">Kann auf Niederschlag in den nächsten %d Stunden hinweisen.</string>
     <string name="high_pressure">Hoch</string>
     <string name="low_pressure">Tief</string>
-    <string name="weather_front">Wetterfront</string>
     <string name="pressure_system">Drucksystem</string>
     <string name="cloud_fair_forecast_hours">Kann schönes Wetter für die nächsten %d Stunden bedeuten.</string>
     <string name="low_pressure_system_description">Verbunden mit schlechtem Wetter, bedecktem Himmel und wärmeren Temperaturen.</string>
-    <string name="weather_warm_front">Warm</string>
     <string name="now">Derzeit</string>
     <string name="cumulus_forecast">Kann auf schönes Wetter hinweisen. Wenn sie größer werden, kann dies auf Niederschlag oder ein Gewitter in den nächsten %d Stunden hindeuten.</string>
-    <string name="weather_cold_front">Kalt</string>
     <string name="high_pressure_system_description">Verbunden mit schönem Wetter, klarem Himmel und kühleren Temperaturen.</string>
     <string name="nimbostratus_forecast">Kann Niederschlag die nächsten %d Stunden haben.</string>
     <string name="cumulonimbus_forecast">Kann auf ein Gewitter in wenigen Minuten hindeuten.</string>
-    <string name="weather_overcast">Bewölkt</string>
     <string name="cloud_stratus_forecast">Kann schönes Wetter für die nächsten %d Stunden andeuten, wenn es neblig ist. Ansonsten kann es bald Niederschlag bedeuten.</string>
     <string name="then_weather">dann %s</string>
     <string name="pref_show_map_previews_title">Kartenvorschau anzeigen</string>
@@ -1439,7 +1424,6 @@
     <string name="widget_theme_black_text">Schwarzer Text</string>
     <string name="widget_theme_white_text">Weißer Text</string>
     <string name="default_widget_theme">Standard-Widget-Design</string>
-    <string name="show_pressure_forecast">Zeige Luftdruckvorhersage im Diagramm</string>
     <string name="elevation_value">Höhe: %s</string>
     <string name="pref_night_mode_fullscreen_title">Vollbildschirm im Nachtmodus</string>
     <string name="pref_night_mode_fullscreen_summary">System-UI verbergen, damit die Nachtsicht besser erhalten bleibt</string>

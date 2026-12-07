@@ -22,7 +22,6 @@
     <string name="on_map">На мапі</string>
     <string name="no_maps">Немає мап</string>
     <string name="rename">Переназвати</string>
-    <string name="pedometer_disclaimer">Точність крокоміра та його зарядоспоживання залежать від виробника вашого пристрою і введеної довжини кроку. Спробуйте походити трохи вдома, щоб перевірити розряджання батареї та точність перед використанням в поході.</string>
     <string name="pref_meteor_showers_title">Зорепади</string>
     <string name="meteors_per_hour">Щонайбільше %d метеорів / год</string>
     <string name="meteor_shower">Зорепад</string>
@@ -49,7 +48,6 @@
     <string name="service_update_frequency">Оновлюється кожні %s</string>
     <string name="always_on">Завжди увімкнено</string>
     <string name="pref_daily_weather_notification_title">Щоденне сповіщення про погоду</string>
-    <string name="tomorrows_forecast">Завтрашній прогноз</string>
     <string name="todays_forecast">Сьогоднішній прогноз</string>
     <string name="guide_light_meter_description">Визначає відстань променя ліхтарика</string>
     <string name="gps_cache">GPS-кеш</string>
@@ -221,10 +219,6 @@
     <string name="pref_monitor_weather_title">Відстеження погоди</string>
     <string name="pref_monitor_weather_summary">У тлі</string>
     <string name="pressure_4_hours">4 години</string>
-    <string name="pressure_12_hours">12 годин</string>
-    <string name="pressure_24_hours">24 години</string>
-    <string name="pressure_48_hours">48 годин</string>
-    <string name="pref_pressure_history_title">Історія тиску</string>
     <string name="pref_storm_alert_sensitivity_title">Чутливість до шторму</string>
     <string name="pref_max_beacon_distance_title">Щонайбільший радіус для найближчих</string>
     <string name="pref_show_calibrate_on_navigate_dialog_title">Калібрування перед навігацією</string>
@@ -669,9 +663,6 @@
     <string name="partial">Частково (%s)</string>
     <string name="total">Загалом</string>
     <string name="lunar_eclipses">Місячні затемнення</string>
-    <string name="high_amount">Високо (%s)</string>
-    <string name="medium_amount">Середньо (%s)</string>
-    <string name="low_amount">Низько (%s)</string>
     <string name="units_mmhg">мм рт.ст.</string>
     <string name="season_fall">Осінь</string>
     <string name="season_summer">Літо</string>
@@ -838,8 +829,6 @@
     <string name="weather_storm">Буря</string>
     <string name="pressure_tendency">Тенденція</string>
     <string name="weather_no_change">Без змін</string>
-    <string name="soon">Скоро</string>
-    <string name="very_soon">Дуже скоро</string>
     <string name="humidity_history">Історія вологості – остан. %s</string>
     <string name="temperature_history">Історія температури - остан. %s</string>
     <string name="tool_temperature_estimation_title">Оцінка температури</string>
@@ -921,13 +910,9 @@
     <string name="low_pressure_system_description">Пов\'язаний з поганою погодою, похмурим небом та підвищенням температури.</string>
     <string name="low_pressure">Низький</string>
     <string name="high_pressure_system_description">Пов\'язаний з гарною погодою, ясним небом та прохолодною температурою.</string>
-    <string name="weather_front">Погодний фронт</string>
-    <string name="weather_warm_front">Теплий</string>
-    <string name="weather_cold_front">Холодний</string>
     <string name="cloud_stratus_forecast">Може вказувати на ясну погоду на найближчі %d години, якщо в цей час там туман, в іншому випадку це може свідчити про швидке випадання опадів.</string>
     <string name="then_weather">потім %s</string>
     <string name="weather_clear">Ясно</string>
-    <string name="weather_overcast">Похмуро</string>
     <string name="now">Зараз</string>
     <string name="weather_precipitation">Опади</string>
     <string name="later">Пізніше</string>

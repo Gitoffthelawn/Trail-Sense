@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.camera.view.PreviewView
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.navigation.NavController
 import com.kylecorry.andromeda.alerts.dialog
 import com.kylecorry.andromeda.core.system.Resources
@@ -40,6 +41,7 @@ import com.kylecorry.trail_sense.shared.DistanceUtils.toRelativeDistance
 import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.Units
 import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.shared.extensions.onTopInset
 import com.kylecorry.trail_sense.shared.permissions.alertNoCameraPermission
 import com.kylecorry.trail_sense.shared.permissions.requestCamera
 import com.kylecorry.trail_sense.shared.readableName
@@ -93,7 +95,7 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
             onFocus = this::onBeaconFocused
         ) {
             if (navigator.getBeaconDestinationId() != it.id) {
-                navigator.navigateTo(it)
+                inBackground { navigator.navigateTo(it) }
             } else {
                 navigator.cancelBeaconNavigation()
             }
@@ -153,7 +155,6 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
         if (!userPrefs.augmentedReality.showPathLayer) return@CoroutineTimer
         if (binding.arView.location == lastLocation) return@CoroutineTimer
         lastLocation = binding.arView.location
-        // This is only handling the path layer for now
         val viewDistance = Distance.meters(userPrefs.augmentedReality.pathViewDistance * 2f)
         pathLayerManager?.onBoundsChanged(
             CoordinateBounds.from(
@@ -172,7 +173,6 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
             refreshGuidance()
         }
 
-    // Calibration
     private val calibrationFactory = ARCalibratorFactory()
     private val astronomyService = AstronomyService()
 
@@ -182,8 +182,11 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.arView.setCompassSensorDelay(userPrefs.compass.updateFrequency.sensorDelay)
+        binding.arView.onTopInset { top ->
+            binding.statusBarGuideline.setGuidelineBegin(top)
+            binding.arView.updatePadding(top = top)
+        }
 
-        // Beacon layer setup (TODO: Move this to a layer manager)
         observeFlow(beaconRepo.getBeacons()) {
             beaconLayer.setBeacons(it)
         }
@@ -210,7 +213,6 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
             } else {
                 binding.guidancePanel.setState(state.display)
                 binding.arView.guideTo(state.point) {
-                    // Guidance targets remain active until canceled or replaced
                 }
             }
         }
@@ -327,7 +329,6 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
         refreshGuidance()
     }
 
-    // TODO: Move this to the AR view
     private fun startCamera() {
         isCameraEnabled = true
         binding.cameraToggle.setImageResource(R.drawable.ic_camera)
@@ -387,13 +388,11 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
             prefs.augmentedReality.increaseExposureAtNight
         }
 
-        // Increase exposure at night
         useEffect(binding.arView, isNight, shouldIncreaseExposureAtNight) {
             binding.arView.setExposureCompensation(if (isNight && shouldIncreaseExposureAtNight) 0.5f else 0f)
         }
     }
 
-    // TODO: Extract focus formatters
     private fun onSunFocused(time: ZonedDateTime): Boolean {
         binding.arView.focusText =
             getString(R.string.sun) + "\n" + formatter.formatRelativeDateTime(
@@ -473,7 +472,6 @@ class AugmentedRealityFragment : BoundFragment<FragmentToolAugmentedRealityBindi
         )
         binding.arView.focusText = beacon.name + "\n" + formattedDistance
 
-        // If the beacon isn't the destination, show the navigate button
         if (navigator.getBeaconDestinationId() != beacon.id) {
             binding.focusActionButton.setTextDistinct(getString(R.string.navigate))
             binding.focusActionButton.setOnClickListener {

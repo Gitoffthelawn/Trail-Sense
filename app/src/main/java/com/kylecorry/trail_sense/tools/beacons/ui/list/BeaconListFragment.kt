@@ -233,7 +233,6 @@ class BeaconListFragment : BoundFragment<FragmentBeaconListBinding>() {
     override fun onResume() {
         super.onResume()
         manager.refresh()
-        // Get a GPS reading
         gps.start(this::onLocationUpdate)
     }
 
@@ -398,8 +397,10 @@ class BeaconListFragment : BoundFragment<FragmentBeaconListBinding>() {
 
     private fun navigate(beacon: Beacon) {
         val navigator = Navigator.getInstance(requireContext())
-        navigator.navigateTo(beacon)
-        openNavigation()
+        inBackground {
+            navigator.navigateTo(beacon)
+            openNavigation()
+        }
     }
 
     private fun openNavigation() {

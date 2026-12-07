@@ -40,11 +40,7 @@
     <string name="today">Oggi</string>
     <string name="tomorrow">Domani</string>
     <string name="yesterday">Ieri</string>
-    <string name="pressure_48_hours">48 ore</string>
-    <string name="pressure_24_hours">24 ore</string>
-    <string name="pressure_12_hours">12 ore</string>
     <string name="pressure_4_hours">4 ore</string>
-    <string name="pref_pressure_history_title">Storia della pressione</string>
     <string name="tool_category_angles">Angolazioni</string>
     <string name="beacon_comment">Note (opzionale)</string>
     <string name="maps">Mappe</string>
@@ -232,7 +228,6 @@
     <string name="moderate">Moderato</string>
     <string name="high">Elevato</string>
     <string name="pref_daily_weather_notification_title">Notifica meteo giornaliera</string>
-    <string name="tomorrows_forecast">Previsioni per domani</string>
     <string name="todays_forecast">Previsioni per oggi</string>
     <string name="tool_solar_panel_title">Allineamento pannelli solari</string>
     <string name="unit_nautical_miles">Miglia nautiche</string>
@@ -420,7 +415,6 @@
 \n- Dopo aver premuto continua, ti verrà chiesta l\'autorizzazione per accedere alla tua posizione. Negare tale autorizzazione impedirà a Trail Sense di accedere alla tua posizione, è quindi raccomandato inserire manualmente una posizione.</string>
     <string name="left_quick_action">Azione rapida sinistra</string>
     <string name="sleep_timer">Timer per il sonno</string>
-    <string name="pedometer_disclaimer">L\'accuratezza e l\'impatto sulla batteria del pedometro dipendono dal produttore del dispositivo e dalla lunghezza di passo inserita. Provalo a casa per un po\' per verificare il consumo di batteria e l\'accuratezza prima di usarlo fuori.</string>
     <string name="altocumulus_desc">Nubi gonfie di livello medio che assomigliano a batuffoli di cotone. Sono tipicamente bianche con macchie più scure al di sotto e possono essere distanziate o simili a dei fogli.</string>
     <string name="dashed">Tratteggiato a linee</string>
     <string name="backtrack_battery_warning">Intervalli corti (sotto i 15 minuti) potrebbero causare un eccessivo consumo di batteria</string>
@@ -498,9 +492,7 @@
     <string name="noon">Mezzogiorno</string>
     <string name="delete_path_group_message">%s e tutti i suoi percorsi verranno eliminati.</string>
     <string name="update_gps_override">Aggiorna l\'override GPS</string>
-    <string name="very_soon">Molto presto</string>
     <string name="weather_storm">Tempesta</string>
-    <string name="soon">Presto</string>
     <string name="photo_maps">Mappe fotografiche</string>
     <string name="location_override_updated">Override della posizione aggiornato</string>
     <string name="map_fractional_separator">:</string>
@@ -770,9 +762,7 @@
     <string name="season_spring">Primavera</string>
     <string name="current_speed_pedometer">Velocità attuale (Pedometro)</string>
     <string name="tide_instructions">Utilizzare sempre una tabella delle maree ufficiale per inserire le maree di riferimento per la durata del proprio viaggio.</string>
-    <string name="weather_warm_front">Caldo</string>
     <string name="now_value">Attuale: %s</string>
-    <string name="high_amount">Alto (%s)</string>
     <string name="lunar_eclipse">Eclissi lunare</string>
     <string name="astronomy_alerts">Avvisi astronomici</string>
     <string name="precipitation_small_hail">Piccola grandine</string>
@@ -790,7 +780,6 @@
         <item quantity="other">%d maree</item>
     </plurals>
     <string name="pref_map_url_source_title">Mappa di condivisione della posizione</string>
-    <string name="low_amount">Basso (%s)</string>
     <string name="partial">Parziale (%s)</string>
     <string name="total">Totale</string>
     <string name="no_camera_access">Impossibile accedere alla fotocamera</string>
@@ -830,7 +819,6 @@
     <string name="change_resolution">Cambia risoluzione</string>
     <string name="samples">Campioni</string>
     <string name="historic">Storico</string>
-    <string name="weather_front">Fronte metereologico</string>
     <string name="accelerometer">Accelerometro</string>
     <string name="battery_settings_limit_accuracy">Le restrizioni sull\'utilizzo della batteria potrebbero ridurre la precisione delle misurazioni</string>
     <string name="clinometer_measure_distance_instructions">Per misurare la distanza dell\'obbiettivo che si trova a %s di altezza:
@@ -867,7 +855,6 @@
     <string name="clinometer_measure_distance_title">Altitudine dell\'oggetto</string>
     <string name="measure">Misura</string>
     <string name="pref_clinometer_lock_with_volume_buttons_title">Blocca con i pulsanti del volume</string>
-    <string name="weather_overcast">Nuvoloso</string>
     <string name="weather_precipitation">Precipitazione</string>
     <string name="weather_wind">Vento</string>
     <string name="later">Più tardi</string>
@@ -894,12 +881,10 @@
     <string name="allow_ignore_battery_restrictions">Consenti a %s di ignorare le restrizioni sull\'utilizzo della batteria</string>
     <string name="allow_schedule_exact_alarms">Consenti a %s di impostare notifiche e promemoria</string>
     <string name="sun">Sole</string>
-    <string name="medium_amount">Medio (%s)</string>
     <string name="error">Errore</string>
     <string name="exporting_map">Esportazione della mappa</string>
     <string name="map_exported">Mappa esportata</string>
     <string name="camera_capture">Acquisisci</string>
-    <string name="weather_cold_front">Freddo</string>
     <string name="hot">Molto caldo</string>
     <string name="weather_thunderstorm">Temporale</string>
     <string name="unable_to_find_next_astronomy">Impossibile trovare la prossima %s</string>
@@ -1577,7 +1562,6 @@
     <string name="widget_theme_white_text">Testo bianco</string>
     <string name="default_widget_theme">Tema predefinito dei widget</string>
     <string name="elevation_value">Altitudine: %s</string>
-    <string name="show_pressure_forecast">Visualizza le previsioni di pressione sul grafico</string>
     <string name="moa_amount">%s MOA</string>
     <string name="mil_amount">%s mil</string>
     <string name="uses_g1_drag_model">Utilizza il modello di trascinamento G1</string>

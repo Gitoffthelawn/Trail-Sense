@@ -23,7 +23,6 @@ object Licenses {
                 "weblate",
                 "laralem",
                 "github-actions[bot]",
-                "inavleb",
                 "tosinonikute",
                 "bowornsin",
                 "fitojb",
@@ -33,29 +32,29 @@ object Licenses {
                 "AlessandroFrangiamone",
                 "shilonit",
                 "beriain",
-                "Jakarrrg",
                 "SecularSteve",
+                "Jakarrrg",
                 "ebraminio",
                 "CloneWith",
-                "SantosSi",
                 "hao123111230",
+                "SantosSi",
                 "jer194",
+                "dependabot[bot]",
                 "raphaelventura",
                 "ACABMAN666",
                 "Kamilkampfwagen-II",
                 "Maqbool61",
                 "CesPaul",
-                "BorATICI",
-                "cleveHEX",
-                "another-sapiens",
                 "delthia",
+                "another-sapiens",
+                "cleveHEX",
+                "BorATICI",
                 "khwolf",
+                "ysccsyysc",
                 "naoliv",
                 "trymbf",
                 "Xoronic",
-                "ysccsyysc",
                 "eagledofc",
-                "dependabot[bot]",
                 "StarSkyGeminid",
                 "mfrancesconi",
                 "Craftefix",
@@ -114,12 +113,11 @@ object Licenses {
                 "dark-uzi",
                 "FrameXX",
                 "ygorigor",
-                "LuccoJ",
+                "LjLies",
                 "L-P",
                 "MateusRodCosta",
                 "NicolaSmaniotto",
                 "Oymate",
-                "WuerfelDev",
                 "VasilisKos",
                 "Tijs-B",
                 "swltr",
@@ -129,10 +127,12 @@ object Licenses {
                 "VectorKappa",
                 "Pastitas",
                 "the7thNightmare",
+                "ibrahim-iqbal",
                 "mgorny",
                 "Kapral67",
+                "Lil-Clanky",
                 "TomasCartman",
-                "xmbhasin",
+                "WuerfelDev",
                 "yamin8000",
                 "darrencoen",
                 "efraletti",
@@ -172,7 +172,8 @@ object Licenses {
                 "LightFOSS",
                 "grntcr",
                 "Luiz-bro",
-                "BatuAtlas"
+                "BatuAtlas",
+                "xmbhasin"
             )
             "${
                 mit(
@@ -398,7 +399,11 @@ F. Point of Contact: Any Recipient contact with Government Agency is to be direc
             "MERRA-2",
             "https://disc.gsfc.nasa.gov/datasets/M2SMNXSLV_5.12.4/summary?keywords=statM_2d_slv_Nx"
         ) {
-            """Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 statM_2d_slv_Nx: 2d,Monthly,Aggregated Statistics,Single-Level,Assimilation,Single-Level Diagnostics V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: 2023-05-22, 10.5067/KVIMOMCUO83U"""
+            """Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 statM_2d_slv_Nx: 2d,Monthly,Aggregated Statistics,Single-Level,Assimilation,Single-Level Diagnostics V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: 2023-05-22, 10.5067/KVIMOMCUO83U
+
+Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 tavgM_2d_slv_Nx: 2d,Monthly mean,Time-Averaged,Single-Level,Assimilation,Single-Level Diagnostics V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: 2026-11-30, 10.5067/AP1B0BA5PD2K
+
+Global Modeling and Assimilation Office (GMAO) (2015), MERRA-2 tavgM_2d_rad_Nx: 2d,Monthly mean,Time-Averaged,Single-Level,Assimilation,Radiation Diagnostics V5.12.4, Greenbelt, MD, USA, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: 2026-11-30, 10.5067/OU3HJDS973O0"""
         },
         Library(
             "ERA5",
@@ -409,10 +414,34 @@ F. Point of Contact: Any Recipient contact with Government Agency is to be direc
 Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Horányi, A., Muñoz Sabater, J., Nicolas, J., Peubey, C., Radu, R., Rozum, I., Schepers, D., Simmons, A., Soci, C., Dee, D., Thépaut, J-N. (2023): ERA5 monthly averaged data on pressure levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS), DOI: 10.24381/cds.6860a573 (Accessed on 17-NOV-2023)"""
         },
         Library(
+            "NOAA Integrated Surface Database",
+            "https://registry.opendata.aws/noaa-isd"
+        ) {
+            """NOAA Integrated Surface Database (ISD) was accessed on 2026-11-29 from https://registry.opendata.aws/noaa-isd."""
+        },
+        Library(
+            "Iowa Environmental Mesonet",
+            "https://mesonet.agron.iastate.edu"
+        ) {
+            """ASOS weather observations from the Iowa Environmental Mesonet of Iowa State University (https://mesonet.agron.iastate.edu), accessed on 2026-11-29."""
+        },
+        Library(
             "EOT20",
             "https://doi.org/10.17882/79489"
         ) {
             """Hart-Davis Michael, Piccioni Gaia, Dettmering Denise, Schwatke Christian, Passaro Marcello, Seitz Florian (2021). EOT20 - A global Empirical Ocean Tide model from multi-mission satellite altimetry. SEANOE. https://doi.org/10.17882/79489"""
+        },
+        Library(
+            "TICON-4",
+            "https://doi.org/10.17882/109129"
+        ) {
+            """Michael Hart-Davis, Denise Dettmering, Florian Seitz (2025). TICON-4: TIdal CONstants based on GESLA-4 sea-level records. SEANOE. https://doi.org/10.17882/109129. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The tide model is adjusted using the M2 and K1 tidal constants of its tide gauges in Canada, Japan, and the Netherlands."""
+        },
+        Library(
+            "NOAA CO-OPS harmonic constituents",
+            "https://tidesandcurrents.noaa.gov"
+        ) {
+            """Harmonic constituents of tide stations from NOAA's Center for Operational Oceanographic Products and Services (https://tidesandcurrents.noaa.gov), accessed on 2026-12-06."""
         },
         Library(
             "SIMBAD",

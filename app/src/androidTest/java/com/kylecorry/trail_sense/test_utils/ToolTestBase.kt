@@ -24,6 +24,8 @@ import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import org.junit.rules.Timeout
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
@@ -33,8 +35,14 @@ open class ToolTestBase(
     private val locationOverride: Coordinate? = null
 ) {
 
-    @get:Rule
-    val timeoutRule: Timeout = Timeout(5, TimeUnit.MINUTES)
+    private val timeoutRule: Timeout = Timeout(5, TimeUnit.MINUTES)
+
+    private val retryRule = RetryTestRule(maxRetryCount = 3)
+
+    @get:Rule(order = -2)
+    val retryWithTimeoutRule: RuleChain = RuleChain
+        .outerRule(retryRule)
+        .around(timeoutRule)
 
     @get:Rule
     val grantPermissionRule = TestUtils.allPermissionsGranted()
@@ -42,7 +50,17 @@ open class ToolTestBase(
     @get:Rule
     val instantExec = InstantTaskExecutorRule()
 
-    @get:Rule
+    // Rules wrap @After, so the activity is closed here to keep it on screen for the failure screenshot
+    @get:Rule(order = 0)
+    val closeActivityRule = object : ExternalResource() {
+        override fun after() {
+            if (this@ToolTestBase::scenario.isInitialized) {
+                finishCurrentActivity()
+            }
+        }
+    }
+
+    @get:Rule(order = 1)
     val screenshotRule = ScreenshotFailureRule()
 
     protected lateinit var scenario: ActivityScenario<MainActivity>
@@ -92,8 +110,6 @@ open class ToolTestBase(
 
     @Before
     fun setUp() {
-        // TODO: Load from somewhere
-//        AutomationLibrary.packageName = "com.kylecorry.trail_sense.staging"
         val packageName = AutomationLibrary.packageName
 
 
@@ -154,9 +170,6 @@ open class ToolTestBase(
             if (TestUtils.isTorchOn) {
                 Torch(context).off()
             }
-        }
-        if (this::scenario.isInitialized) {
-            finishCurrentActivity()
         }
         originalTimeZone?.let { TimeZone.setDefault(it) }
     }

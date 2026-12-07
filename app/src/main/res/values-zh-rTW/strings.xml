@@ -2,10 +2,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="pref_monitor_weather_summary">在背景</string>
     <string name="pressure_4_hours">4 小時</string>
-    <string name="pressure_12_hours">12 小時</string>
-    <string name="pressure_24_hours">24 小時</string>
-    <string name="pressure_48_hours">48 小時</string>
-    <string name="pref_pressure_history_title">氣壓歷史記錄</string>
     <string name="pref_max_beacon_distance_title">鄰近信標距離</string>
     <string name="pref_display_multi_beacons_summary">在指南針上顯示最接近的信標</string>
     <string name="pref_num_visible_beacons_title">鄰近信標</string>
@@ -263,8 +259,6 @@
     <string name="hours_format">%s 小時</string>
     <string name="minutes_format">%s 分</string>
     <string name="pack_sort_weight_high_to_low">重量（高至低）</string>
-    <string name="very_soon">很快</string>
-    <string name="soon">不久</string>
     <string name="pref_forecast_sensitivity_title">預測靈敏度</string>
     <string name="pref_storm_alert_sensitivity_title">暴風雨靈敏度</string>
     <string name="tool_solar_panel_summary">調整太陽能板的位置以實現最佳發電效果</string>
@@ -320,7 +314,7 @@
     <string name="tool_quick_action_name">工具：%s</string>
     <string name="quality_poor">差</string>
     <string name="quality_good">好</string>
-    <string name="pref_start_camera_in_3d_view_title">使用相機進行３Ｄ查看</string>
+    <string name="pref_start_camera_in_3d_view_title">使用相機進行 3D 檢視</string>
     <string name="projection_linear">線性</string>
     <string name="default_string">預設</string>
     <plurals name="paths_imported">
@@ -390,7 +384,6 @@
     <string name="imperial_pints">英制品脫</string>
     <string name="take_photo">拍照</string>
     <string name="cloud_stratus_forecast" tools:ignore="PluralsCandidate">如果有霧，可能預示未來 %d 小時內天氣晴朗，否則可能預示很快就會有降雨。</string>
-    <string name="pedometer_disclaimer">計步器的準確度和電池使用情況取決於你的裝置製造商和輸入的步幅。在步道上使用前，請先在家測試片刻，以驗證電池電量消耗和準確度。</string>
     <string name="manual">手動</string>
     <string name="unable_to_find_next_astronomy">無法找到下一個 %s</string>
     <string name="season_spring">春天</string>
@@ -503,7 +496,6 @@
     <string name="desired_amount">所需數量</string>
     <string name="on">開</string>
     <string name="delete_path">刪除路線？</string>
-    <string name="high_amount">高（%s）</string>
     <string name="pref_export_weather_csv_title">匯出天氣讀數</string>
     <string name="weather_exported">天氣已匯出</string>
     <string name="keep_forever">永久保留</string>
@@ -814,7 +806,6 @@
     <string name="gps_searching">正在搜尋</string>
     <string name="unavailable">不可用</string>
     <string name="beacon_export_error">無法匯出信標</string>
-    <string name="tomorrows_forecast">明天的預測</string>
     <string name="network_4g">4G</string>
     <string name="network_2g">2G</string>
     <string name="cell_signal">手機訊號</string>
@@ -883,8 +874,6 @@
     <string name="auto">自動</string>
     <string name="old">舊</string>
     <string name="new_text">新</string>
-    <string name="low_amount">低（%s）</string>
-    <string name="medium_amount">中（%s）</string>
     <string name="solar_eclipses">日食</string>
     <string name="temperature_high_low">高／低</string>
     <string name="continuous_calibration">持續校正</string>
@@ -915,7 +904,7 @@
     <string name="use_gyroscope_after_calibration">校正後使用陀螺儀</string>
     <string name="reset_calibration_question">重置校正？</string>
     <string name="ar_layer_override_message">圖層設定可能會被指南覆寫，例如天文學指南。</string>
-    <string name="view_in_3d">以３Ｄ檢視</string>
+    <string name="view_in_3d">以 3D 檢視</string>
     <string name="locate">定位</string>
     <string name="tool_turn_back">折返</string>
     <string name="allow_ignore_battery_restrictions_instructions">移除 Trail Sense 的電池限制可能會提高準確度。 \n \n在大多數裝置上，按一下「%s」，然後切換到所有應用程式，並關閉 Trail Sense 的電池優化。 \n \n請瀏覽[不要終止我的應用程式（英文）](https://dontkillmyapp.com/) 以取得特定裝置的說明。</string>
@@ -923,13 +912,10 @@
     <string name="step_length_walk">沿直線行走，當你完成後按下停止</string>
     <string name="point_added">點已增加至路線</string>
     <string name="fast_path_rendering_summary">以犧牲外觀為代價提高性能</string>
-    <string name="weather_front">鋒</string>
-    <string name="weather_cold_front">寒冷</string>
     <string name="autofill_source">自動填寫來源</string>
     <string name="time_until_empty">直至耗盡</string>
     <string name="path_slope">斜坡</string>
     <string name="path_slope_flat">平坦</string>
-    <string name="weather_overcast">密雲</string>
     <string name="bearing">方位</string>
     <string name="camera_capture">拍攝</string>
     <string name="time_until_full">直至充滿</string>
@@ -942,13 +928,12 @@
     <string name="tide_instructions">使用官方潮汐表輸入你行程期間的參考潮汐。</string>
     <string name="tide_user_guide_recommendation">可在使用者指南中找到官方潮汐表網站。</string>
     <string name="path_slope_steep">陡峭</string>
-    <string name="weather_warm_front">溫暖</string>
     <string name="historic">歷史性</string>
     <string name="fast_path_rendering">快速路線渲染</string>
     <string name="use_path_elevation">使用路線海拔</string>
     <string name="stratus_desc">天空被低雲籠罩。物體無法投下陰影，而且可能出現霧氣。</string>
     <string name="mirror_camera">鏡子相機</string>
-    <string name="pref_start_camera_in_3d_view_summary">點擊「以３Ｄ檢視」按鈕時開啟相機</string>
+    <string name="pref_start_camera_in_3d_view_summary">點擊「以 3D 檢視」按鈕時開啟相機</string>
     <string name="stratocumulus_desc">看起來像有小縫隙的棉球低雲族。顏色範圍從白色到深灰色。</string>
     <string name="cumulus_desc">低矮的浮雲，看起來像棉球。它們間隔開，通常是白色的，下面有深色斑點。</string>
     <string name="turn_back_alert_set">折返警報已設定</string>
@@ -1396,7 +1381,6 @@
     <string name="bluetooth">藍牙</string>
     <string name="nfc">NFC</string>
     <string name="battery_tip_disable_services">停用你不使用的服務。</string>
-    <string name="show_pressure_forecast">在圖表上顯示氣壓預測</string>
     <string name="climate_hot_description">為全年高溫做好計劃。</string>
     <string name="climate_cold_description">為全年低溫做好計劃。</string>
     <string name="alarm_time_range">僅於 %1$s 至 %2$s 播放</string>
@@ -1668,4 +1652,36 @@
     <string name="navigation_traveled">已旅遊</string>
     <string name="navigation_facing">面對</string>
     <string name="bottom_navigation">底部導航欄</string>
+    <string name="pref_extend_tools_under_status_bar_title">在狀態列下方延伸工具</string>
+    <string name="pref_extend_tools_under_status_bar_summary">讓地圖和相機等工具填滿狀態列後方的螢幕區域</string>
+    <string name="use_app_theme_for_widgets">將應用程式主題套用至小工具</string>
+    <string name="use_app_theme_for_widgets_summary">小工具會採用應用程式的動態色彩設定，而非一律使用系統色彩</string>
+    <string name="pref_show_zoom_buttons_title">顯示縮放按鈕</string>
+    <string name="weather_within_hours" tools:ignore="PluralsCandidate">%d 小時內</string>
+    <string name="weather_likelihood_slight_chance">不太可能</string>
+    <string name="weather_likelihood_possible">可能</string>
+    <string name="weather_likelihood_likely">較有可能</string>
+    <string name="weather_in_hour_range">%1$d 至 %2$d 小時內</string>
+    <string name="weather_time_range">%1$s — %2$s</string>
+    <string name="weather_forecast">預測</string>
+    <string name="turn_on">開啟</string>
+    <string name="weather_updated_time_ago">更新於 %s前</string>
+    <string name="pressure_system_value">氣壓系統：%s</string>
+    <string name="pressure_falling_fast">快速下降</string>
+    <string name="pressure_falling">下降</string>
+    <string name="pressure_steady">平穩</string>
+    <string name="pressure_rising">上升</string>
+    <string name="pressure_rising_fast">快速上升</string>
+    <string name="pref_release_notes_title">版本說明</string>
+    <string name="tonights_forecast">今晚天氣預測</string>
+    <string name="weather_mostly_clear">大致晴朗</string>
+    <string name="weather_partly_cloudy">局部多雲</string>
+    <string name="weather_cloudy">多雲</string>
+    <string name="weather_likelihood_arrival">%1$s %2$s</string>
+    <string name="weather_monitor_off_banner">天氣監測器已關閉。天氣預測不會在背景更新。</string>
+    <string name="weather_based_on_readings">基於 %s 的讀數</string>
+    <string name="weather_not_enough_history">記錄氣壓中。預測需要 %s 的讀數。</string>
+    <string name="weather_readings_out_of_date">過去 %s內沒有氣壓讀數。預測將在下次讀數後更新。</string>
+    <string name="seen_time_ago">%s前見到</string>
+    <string name="climate_cloud_cover_amount">雲層覆蓋：%s</string>
 </resources>

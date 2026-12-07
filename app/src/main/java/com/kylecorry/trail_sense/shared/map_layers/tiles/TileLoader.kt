@@ -35,7 +35,9 @@ class TileLoader(
 
     private val owner = tag ?: ""
     private val debugLogs = false
-    private val prefs = getAppService<UserPreferences>()
+    private val useLargeTileCache = getAppService<UserPreferences>().useLargeTileCache
+    private var lastParamInputs: ParamInputs? = null
+    private var lastParams = Bundle()
 
     val tileCache = LayerTileCache(owner, 1)
 
@@ -58,7 +60,6 @@ class TileLoader(
     )
 
     init {
-        // TODO: This should be handled by a higher level component
         tileQueue.setChangeListener { imageTile ->
             tileCache.onLoadComplete(imageTile)
             tryOrLog {
@@ -95,7 +96,7 @@ class TileLoader(
         context: Context
     ) {
         val screenCacheSize = (tiles.size * 2).coerceAtLeast(1)
-        val cacheSize = if (prefs.useLargeTileCache) {
+        val cacheSize = if (useLargeTileCache) {
             maxOf(LARGE_LAYER_CACHE_SIZE, screenCacheSize)
         } else {
             screenCacheSize
@@ -104,13 +105,7 @@ class TileLoader(
             tileCache.resize(cacheSize)
         }
 
-        val params = Bundle().apply {
-            putLong(MapLayerParams.PARAM_TIME, time.toEpochMilli())
-            putBoolean(MapLayerParams.PARAM_IS_WIDGET, isWidget)
-            putBoolean(MapLayerParams.PARAM_HIGH_DETAIL_MODE, isHighDetailMode)
-            putBundle(MapLayerParams.PARAM_PREFERENCES, Bundle(preferences))
-        }
-        featureId?.let { params.putString(MapLayerParams.PARAM_FEATURE_ID, it) }
+        val params = getParams(ParamInputs(time, preferences, featureId, isWidget, isHighDetailMode))
         val imageTiles = tileCache.getOrPut(tiles) { tile, key ->
             ImageTile(
                 key = key,
@@ -123,13 +118,29 @@ class TileLoader(
             )
         }
         imageTiles.forEach { imageTile ->
-            // Replace the load function every cycle to ensure it uses the latest parameters
+            // WHY: The loader captures the params, so it is replaced every cycle to use the latest ones
             imageTile.setLoader {
                 loadTile(source, context, imageTile.tile, params)
             }
         }
 
         imageTiles.forEach { tileQueue.enqueue(it) }
+    }
+
+    private fun getParams(inputs: ParamInputs): Bundle {
+        if (inputs == lastParamInputs) {
+            return lastParams
+        }
+        val params = Bundle().apply {
+            putLong(MapLayerParams.PARAM_TIME, inputs.time.toEpochMilli())
+            putBoolean(MapLayerParams.PARAM_IS_WIDGET, inputs.isWidget)
+            putBoolean(MapLayerParams.PARAM_HIGH_DETAIL_MODE, inputs.isHighDetailMode)
+            putBundle(MapLayerParams.PARAM_PREFERENCES, Bundle(inputs.preferences))
+        }
+        inputs.featureId?.let { params.putString(MapLayerParams.PARAM_FEATURE_ID, it) }
+        lastParamInputs = inputs
+        lastParams = params
+        return params
     }
 
     private suspend fun loadTile(
@@ -183,7 +194,7 @@ class TileLoader(
         tileCache.peek(tile)?.withImage { bitmap ->
             bitmap ?: return@withImage
             tryOrNothing {
-                // NOTE: This modifies the bitmap in place under a read lock, but if we use the write lock then the UI will block until the bitmap is loaded, which is worse
+                // WHY: Modifies the bitmap under a read lock since a write lock would block the UI until the bitmap loads
                 fillNeighborPixels(tile, bitmap)
             }
         }
@@ -377,4 +388,12 @@ class TileLoader(
 
     }
 
+
+    private data class ParamInputs(
+        val time: Instant,
+        val preferences: Bundle,
+        val featureId: String?,
+        val isWidget: Boolean,
+        val isHighDetailMode: Boolean
+    )
 }

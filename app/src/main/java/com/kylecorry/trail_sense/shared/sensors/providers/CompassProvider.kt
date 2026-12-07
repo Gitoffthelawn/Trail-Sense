@@ -5,6 +5,7 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.util.Range
 import android.view.Surface
+import com.kylecorry.andromeda.sense.SensorThread
 import com.kylecorry.andromeda.sense.Sensors
 import com.kylecorry.andromeda.sense.accelerometer.GravitySensor
 import com.kylecorry.andromeda.sense.accelerometer.LowPassAccelerometer
@@ -41,10 +42,8 @@ class CompassProvider(private val context: Context, private val prefs: ICompassP
 
         var source = prefs.source
 
-        // Handle if the available sources have changed (not likely)
         val allSources = getAvailableSources(context)
 
-        // There were no compass sensors found
         if (allSources.isEmpty()) {
             return MockCompass()
         }
@@ -81,7 +80,6 @@ class CompassProvider(private val context: Context, private val prefs: ICompassP
     private fun getBaseOrientationSensor(sensorDelay: Int): IOrientationSensor {
         var source = prefs.source
 
-        // Swap out the legacy orientation sensor for the rotation vector sensor
         if (source == CompassSource.Orientation) {
             source = CompassSource.RotationVector
         }
@@ -118,7 +116,6 @@ class CompassProvider(private val context: Context, private val prefs: ICompassP
 
         val baseOrientationSensor = getBaseOrientationSensor(sensorDelay)
 
-        // Don't use quick recalibration for custom sensors
         val isCustomSensor = baseOrientationSensor is CustomGeomagneticRotationSensor ||
                 baseOrientationSensor is CustomRotationSensor ||
                 baseOrientationSensor is GravityRotationSensor
@@ -135,7 +132,6 @@ class CompassProvider(private val context: Context, private val prefs: ICompassP
                 )
             }
 
-        // Smoothing isn't needed
         if (smoothing <= 1) {
             return MagQualityOrientationWrapper(
                 quickRecalibration,
@@ -190,9 +186,19 @@ class CompassProvider(private val context: Context, private val prefs: ICompassP
     }
 
     private fun getCustomRotationSensor(sensorDelay: Int): IOrientationSensor {
-        val magnetometer = LowPassMagnetometer(context, sensorDelay, MAGNETOMETER_LOW_PASS)
-        val accelerometer = LowPassAccelerometer(context, sensorDelay, ACCELEROMETER_LOW_PASS)
-        val gyro = Gyroscope(context, sensorDelay)
+        val magnetometer = LowPassMagnetometer(
+            context,
+            sensorDelay,
+            MAGNETOMETER_LOW_PASS,
+            handler = SensorThread.handler
+        )
+        val accelerometer = LowPassAccelerometer(
+            context,
+            sensorDelay,
+            ACCELEROMETER_LOW_PASS,
+            handler = SensorThread.handler
+        )
+        val gyro = Gyroscope(context, sensorDelay, handler = SensorThread.handler)
 
         return CustomRotationSensor(
             magnetometer, accelerometer, gyro,

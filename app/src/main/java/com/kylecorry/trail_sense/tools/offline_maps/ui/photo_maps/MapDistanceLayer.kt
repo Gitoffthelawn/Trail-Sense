@@ -22,13 +22,10 @@ import kotlin.math.hypot
 
 class MapDistanceLayer : IAsyncLayer, IDraggableLayer {
 
-    /** Called when the path is committed (not on every frame of a drag). */
     var onPathChanged: (points: List<Coordinate>) -> Unit = {}
 
-    /** Called as a point is dragged. */
     var onPathDragged: (points: List<Coordinate>) -> Unit = {}
 
-    /** Called when the selection or undo/redo availability may have changed. */
     var onEditStateChanged: (state: PathEditState) -> Unit = {}
 
     private val editor = PathEditor()
@@ -88,7 +85,6 @@ class MapDistanceLayer : IAsyncLayer, IDraggableLayer {
     override val layerId: String = LAYER_ID
 
     override fun setPreferences(preferences: Bundle) {
-        // Do nothing
     }
 
     override fun setHasUpdateListener(listener: (() -> Unit)?) {
@@ -133,7 +129,6 @@ class MapDistanceLayer : IAsyncLayer, IDraggableLayer {
             marker.draw(drawer, pixels[index], map.layerScale, rotation, map.resolutionPixels)
         }
 
-        // The end is drawn last so it is never hidden by another point
         (pixels.indices.filter { it != last } + last).forEach { index ->
             val sizeScale = if (index == selected) SELECTED_SCALE else 1f
             if (index == selected) {
@@ -166,11 +161,9 @@ class MapDistanceLayer : IAsyncLayer, IDraggableLayer {
         drawer: ICanvasDrawer,
         map: IMapView
     ) {
-        // Do nothing
     }
 
     override fun invalidate() {
-        // Do nothing
     }
 
     override fun onClick(drawer: ICanvasDrawer, map: IMapView, pixel: PixelCoordinate): Boolean {
@@ -244,10 +237,6 @@ class MapDistanceLayer : IAsyncLayer, IDraggableLayer {
         }
     }
 
-    /**
-     * The point under the touch. When points share a location, the selected point wins (new points
-     * are selected when added), followed by the one latest in the path.
-     */
     private fun findPoint(
         drawer: ICanvasDrawer,
         pixels: List<PixelCoordinate>,

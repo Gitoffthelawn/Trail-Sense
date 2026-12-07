@@ -40,11 +40,7 @@
     <string name="today">Aujourd\'hui</string>
     <string name="tomorrow">Demain</string>
     <string name="yesterday">Hier</string>
-    <string name="pressure_48_hours">48 heures</string>
-    <string name="pressure_24_hours">24 heures</string>
-    <string name="pressure_12_hours">12 heures</string>
     <string name="pressure_4_hours">4 heures</string>
-    <string name="pref_pressure_history_title">Historique des pressions</string>
     <string name="declination_override_updated_toast">Déclinaison mise à jour</string>
     <string name="compass_declination_override">Entrée manuelle de la valeur de déclinaison</string>
     <string name="pref_email_title">Contacter le développeur</string>
@@ -330,7 +326,6 @@
     <string name="convert">Convertir</string>
     <string name="move">Déplacer</string>
     <string name="preview">Prévisualiser</string>
-    <string name="tomorrows_forecast">Prévisions pour demain</string>
     <string name="todays_forecast">Prévisions pour aujourd\'hui</string>
     <string name="set">Définir</string>
     <string name="help">Aide</string>
@@ -398,8 +393,6 @@
     <string name="units_mmhg">mmHg</string>
     <string name="weather_no_change">Inchangé</string>
     <string name="weather_storm">Tempête</string>
-    <string name="very_soon">Très bientôt</string>
-    <string name="soon">Bientôt</string>
     <string name="temp_f_short">°F</string>
     <string name="temp_c_short">°C</string>
     <string name="action_inventory_clear_confirm">Effacer toutes les quantités \?</string>
@@ -459,7 +452,6 @@
     <string name="screen_flashlight">Écran</string>
     <string name="speedometer">Tachymètre</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">Max %d météores / h</string>
-    <string name="pedometer_disclaimer">La précision et l\'autonomie de la batterie du podomètre dépendent du fabricant de votre appareil et de la longueur de pas que vous avez saisie. Testez-le un peu chez vous pour vérifier son autonomie et sa précision avant de l\'utiliser en randonnée.</string>
     <string name="no_maps">Pas de cartes</string>
     <string name="on_map">Sur la carte</string>
     <string name="previous">Précédent</string>
@@ -520,9 +512,6 @@
     <string name="old">Ancien</string>
     <string name="export_path_error">Erreur d’exportation du chemin</string>
     <string name="pick_file">Choisir un fichier</string>
-    <string name="medium_amount">Modéré (%s)</string>
-    <string name="high_amount">Élevé (%s)</string>
-    <string name="low_amount">Faible (%s)</string>
     <string name="partial">Partielle (%s)</string>
     <string name="season_fall">Automne</string>
     <string name="kwh_per_meter_squared_format">%s kWh / m²</string>
@@ -822,7 +811,6 @@
     <string name="camera_unavailable">Caméra indisponible</string>
     <string name="high_pressure">Elevé</string>
     <string name="low_pressure_system_description">Associé au mauvais temps, au ciel couvert et aux températures plus chaudes.</string>
-    <string name="weather_front">Front météorologique</string>
     <string name="sensor">Senseur</string>
     <string name="temperature_high_low">Elevé / Bas</string>
     <string name="altimeter_cache">Cache altimétrique</string>
@@ -858,7 +846,6 @@
     <string name="low_pressure">Bas</string>
     <string name="then_weather">Soit %s</string>
     <string name="weather_clear">Clair</string>
-    <string name="weather_overcast">Couvert</string>
     <string name="weather_precipitation">Précipitations</string>
     <string name="now">Maintenant</string>
     <plurals name="paths_imported">
@@ -878,9 +865,7 @@
     <string name="tide_instructions">Utilisez un tableau des marées officiel pour entrer les marées de référence pour la durée de votre voyage.</string>
     <string name="frequency">Fréquence</string>
     <string name="tide_frequency_description">Le nombre de marées hautes par jour. La plupart des marées sont semi-diurnes.</string>
-    <string name="weather_cold_front">Froid</string>
     <string name="high_pressure_system_description">Associé au beau temps, au ciel dégagé et aux températures plus fraîches.</string>
-    <string name="weather_warm_front">Chaud</string>
     <string name="cloud_stratus_forecast">Peut indiquer du beau temps pour les prochaines %d heures si elle est brumeuse, sinon il peut indiquer des précipitations bientôt.</string>
     <string name="weather_wind">Vent</string>
     <string name="later">Plus tard</string>
@@ -902,7 +887,7 @@
     <string name="average_speed_pedometer">Vitesse moyenne (Podomètre)</string>
     <string name="change_resolution">Changer la résolution</string>
     <string name="path_slope_flat">Plat</string>
-    <string name="path_slope_moderate">Moyen</string>
+    <string name="path_slope_moderate">Modéré</string>
     <string name="path_slope_steep">Etapes</string>
     <string name="clouds_clear">Clair</string>
     <string name="manual">Manuel</string>
@@ -1474,7 +1459,6 @@
     <string name="widget_theme_white_text">Texte blanc</string>
     <string name="default_widget_theme">Thème par défaut du widget</string>
     <string name="elevation_value">Altitude : %s</string>
-    <string name="show_pressure_forecast">Afficher les prévisions de pression sur la carte</string>
     <string name="moa_amount">%s MOA</string>
     <string name="mil_amount">%s mil</string>
     <string name="uses_g1_drag_model">Utilise le modèle de traînée G1</string>
@@ -1700,4 +1684,39 @@
     <string name="navigation_remaining_loss">Perte résiduelle</string>
     <string name="navigation_arrive_format">Arrivée à %s</string>
     <string name="bottom_navigation">Barre de navigation inférieure</string>
+    <string name="pref_extend_tools_under_status_bar_title">Déplier les outils situés sous la barre d\'état</string>
+    <string name="pref_extend_tools_under_status_bar_summary">Faire en sorte que des outils tels que la carte et l\'appareil photo occupent tout l\'écran derrière la barre d\'état</string>
+    <string name="pref_release_notes_title">Notes de mise à jour</string>
+    <string name="medium">Moyen</string>
+    <string name="weather_within_hours" tools:ignore="PluralsCandidate">dans un délai de %d heures</string>
+    <string name="weather_likelihood_slight_chance">Faible probabilité</string>
+    <string name="weather_likelihood_possible">Possible</string>
+    <string name="weather_likelihood_likely">Probablement</string>
+    <string name="weather_likelihood_arrival">%1$s %2$s</string>
+    <string name="weather_in_hour_range">dans %1$d à %2$d heures</string>
+    <string name="use_app_theme_for_widgets">Utiliser le thème de l\'application pour les widgets</string>
+    <string name="use_app_theme_for_widgets_summary">Les widgets reprennent les paramètres de couleurs dynamiques de l\'application au lieu d\'utiliser systématiquement les couleurs du système</string>
+    <string name="pref_show_zoom_buttons_title">Afficher les boutons de zoom</string>
+    <string name="pressure_6_hours">6 heures</string>
+    <string name="weather_hour_range">%1$d à %2$d heures</string>
+    <string name="weather_monitor_off_banner">Le suivi météo est désactivé. Les prévisions ne seront pas mises à jour en arrière-plan.</string>
+    <string name="turn_on">Activer</string>
+    <string name="weather_based_on_readings">Sur la base de %s relevés</string>
+    <string name="weather_updated_time_ago">Mis à jour il y a %s</string>
+    <string name="weather_not_enough_history">Enregistrement de la pression. Les prévisions nécessitent %s mesures.</string>
+    <string name="dew_point_value">Point de rosée %s</string>
+    <string name="seen_time_ago">Vu il y a %s</string>
+    <string name="pressure_system_value">Système de pression : %s</string>
+    <string name="pressure_falling_fast">Chute vertigineuse</string>
+    <string name="pressure_falling">Chute</string>
+    <string name="pressure_steady">Stable</string>
+    <string name="pressure_rising">En hausse</string>
+    <string name="pressure_rising_fast">En progression rapide</string>
+    <string name="show_more">Afficher plus</string>
+    <string name="show_less">Afficher moins</string>
+    <string name="weather_readings_out_of_date">Aucune mesure de pression n\'a été enregistrée au cours des %s derniers. Les prévisions seront mises à jour après la prochaine mesure.</string>
+    <string name="climate_wind_amount">Vent : %1$s de %2$s</string>
+    <string name="climate_cloud_cover_amount">Couverture nuageuse : %s</string>
+    <string name="weather_partly_cloudy">Partiellement nuageux</string>
+    <string name="weather_mostly_cloudy">Principalement nuageux</string>
 </resources>

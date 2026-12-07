@@ -31,11 +31,11 @@ object PathRouteBuilder {
     private fun followInOrder(path: List<PathPoint>, geometry: RouteGeometry, location: Coordinate): List<PathPoint> {
         val candidates = geometry.candidateSnaps(location)
         val longestRemaining = candidates.maxOf { geometry.length - it.distanceAlong }
-        // Skip candidates that would leave only a sliver of the path, ex. the end of a loop when standing at its start
+        // WHY: Skip candidates that leave only a sliver of the path, ex. the end of a loop when standing at its start
         val snap = candidates
             .filter { geometry.length - it.distanceAlong >= longestRemaining * MIN_REMAINING_FRACTION }
             .minBy { it.offset }
-        return listOf(PathInterpolationUtils.pointAt(path, geometry, snap)) + path.drop(snap.segment + 1)
+        return listOf(pathPointAt(path, geometry, snap)) + path.drop(snap.segment + 1)
     }
 
     private fun followToPoint(
@@ -47,7 +47,7 @@ object PathRouteBuilder {
         val snap = geometry.candidateSnaps(location).minBy {
             lengthTo(path, geometry, it, indicesTo(it, destinationIndex))
         }
-        return listOf(PathInterpolationUtils.pointAt(path, geometry, snap)) +
+        return listOf(pathPointAt(path, geometry, snap)) +
                 indicesTo(snap, destinationIndex).map { path[it] }
     }
 

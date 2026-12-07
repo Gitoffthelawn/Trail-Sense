@@ -23,6 +23,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.snackbar.Snackbar
 import com.kylecorry.andromeda.core.cache.DependencyRegistry
 import com.kylecorry.andromeda.core.system.Resources
+import com.kylecorry.luna.time.CoroutineTimer
 import com.kylecorry.sol.math.trigonometry.Trigonometry.deltaAngle
 import com.kylecorry.sol.units.Bearing
 import com.kylecorry.sol.units.CompassDirection
@@ -32,6 +33,7 @@ import com.kylecorry.sol.units.DistanceUnits
 import com.kylecorry.sol.units.Speed
 import com.kylecorry.sol.units.TimeUnits
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.CustomUiUtils
 import com.kylecorry.trail_sense.shared.DistanceUtils.toRelativeDistance
 import com.kylecorry.trail_sense.shared.FormatService
@@ -43,15 +45,19 @@ import com.kylecorry.trail_sense.shared.extensions.flatten
 import com.kylecorry.trail_sense.shared.navigateWithAnimation
 import com.kylecorry.trail_sense.shared.sensors.NavigationSensorValues
 import com.kylecorry.trail_sense.shared.sensors.SensorService
+import com.kylecorry.trail_sense.shared.sensors.SensorSubsystem
 import com.kylecorry.trail_sense.shared.views.StatView
 import com.kylecorry.trail_sense.tools.navigation.domain.Destination
 import com.kylecorry.trail_sense.tools.navigation.domain.NavigationService
 import com.kylecorry.trail_sense.tools.navigation.domain.guidance.Guidance
 import com.kylecorry.trail_sense.tools.navigation.infrastructure.Navigator
+import com.kylecorry.trail_sense.tools.paths.domain.hiking.HikingService
+import com.kylecorry.trail_sense.tools.paths.ui.PathElevationChart
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import java.time.Duration
 import java.time.ZonedDateTime
 import kotlin.math.absoluteValue
 import kotlin.math.ceil
@@ -72,8 +78,12 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
     private var sensorValues: NavigationSensorValues? = null
     private var useTrueNorthOverride: Boolean? = null
     private var restoringJob: Job? = null
+    private var averageWalkingSpeed: Speed? = null
+    private val averageWalkingSpeedTimer = CoroutineTimer {
+        averageWalkingSpeed = getAppService<SensorSubsystem>().getAverageWalkingSpeed()
+        updateNavigation()
+    }
 
-    // VIEWS
     private val textContainer: View
     private val titleView: TextView
     private val subtitleView: TextView
@@ -102,7 +112,7 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
         reserveTargetBearingWidth()
     }
 
-    // The bearing sits next to the title, so it must not resize as the text changes
+    // WHY: The bearing sits next to the title, so it must not resize as the text changes
     private fun reserveTargetBearingWidth() {
         val paint = targetBearingView.paint
         val widest = CompassDirection.entries.maxOf {
@@ -120,15 +130,16 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
                 updateNavigation()
             }
         }
+        averageWalkingSpeedTimer.interval(AVERAGE_WALKING_SPEED_REFRESH_INTERVAL)
     }
 
     override fun onDetachedFromWindow() {
         restoringJob?.cancel()
         restoringJob = null
+        averageWalkingSpeedTimer.stop()
         super.onDetachedFromWindow()
     }
 
-    // TODO: Listen for navigation and automatically hide/show with override ability (for navigation tool)
     fun hide() {
         isVisible = false
         destination = null
@@ -149,7 +160,6 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
         updateNavigation()
     }
 
-    // TODO: This should be tracked by a service (for background navigation)
     fun updateNavigationSensorValues(values: NavigationSensorValues) {
         sensorValues = values
         updateNavigation()
@@ -211,6 +221,7 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
         cancelButton.isVisible = isNavigating
 
         textContainer.setAction(null)
+        tertiaryStat.setAction(null)
         subtitleView.isVisible = false
         progressView.isVisible = false
 
@@ -231,6 +242,7 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
         titleView.contentDescription = null
         titleView.setStartIcon(null, TITLE_ICON_SIZE_RATIO)
         textContainer.setAction(null)
+        tertiaryStat.setAction(null)
         subtitleView.isVisible = false
         progressView.isVisible = false
         cancelButton.isVisible = false
@@ -263,7 +275,6 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
         subtitleView.text = formatter.join(
             formatter.formatLocation(beacon.coordinate),
             beacon.elevation?.let {
-                // Keep the elevation together if the subtitle wraps
                 context.getString(
                     R.string.navigation_elevation_format,
                     formatter.formatElevation(Distance.meters(it))
@@ -345,6 +356,20 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
             description = "${context.getString(R.string.ascent)} $gainText, " +
                     "${context.getString(R.string.descent)} $lossText"
         )
+        tertiaryStat.setAction { showElevationProfile(destination, guidance) }
+    }
+
+    private fun showElevationProfile(destination: Destination.Path, guidance: Guidance) {
+        val slopes = HikingService.getSlopes(destination.points)
+        val points = destination.points.mapIndexed { index, point ->
+            point.copy(slope = (slopes.getOrNull(index) ?: slopes.lastOrNull())?.third ?: 0f)
+        }
+        val color = destination.path.style.color
+        CustomUiUtils.showChart(findFragment(), context.getString(R.string.elevation)) {
+            val chart = PathElevationChart(it)
+            chart.plot(points, color)
+            guidance.traveledDistance?.let { distance -> chart.highlight(distance) }
+        }
     }
 
     private fun getFacingBearing(destination: Destination, values: NavigationSensorValues): Float {
@@ -391,7 +416,7 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
     }
 
     private fun updateEtaStat(guidance: Guidance, values: NavigationSensorValues) {
-        val duration = navigationService.eta(guidance, values.speed)
+        val duration = navigationService.eta(guidance, averageWalkingSpeed ?: values.speed)
         val arrival = duration?.let {
             formatter.formatTime(
                 ZonedDateTime.now().plus(it).toLocalTime(),
@@ -452,24 +477,22 @@ class NavigationSheetView(context: Context, attrs: AttributeSet? = null) :
     }
 
     companion object {
-        // Within this many degrees of the target, the user is considered to be heading the right way
         private const val ON_TARGET_DEGREES = 5f
 
-        // At or beyond this many degrees from the target, the direction is fully "wrong"
         private const val WRONG_DIRECTION_DEGREES = 45f
 
-        // Three digits of the widest glyph
+        // WHY: 888 is three digits of the widest glyph
         private const val WIDEST_BEARING_DEGREES = 888f
 
-        // Distances this large (in their displayed units) drop their decimals to keep the stat narrow
         private const val LARGE_DISTANCE_THRESHOLD = 100f
 
-        // Durations this long drop their minutes to keep the stat narrow
         private const val LONG_DURATION_HOURS = 100L
 
         private const val NON_BREAKING_SPACE = ' '
 
         private const val TITLE_ICON_SIZE_RATIO = 1.1f
+
+        private val AVERAGE_WALKING_SPEED_REFRESH_INTERVAL = Duration.ofMinutes(1)
     }
 }
 

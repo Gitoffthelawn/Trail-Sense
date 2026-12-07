@@ -136,7 +136,6 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
 
     private var lastBounds = CoordinateBounds.empty
 
-    // TODO: Eventually move all of this to the path layer (including waypoint rendering)
     private val layer = ConfigurableGeoJsonLayer()
     private val myLocationLayer =
         GeoJsonLayer(MyLocationGeoJsonSource(), MyLocationGeoJsonSource.SOURCE_ID)
@@ -181,7 +180,6 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
 
     override fun onResume() {
         super.onResume()
-        // Populate the last known location
         updateUserLocation()
 
         binding.pathImage.start()
@@ -431,8 +429,8 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
             slopes.forEach {
                 it.first.slope = it.third
             }
-            val first = slopes.lastOrNull()
-            first?.first?.slope = first.third
+            val last = slopes.lastOrNull()
+            last?.second?.slope = last.third
         }
         onMain {
             updateElevationPlot()
@@ -562,10 +560,10 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
         if (!isBound) {
             return
         }
-        // The waypoints are ordered from newest to oldest
+        // WHY: Waypoints are ordered newest to oldest
         val start = waypoints.lastOrNull()?.coordinate
         val end = waypoints.firstOrNull()?.coordinate
-        // The recording path's end is the user's location, so a GPS reading isn't needed
+        // WHY: A recording path ends at the user's location, so no GPS reading is needed
         val hasLocation = isRecording || gps.hasValidReading
         val recommended = if (start != null && end != null && hasLocation) {
             PathDirectionRecommender.recommend(start, end, gps.location, isRecording)
@@ -613,7 +611,7 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
 
         binding.pathTitle.title.text = PathNameFactory(requireContext()).getName(path)
 
-        val duration = path.metadata.duration
+        val duration = path.metadata.times
             ?.let { Duration.between(it.start, it.end) }
             ?.takeIf { it > Duration.ofMinutes(1) }
             ?: calculatedDuration
@@ -621,7 +619,6 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
         binding.pathDuration.title = formatService.formatDuration(duration, false)
         binding.pathWaypoints.title = path.metadata.waypoints.toString()
 
-        // Elevations
         binding.pathElevationGain.title = formatService.formatDistance(
             elevationGain,
             Units.getDecimalPlaces(elevationGain.units),
@@ -759,7 +756,6 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
         return FragmentPathOverviewBinding.inflate(layoutInflater, container, false)
     }
 
-    // Waypoints
     private fun drawWaypointListItem(itemBinding: ListItemWaypointBinding, item: PathPoint) {
         val itemStrategy = WaypointListItem(
             requireContext(),
@@ -768,7 +764,7 @@ class PathOverviewFragment : BoundFragment<FragmentPathOverviewBinding>() {
             { deleteWaypoint(it) },
             { navigateToWaypoint(it) },
             { navigateDirectlyToWaypoint(it) },
-            { /* Do nothing */ },
+            { },
             canFollow
         )
 
