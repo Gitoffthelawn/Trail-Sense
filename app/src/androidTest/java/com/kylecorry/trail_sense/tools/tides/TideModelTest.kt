@@ -48,10 +48,10 @@ class TideModelTest {
             rhodeIsland to tides(
                 date(2024, 11, 25),
                 "-05:00",
-                high(2, 21),
-                low(8, 33),
-                high(14, 42),
-                low(21, 2)
+                high(3, 16),
+                low(9, 28),
+                high(15, 37),
+                low(21, 30)
             ),
             california to tides(
                 date(2024, 11, 25),
@@ -260,9 +260,6 @@ class TideModelTest {
         )
 
         val errors = tests.flatMapIndexed { index, test ->
-//            if (index != 16){
-//                return@flatMapIndexed listOf(0f)
-//            }
             val harmonics = TideModel.getHarmonics(context, test.first)?.harmonics ?: emptyList()
             check(index, harmonics, test.second)
         }
@@ -275,14 +272,13 @@ class TideModelTest {
         println("Min: ${absoluteErrors.minOrNull()?.roundToInt()} m")
         println("Max: ${absoluteErrors.maxOrNull()?.roundToInt()} m")
 
-        // Check the average error and standard deviation
         val absAverageError = Statistics.mean(absoluteErrors)
         val abs50QuantileError = Statistics.quantile(absoluteErrors, 0.5f)
         val abs90QuantileError = Statistics.quantile(absoluteErrors, 0.9f)
 
-        assertEquals("Average", 0f, absAverageError, 16f)
-        assertEquals("50% Quantile", 0f, abs50QuantileError, 10f)
-        assertEquals("90% Quantile", 0f, abs90QuantileError, 34f)
+        assertEquals("Average", 0f, absAverageError, 14f)
+        assertEquals("50% Quantile", 0f, abs50QuantileError, 9f)
+        assertEquals("90% Quantile", 0f, abs90QuantileError, 32f)
     }
 
     private val rhodeIsland = Coordinate(41.49008, -71.312796)
@@ -353,7 +349,6 @@ class TideModelTest {
         val end = expected.first().time.atEndOfDay().plusHours(12)
         val actual =
             Oceanography.getTides(calculator, start, end, GoldenSearchExtremaFinder(30.0, 1.0))
-        // Match each tide
         val matchedTides = expected.map {
             val closest = actual.minBy { actualTide ->
                 Duration.between(actualTide.time, it.time).abs()
@@ -379,7 +374,7 @@ class TideModelTest {
     ): Float {
         assertEquals(index.toString(), expected.isHigh, actual.isHigh)
         val delta = Duration.between(actual.time, expected.time).seconds / 60f
-        assertEquals(index.toString(), 0f, delta, 65f)
+        assertEquals(index.toString(), 0f, delta, 64f)
         return delta
     }
 

@@ -123,7 +123,7 @@ If the weather monitor is on (see the Weather guide), a chart shows the barometr
 Barometric pressure changes with altitude, which makes it hard to compare pressure readings from different locations. To make readings more consistent, enable **Sea level pressure**. This adjusts the reading to what it would be at sea level, and it improves the accuracy of weather predictions.
 
 ### Reduce pressure noise
-To reduce noise in the pressure readings, increase **Smoothing**. A value of about 15% is recommended. If you increase the smoothing too much, Trail Sense might ignore real pressure changes.
+To reduce noise in the pressure readings, increase **Smoothing**. A value of 50% is recommended. If you increase the smoothing too much, Trail Sense might ignore real pressure changes.
 
 ### Factor in temperature
 To get a more accurate air pressure reading, enable **Factor in temperature**. The reading is then more affected by noise from your phone's thermometer, but it more accurately reflects the actual air pressure.
@@ -236,9 +236,11 @@ Open **Settings > Theme** to change the following theme settings:
 - **Dynamic colors**: Uses your device's dynamic colors in the app. If this is disabled or unavailable, the colors in Trail Sense are shades of orange.
 - **Compass dynamic colors**: Uses your device's dynamic colors in the compass (cardinal directions and certain markers on maps).
 - **Default widget theme**: The default theme for widgets. You can override it in the widget customization options on your home screen.
+- **Use app theme for widgets**: Makes the widgets follow the **Dynamic colors** setting. If this is enabled and **Dynamic colors** is disabled, widgets use the app's colors instead of your device's dynamic colors. Disable this to always use your device's dynamic colors in widgets. This is only available if your device supports dynamic colors.
 - **Compact mode**: Uses a more compact layout for the bottom bar, which is thinner and doesn't show labels.
 - **Show all bottom navigation labels**: Shows labels for all items in the bottom navigation bar instead of only the selected item.
 - **Fullscreen in night mode**: Uses fullscreen mode when the night theme is enabled. To show the system UI, swipe from the top.
+- **Extend tools under the status bar**: Lets tools like the map, augmented reality, and camera tools fill the screen behind the status bar. Disable this to keep them below it.
 
 ## About
 Scroll to the **About** section at the bottom of **Settings** to find the following information about Trail Sense:
@@ -249,6 +251,7 @@ Scroll to the **About** section at the bottom of **Settings** to find the follow
 - **GitHub**: A link to the GitHub repository (source code) for Trail Sense.
 - **Diagnostics**: Opens the Diagnostics tool, which detects common issues that affect the tools in Trail Sense.
 - **Licenses**: A list of the open source licenses used in Trail Sense.
+- **Release notes**: A link to the Trail Sense release notes.
 
 ## Recover from crashes with safe mode
 If Trail Sense starts three times in a row, each within 30 seconds of the previous start, such as when it keeps crashing, it enters safe mode. Safe mode disables map tile layers and opens to Settings by default, so you can disable any features that might be causing the issue. Safe mode turns off automatically after 20 seconds.
@@ -261,7 +264,6 @@ The following experimental options are available:
 
 - **Show metal direction**: Shows the experimental metal direction indicator in the Metal Detector tool. This requires a compass and gyroscope. For more information, see the Metal Detector guide.
 - **Cliff Height**: Adds the Cliff Height tool to the tool list.
-- **Show pressure forecast on chart**: Adds the forecasted pressure to the pressure chart in the Weather tool.
 
 ### Zero shutter lag
 Prioritizes capture speed over image quality when you take photos in Trail Sense.

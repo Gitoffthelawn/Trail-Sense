@@ -204,10 +204,6 @@
     <string name="degree">%s°</string>
     <string name="map_scale_ratio">Proportzioa</string>
     <string name="pressure_4_hours">4 ordu</string>
-    <string name="pressure_12_hours">12 ordu</string>
-    <string name="pressure_24_hours">24 ordu</string>
-    <string name="pressure_48_hours">48 ordu</string>
-    <string name="pref_pressure_history_title">Presio historia</string>
     <string name="pref_storm_alert_sensitivity_title">Ekaitz sentsibilitatea</string>
     <string name="pref_num_visible_beacons_title">Hurbileko balizak</string>
     <string name="pref_elevation_override_title">Altueraren ordezkapena</string>
@@ -287,7 +283,6 @@
     <string name="tides">Mareak</string>
     <string name="unsaved_changes">Gorde gabeko aldaketak</string>
     <string name="turn_off">Itzali</string>
-    <string name="tomorrows_forecast">Biharko iragarpena</string>
     <string name="always_on">Beti piztuta</string>
     <string name="todays_forecast">Gaurko iragarpena</string>
     <string name="delete_waypoint_prompt">Erreferentzia puntua ezabatu\?</string>
@@ -340,8 +335,6 @@
     <string name="discharging_fast">Azkar deskargatzen (%s)</string>
     <string name="no_data">Daturik ez</string>
     <string name="weather_storm">Ekaitza</string>
-    <string name="soon">Laster</string>
-    <string name="very_soon">Berehala</string>
     <string name="tool_clinometer_summary">Elur-jausien arriskua eta objektuen altuera estimatu</string>
     <string name="weather_no_change">Aldaketik gabe</string>
     <string name="error_occurred">Errore bat gertatu da</string>

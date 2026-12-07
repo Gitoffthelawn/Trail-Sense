@@ -6,6 +6,8 @@ import android.os.Build
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import com.kylecorry.andromeda.alerts.Alerts
 import com.kylecorry.andromeda.alerts.toast
 import com.kylecorry.andromeda.camera.Camera
@@ -17,6 +19,7 @@ import com.kylecorry.andromeda.permissions.PermissionRationale
 import com.kylecorry.andromeda.permissions.Permissions
 import com.kylecorry.andromeda.permissions.SpecialPermission
 import com.kylecorry.trail_sense.R
+import kotlinx.coroutines.launch
 
 fun Fragment.alertNoCameraPermission() {
     Alerts.toast(
@@ -45,6 +48,21 @@ fun Fragment.requestActivityRecognition(action: (hasPermission: Boolean) -> Unit
         }
     } else {
         action(true)
+    }
+}
+
+fun Fragment.requestNotifications(action: () -> Unit) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        action()
+        return
+    }
+    requirePermissionRequester().requestPermissions(listOf(Manifest.permission.POST_NOTIFICATIONS)) {
+        if (!isAdded) {
+            return@requestPermissions
+        }
+        lifecycleScope.launch {
+            lifecycle.withResumed { action() }
+        }
     }
 }
 
@@ -125,7 +143,6 @@ fun AndromedaFragment.requestCamera(action: (hasPermission: Boolean) -> Unit) {
 }
 
 fun Permissions.canStartLocationForegroundService(context: Context): Boolean {
-    // Older API versions don't need foreground permission
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         return true
     }
@@ -142,14 +159,11 @@ fun isAppForeground(): Boolean {
 fun Permissions.canGetLocationCustom(context: Context): Boolean {
     return isBackgroundLocationEnabled(context) || canGetLocation(
         context,
-        // We only need to check app ops when running in the background. Running in foreground grants while-in-use and some manufacters incorrectly deal with app ops
+        // WHY: Foreground use grants while-in-use access and some manufacturers report app ops incorrectly, so only check them in the background
         checkAppOps = !isAppForeground()
     )
 }
 
-/**
- * Request location permission when absolutely required to start a foreground service (Android 14+)
- */
 fun Fragment.requestBacktrackPermission(action: (hasPermission: Boolean) -> Unit) {
     if (Permissions.canStartLocationForegroundService(requireContext())) {
         action(true)

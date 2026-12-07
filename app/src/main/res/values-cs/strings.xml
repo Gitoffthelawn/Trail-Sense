@@ -176,8 +176,6 @@
     <string name="no_data">Žádná data</string>
     <string name="weather_no_change">Neměnící se</string>
     <string name="weather_storm">Bouře</string>
-    <string name="very_soon">Velmi brzy</string>
-    <string name="soon">Brzy</string>
     <string name="theme_sunset_sunrise">Východ/západ</string>
     <string name="compass_declination">Magnetická deklinace</string>
     <string name="pref_elevation_override_sea_level_title">Použití známého tlaku u hladiny moře</string>
@@ -188,7 +186,6 @@
     <string name="pref_display_multi_beacons_summary">Ukazovat nejbližší maják na kompasu</string>
     <string name="pref_max_beacon_distance_title">Vzdálenost blízkých majáků</string>
     <string name="pref_storm_alert_sensitivity_title">Citlivost na bouře</string>
-    <string name="pressure_48_hours">48 hodin</string>
     <string name="pref_monitor_weather_title">Monitorovat počasí</string>
     <string name="pref_weather_update_frequency_title">Interval aktualizace počasí</string>
     <string name="pref_sun_time_mode_title">Časy východů / západů</string>
@@ -238,10 +235,7 @@
     <string name="pref_monitor_weather_summary">Na pozadí</string>
     <string name="pref_show_pressure_in_notification_title">Ukazovat v oznámení tlak</string>
     <string name="pref_adjust_for_temperature_title">Faktor v teplotě</string>
-    <string name="pressure_12_hours">12 hodin</string>
     <string name="pref_forecast_sensitivity_title">Citlivost předpovědi</string>
-    <string name="pref_pressure_history_title">Historie tlaku</string>
-    <string name="pressure_24_hours">24 hodin</string>
     <string name="pressure_4_hours">4 hodiny</string>
     <string name="sun_civil">Civilní</string>
     <string name="pref_open_source_licenses_title">Licence</string>
@@ -454,7 +448,6 @@
     <string name="beacon_export_error">Nepodařilo se exportovat majáky</string>
     <string name="distance_from_flashlight">Vzdálenost telefonu od svítilny</string>
     <string name="beam_distance">%s vzdálenost paprsku</string>
-    <string name="tomorrows_forecast">Předpověď na zítřek</string>
     <string name="lux_format">%s lx</string>
     <string name="candela_format">%s cd</string>
     <string name="tool_light_meter_title">Měřič světla</string>
@@ -513,7 +506,6 @@
     <string name="dashed">Čárkovaná</string>
     <string name="arrow">Šipka</string>
     <string name="pref_default_path_style_title">Výchozí styl cesty</string>
-    <string name="pedometer_disclaimer">Přesnost a spotřeba baterie krokoměru závisí na výrobci zařízení a na zadané délce kroku. Před použitím na trase si jej doma na chvíli vyzkoušejte, abyste si ověřili spotřebu baterie a přesnost.</string>
     <string name="actual_frequency_disclaimer">Skutečná frekvence se může lišit, protože některá zařízení mají nastavené limity na pozadí.</string>
     <string name="rename">Přejmenovat</string>
     <string name="last_signal_beacon_name">Poslední signál - %1$s (%2$s)</string>
@@ -583,7 +575,6 @@
     <string name="auto">Auto</string>
     <string name="autofill">Automatické vyplňování</string>
     <string name="lightning_dangerously_close">Blesk byl nebezpečně blízko</string>
-    <string name="low_amount">Nízká (%s)</string>
     <string name="beacon">Maják</string>
     <string name="low_tide_letter">O</string>
     <string name="distance_alert_distance_reached">Dosáhli jste %s</string>
@@ -666,9 +657,7 @@
     <string name="notifications_blocked">Oznámení jsou blokována</string>
     <string name="old">Zastaralé</string>
     <string name="location_override_not_set_resolution">Nastavte přepsání polohy v nastavení</string>
-    <string name="high_amount">Vysoká (%s)</string>
     <string name="gps_unavailable_resolution">Povolte polohu nebo změňte zdroj polohy na „Pouze zařízení“ nebo „Vysoká přesnost“</string>
-    <string name="medium_amount">Střední (%s)</string>
     <string name="daylight">Denní světlo</string>
     <string name="no_permission">Povolení nebylo uděleno</string>
     <string name="no_issues">Nebyly zjištěny žádné problémy</string>
@@ -921,7 +910,6 @@
     <string name="coordinate_format_osgb">OSGB</string>
     <string name="weather_precipitation">Srážky</string>
     <string name="weather_wind">Vítr</string>
-    <string name="weather_overcast">Zataženo</string>
     <string name="later">Později</string>
     <string name="photo_maps">Fotografické mapy</string>
     <string name="now">Nyní</string>
@@ -929,9 +917,6 @@
     <string name="low_pressure">Nízký</string>
     <string name="clouds_clear">Jasno</string>
     <string name="manual">Manuální</string>
-    <string name="weather_front">Předpověď počasí</string>
-    <string name="weather_warm_front">Teplé</string>
-    <string name="weather_cold_front">Chladné</string>
     <string name="samples">Vzorky</string>
     <string name="sensor_summary">Kompas, GPS, výškoměr, barometr atd.</string>
     <string name="pref_include_leading_zero_title">Přidat počáteční nuly k času</string>
@@ -1463,7 +1448,6 @@
     <string name="widget_theme_white_text">Bílý text</string>
     <string name="default_widget_theme">Výchozí motiv widgetu</string>
     <string name="elevation_value">Stoupání: %s</string>
-    <string name="show_pressure_forecast">Zobrazit předpověď tlaku na grafu</string>
     <string name="moa_amount">%s MOA</string>
     <string name="mil_amount">%s mil</string>
     <string name="uses_g1_drag_model">Používá model G1</string>

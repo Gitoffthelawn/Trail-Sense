@@ -109,7 +109,7 @@ object DEM {
 
             val allSources = getSources()
 
-            // Need to expand the bounds because the tile borders don't fully populate without it
+            // WHY: Tile borders don't fully populate unless the bounds are expanded
             val expandedBounds = bounds.grow(0.1f)
             val sources = allSources.filter {
                 it.bounds.intersects(expandedBounds)
@@ -135,9 +135,6 @@ object DEM {
     }
 
 
-    /**
-     * Get contour lines using marching squares
-     */
     suspend fun getContourLines(
         bounds: CoordinateBounds,
         interval: Float,
@@ -274,14 +271,13 @@ object DEM {
 
     private suspend fun getSources(): List<GeographicImageSource> = onIO {
         sourcesLock.withLock {
-            // Clean the repo before getting sources
             DEMRepo.getInstance().clean()
             val isExternal = isExternalModel()
             val previousSources = cachedSources
             if (previousSources != null && cachedIsExternal == isExternal) {
                 if (!hasLoadedPeaks) {
                     loadPeaks(isExternal)
-                    // Elevations from before the peaks could be read are missing them
+                    // WHY: Elevations cached before the peaks could be read are missing them
                     if (cachedPeaks != null) {
                         clearElevationCaches()
                     }
@@ -313,7 +309,6 @@ object DEM {
                         EncodedDataImageReader.split16BitDecoder(it.a, it.b)
                 }
                 val maxChannels = if (it.hasWaterMask) 2 else 1
-                // TODO: Support tiles with different decoders or an aggregated geographic image source
                 GeographicImageSource(
                     EncodedDataImageReader(
                         SingleImageReader(

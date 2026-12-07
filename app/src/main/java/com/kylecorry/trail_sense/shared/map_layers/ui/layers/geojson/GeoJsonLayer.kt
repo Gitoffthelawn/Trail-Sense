@@ -67,7 +67,6 @@ open class GeoJsonLayer<T : GeoJsonSource>(
         _renderTime = _timeOverride ?: Instant.now()
         isLoaded = false
         invalidate()
-        notifyListeners()
     }
 
     override fun setFeatureFilter(id: String?) {
@@ -130,7 +129,6 @@ open class GeoJsonLayer<T : GeoJsonSource>(
             DefaultMapLayerDefinitions.OPACITY,
             DefaultMapLayerDefinitions.DEFAULT_OPACITY
         ) / 100f
-        // TODO: Eventually make this a geojson feature property instead of a global setting
         if (preferences.containsKey(DefaultMapLayerDefinitions.BACKGROUND_COLOR)) {
             val backgroundColorId =
                 preferences.getString(DefaultMapLayerDefinitions.BACKGROUND_COLOR)?.toLongOrNull()
@@ -181,7 +179,6 @@ open class GeoJsonLayer<T : GeoJsonSource>(
         drawer: ICanvasDrawer,
         map: IMapView
     ) {
-        // Do nothing
     }
 
     override fun invalidate() {

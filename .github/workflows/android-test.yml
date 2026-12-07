@@ -18,15 +18,13 @@ jobs:
     env:
       NUM_SHARDS: 4
       SHARD_INDEX: ${{ matrix.shard }}
-      # The store screenshot generator is run manually
-      EXCLUDE_CLASSES: com.kylecorry.trail_sense.screenshots.StoreScreenshotsTest
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: set up JDK 17
-        uses: actions/setup-java@v6.1.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: "temurin"
           java-version: 17
@@ -43,6 +41,7 @@ jobs:
         id: testing
         uses: reactivecircus/android-emulator-runner@v2.38.0
         continue-on-error: true
+        timeout-minutes: 90
         with:
           api-level: ${{ matrix.api-level }}
           arch: x86_64

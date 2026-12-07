@@ -5,8 +5,10 @@ import com.kylecorry.andromeda.core.cache.DependencyRegistry
 import com.kylecorry.andromeda.core.tryOrDefault
 import com.kylecorry.andromeda.core.tryOrLog
 import com.kylecorry.sol.units.Coordinate
+import com.kylecorry.sol.units.Distance
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.shared.events.IEventSubscriber
 import com.kylecorry.trail_sense.shared.sensors.LocationSubsystem
 import com.kylecorry.trail_sense.tools.navigation.domain.Destination
 import com.kylecorry.trail_sense.tools.navigation.domain.paths.PathFollow
@@ -14,11 +16,13 @@ import com.kylecorry.trail_sense.tools.navigation.domain.paths.PathGuidance
 import com.kylecorry.trail_sense.tools.navigation.domain.paths.PathNavigationSession
 import com.kylecorry.trail_sense.tools.navigation.domain.paths.PathNavigationSessionProgress
 import com.kylecorry.trail_sense.tools.navigation.domain.paths.PathRouteBuilder
+import com.kylecorry.trail_sense.tools.paths.domain.IPathService
 import com.kylecorry.trail_sense.tools.paths.domain.Path
 import com.kylecorry.trail_sense.tools.paths.domain.hiking.HikingService
+import com.kylecorry.trail_sense.tools.paths.infrastructure.persistence.IPathPreferences
 import com.kylecorry.trail_sense.tools.paths.infrastructure.persistence.PathService
 import com.kylecorry.trail_sense.tools.sensors.SensorsToolRegistration
-import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
+import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolEventSubscriber
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,16 +36,18 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 
-class PathNavigator(context: Context) {
-    private val prefs = getAppService<UserPreferences>().paths
-    private val locationSubsystem = DependencyRegistry.get<LocationSubsystem>()
-    private val store = PathNavigationStore()
-    private val paths = PathService.getInstance(context)
+class PathNavigator(
+    private val prefs: IPathPreferences,
+    private val store: PathNavigationStore,
+    private val paths: IPathService,
+    private val currentLocation: () -> Coordinate,
+    private val currentAccuracy: () -> Distance?,
+    eventSubscriber: IEventSubscriber
+) {
     private val destinationState = MutableStateFlow<Destination.Path?>(null)
     private val restoringState = MutableStateFlow(false)
     val isRestoring = restoringState.asStateFlow()
 
-    // Guards the navigation state and the store, which are changed by building, navigating, and cancelling
     private val lock = Any()
     private var session: PathNavigationSession? = null
     private var buildJob: Job? = null
@@ -49,43 +55,47 @@ class PathNavigator(context: Context) {
 
     val destination: Flow<Destination.Path?> = destinationState
 
+    constructor(context: Context) : this(
+        getAppService<UserPreferences>().paths,
+        PathNavigationStore(),
+        PathService.getInstance(context),
+        DependencyRegistry.get<LocationSubsystem>().let { subsystem -> { subsystem.location } },
+        DependencyRegistry.get<LocationSubsystem>().let { subsystem -> { subsystem.locationAccuracy } },
+        ToolEventSubscriber
+    )
+
     init {
         if (store.hasSavedRoute()) {
             synchronized(lock) {
                 buildJob = startBuild()
             }
         }
-        Tools.subscribe(SensorsToolRegistration.BROADCAST_LOCATION_CHANGED) {
+        eventSubscriber.subscribe(SensorsToolRegistration.BROADCAST_LOCATION_CHANGED) {
             destinationState.value?.let { destination ->
                 tryOrLog {
-                    val location = locationSubsystem.location
-                    val guidance = destination.route.navigate(location, locationSubsystem.locationAccuracy)
+                    val location = currentLocation()
+                    val guidance = destination.route.navigate(location, currentAccuracy())
                     saveProgress(destination, guidance, location)
                 }
             }
         }
     }
 
-    /**
-     * Starts following the path from the user's current location. The route is built in the
-     * background, during which [isRestoring] is true. If the path can't be followed, the navigation
-     * is cleared.
-     */
     fun navigate(path: Path, follow: PathFollow) {
-        val newSession = PathNavigationSession(path.id, follow, locationSubsystem.location)
-        synchronized(lock) {
-            cancel()
-            store.save(newSession)
-            buildJob = startBuild()
-        }
+        restore(PathNavigationSession(path.id, follow, currentLocation()))
     }
 
-    // The lock must be held
     private fun startBuild(): Job {
         restoringState.value = true
         return CoroutineScope(Dispatchers.Default).launch {
             try {
-                val built = buildOrNull()
+                val built = try {
+                    build()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    null
+                }
                 synchronized(lock) {
                     if (!isActive) return@synchronized
                     if (built == null) {
@@ -97,22 +107,11 @@ class PathNavigator(context: Context) {
                 }
             } finally {
                 synchronized(lock) {
-                    // A newer build keeps the route loading
                     if (buildJob === coroutineContext.job) {
                         restoringState.value = false
                     }
                 }
             }
-        }
-    }
-
-    private suspend fun buildOrNull(): Pair<PathNavigationSession, Destination.Path>? {
-        return try {
-            build()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            null
         }
     }
 
@@ -129,7 +128,7 @@ class PathNavigator(context: Context) {
         session.progress?.let {
             destination.route.restorePosition(it.distanceAlong, it.location)
         }
-        destination.route.navigate(locationSubsystem.location, locationSubsystem.locationAccuracy)
+        destination.route.navigate(currentLocation(), currentAccuracy())
         return session to destination
     }
 
@@ -151,9 +150,6 @@ class PathNavigator(context: Context) {
         }
     }
 
-    /**
-     * Restarts a navigation session, including its progress, that was previously cancelled.
-     */
     fun restore(restored: PathNavigationSession) {
         synchronized(lock) {
             cancel()

@@ -97,10 +97,8 @@
     <string name="pref_coordinate_format_title">Μορφή συντεταγμένων</string>
     <string name="share_action_send">Αποστολή</string>
     <string name="altimeter_mode_gps_barometer">GPS + Βαρόμετρο</string>
-    <string name="soon">Σύντομα</string>
     <string name="new_moon">Νουμηνία</string>
     <string name="location">Τοποθεσία</string>
-    <string name="very_soon">Πολύ σύντομα</string>
     <string name="tomorrow">Αύριο</string>
     <string name="direction_south">Ν</string>
     <string name="request_permission">Παραχώρηση άδειας</string>
@@ -256,7 +254,6 @@
 \n
 \n- Αφού επιλέξετε το στοιχείο συνέχεια, θα σας ζητηθεί να εκχωρήσετε την άδεια τοποθεσίας. Η άρνηση αυτής της άδειας θα αποτρέψει την πρόσβαση του Trail Sense στην τοποθεσία σας, οπότε και συνιστάται η μη αυτόματη καταχώριση τοποθεσίας.</string>
     <string name="tool_cliff_height_disclaimer">Χρησιμοποιήστε αυτό το εργαλείο μόνο όταν είναι ασφαλές και βεβαιωθείτε ότι έχετε ελέγξει τι βρίσκεται κάτω από τον γκρεμό για να αποφύγετε τραυματισμούς. Ανατρέξτε στον οδηγό χρήσης για οδηγίες.</string>
-    <string name="pressure_48_hours">48 ώρες</string>
     <string name="us_cups">Κούπες ΗΠΑ</string>
     <string name="imperial_ounces_volume">Αγγλικές Ουγγιές</string>
     <string name="could_not_triangulate">Δεν ήταν δυνατός ο καθορισμός στίγματος διοπτεύσεων</string>
@@ -332,11 +329,9 @@
     <string name="category_fire">Φωτιά</string>
     <string name="clinometer_measure_distance_title">Ύψος στόχου</string>
     <string name="inventory_empty_text">Κανένα αντικείμενο</string>
-    <string name="pressure_24_hours">24 ώρες</string>
     <string name="how">Πώς</string>
     <string name="metal_detector_disclaimer">Ανιχνεύει μόνο μαγνητικά μέταλλα (πχ. σίδηρο)</string>
     <string name="coordinates_tab">Συντεταγμένες</string>
-    <string name="pref_pressure_history_title">Ιστορικό βαρομετρικής πίεσης</string>
     <string name="cirrostratus">Θυσανοστρώματα</string>
     <string name="delete_pack">Διαγραφή πακέτου;</string>
     <string name="rename">Μετονομασία</string>
@@ -362,7 +357,6 @@
     <string name="no_gps_signal">Κανένα σήμα GPS</string>
     <string name="clock_waiting_for_gps">Ενημέρωση ώρας μέσω GPS…</string>
     <string name="backtrack_disabled_low_power_toast">Η ιχνηθεσία είναι απενεργοποιημένη στη λειτουργία εξοικονόμησης ενέργειας</string>
-    <string name="tomorrows_forecast">Αυριανή πρόγνωση καιρού</string>
     <string name="pedometer">Βηματομετρητής</string>
     <string name="pip_button">Ενημέρωση Ώρας Συστήματος</string>
     <string name="sun_civil">Αστική</string>
@@ -394,7 +388,6 @@
     <string name="high_tide">Πλήμη</string>
     <string name="contents">Περιεχόμενο</string>
     <string name="help">Βοήθεια</string>
-    <string name="pedometer_disclaimer">Η ακρίβεια, και η χρήση της μπαταρίας του βηματόμετρου εξαρτώνται από τον κατασκευαστή της συσκευής σας και το μήκος βηματισμού που έχετε εισαγάγει. Δοκιμάστε το στο σπίτι για λίγο για να επαληθεύσετε την χρήση της μπαταρίας και την ακρίβεια πριν το χρησιμοποιήσετε σε διαδρομή.</string>
     <string name="liter_format">%s l</string>
     <string name="advanced">Για προχωρημένους</string>
     <string name="category_clothing">Ιματισμός</string>
@@ -596,7 +589,6 @@
         <item quantity="other">%d τοπόσημα εξήχθησαν</item>
     </plurals>
     <string name="high">Υψηλή</string>
-    <string name="pressure_12_hours">12 ώρες</string>
     <string name="map_distance">Χάρτης: %s</string>
     <string name="map_projection_mercator">Μερκατορική</string>
     <string name="cloud_fair_forecast_hours" tools:ignore="PluralsCandidate">Ίσως υποδεικνύει αίθριο καιρό για τις επόμενες %d ώρες.</string>
@@ -824,7 +816,6 @@
     <string name="average_speed_pedometer">Μέση ταχύτητα (Βηματομετρητής)</string>
     <string name="point_style">Λειτουργία ένδειξης</string>
     <string name="low_pressure_system_description">Σχετίζεται με κακές καιρικές συνθήκες, νεφελώδη ουρανό, και σχετικά υψηλές θερμοκρασίες.</string>
-    <string name="weather_cold_front">Ψυχρό</string>
     <string name="ascent">Άνοδος</string>
     <string name="path_slope_moderate">Ήπια</string>
     <plurals name="paths_imported">
@@ -835,7 +826,6 @@
     <string name="clouds_clear">Ανέφελος</string>
     <string name="path_slope_steep">Απότομη</string>
     <string name="path_slope_flat">Επίπεδο</string>
-    <string name="weather_front">Μέτωπο Καιρού</string>
     <string name="manual">Χειροκίνητα</string>
     <string name="camera_unavailable">Η φωτογραφική μηχανή δεν είναι διαθέσιμη</string>
     <string name="updating_weather">Ενημέρωση δεδομένων καιρού</string>
@@ -846,7 +836,6 @@
     </plurals>
     <string name="descent">Κάθοδος</string>
     <string name="highest_point_elevation">Ανώτατο σημείο</string>
-    <string name="weather_warm_front">Θερμό</string>
     <string name="lowest_point_elevation">Κατώτατο σημείο</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">Μέγιστη συχνότητα %d μετεωριτών / h</string>
     <string name="location_override_not_set_resolution">Ορίστε την παράκαμψη των προκαθορισμένων δεδομένων τοποθεσίας στις ρυθμίσεις</string>
@@ -932,15 +921,12 @@
     <string name="on">Ενεργό</string>
     <string name="no">Όχι</string>
     <string name="yes">Ναι</string>
-    <string name="medium_amount">Μεσαίο (%s)</string>
-    <string name="high_amount">Υψηλό (%s)</string>
     <string name="magnitude">Κλίμακα</string>
     <string name="base_elevation">Υψομετρική βάση</string>
     <string name="error_banners">Μηνύματα σφάλματος</string>
     <string name="gps_timeouts">Λήξη χρόνου GPS</string>
     <string name="no_resolution">Χωρίς ανάλυση</string>
     <string name="astronomy_direction_peak">Κορυφαία κατεύθυνση</string>
-    <string name="low_amount">Χαμηλό (%s)</string>
     <string name="precipitation_snow_grains">Κόκκοι χιονιού</string>
     <string name="peak_time">Κορυφή</string>
     <string name="saving">Αποθήκευση</string>
@@ -1005,7 +991,6 @@
     <string name="scanning_image">Σάρωση εικόνας</string>
     <string name="pref_tiles_battery_log">Αρχείο καταγραφής μπαταρίας</string>
     <string name="pref_dialog_battery_log_summary">Το αρχείο καταγραφής της μπαταρίας είναι απενεργοποιημένο. Το ιστορικό και ο χρόνος μέχρι να αδειάσει ενδέχεται να μην είναι διαθέσιμοι. Μπορείτε να το ενεργοποιήσετε ξανά στις ρυθμίσεις</string>
-    <string name="weather_overcast">Νεφοκάλυψη</string>
     <string name="last_updated">Τελευταία ενημέρωση</string>
     <string name="current_temperature">Τρέχουσα θερμοκρασία</string>
     <string name="weather_alert_hot_description">Προετοιμαστείτε για υψηλές θερμοκρασίες. Λάβετε ιδιαίτερες προφυλάξεις για την θερμική εξάντληση και τη θερμοπληξία.</string>

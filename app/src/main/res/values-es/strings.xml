@@ -40,11 +40,7 @@
     <string name="today">Hoy</string>
     <string name="tomorrow">Mañana</string>
     <string name="yesterday">Ayer</string>
-    <string name="pressure_48_hours">48 horas</string>
-    <string name="pressure_24_hours">24 horas</string>
-    <string name="pressure_12_hours">12 horas</string>
     <string name="pressure_4_hours">4 horas</string>
-    <string name="pref_pressure_history_title">Historial de presión</string>
     <string name="pref_monitor_weather_title">Seguimiento meteorológico</string>
     <string name="pref_ruler_calibration_title">Escala de la regla</string>
     <string name="pref_ruler_calibration_summary">Protocolo de calibración: \n \n- Ajusta el valor a 1. \n \n- Mide el valor de la regla Trail Sense que corresponde a una unidad de una regla física. \n \n- Introduce aquí del valor medido.</string>
@@ -334,7 +330,6 @@
     <string name="low">bajo</string>
     <string name="speedometer">Velocímetro</string>
     <string name="pref_meteor_showers_title">Lluvias de meteoros</string>
-    <string name="pedometer_disclaimer">La precisión y el uso de la batería del podómetro dependen del fabricante del dispositivo y de la longitud de paso configurada. Pruébalo por un tiempo en casa, para verificar la precisión y la descarga de la batería, antes de usarlo en el camino.</string>
     <string name="rename">Renombrar</string>
     <string name="waypoint_time_format">%1$s, %2$s</string>
     <string name="pref_backtrack_enabled_summary">Grabar historial de ubicación</string>
@@ -416,7 +411,6 @@
     <string name="set">Establecer</string>
     <string name="location_disabled">La localización está deshabilitada</string>
     <string name="gps_cache">Caché del GPS</string>
-    <string name="tomorrows_forecast">Pronóstico para mañana</string>
     <string name="pref_daily_weather_notification_title">Notificación meteo diaria</string>
     <string name="always_on">Siempre encendido</string>
     <string name="service_update_frequency">Actualizado cada %s</string>
@@ -511,7 +505,6 @@
     <string name="no_resolution">Sin resolución</string>
     <string name="get_gps_signal">Salga con una vista despejada del cielo.</string>
     <string name="location_override_resolution">Habilita ajustar ubicación automáticamente en ajustes.</string>
-    <string name="medium_amount">Mediano (%s)</string>
     <string name="season_spring">Primavera</string>
     <string name="duration_of_charge">Duración de la carga</string>
     <string name="pref_export_weather_csv_title">Exportar lecturas meteo</string>
@@ -651,8 +644,6 @@
     <string name="path_exported">Ruta exportada</string>
     <string name="export_path_error">No se pudo exportar la ruta</string>
     <string name="pick_file">Seleccionar archivo</string>
-    <string name="low_amount">Bajo (%s)</string>
-    <string name="high_amount">High (%s)</string>
     <string name="lunar_eclipses">Eclipses lunares</string>
     <string name="total">Total</string>
     <string name="astronomy_alerts">Alertas de astronomía</string>
@@ -764,8 +755,6 @@
     <string name="slope_amount">%s inclinación</string>
     <string name="compass_accuracy">Precisión de la brújula</string>
     <string name="weather_no_change">Sin cambios</string>
-    <string name="very_soon">Muy pronto</string>
-    <string name="soon">Pronto</string>
     <string name="avalanche_risk">Riesgo de avalancha</string>
     <string name="clinometer_measure_height_instructions">Para medir la altura de un objetivo que está a %s de distancia:
 \n
@@ -857,7 +846,6 @@
     <string name="low_pressure_system_description">Se asocia con mal tiempo, cielos nublados y temperaturas más cálidas.</string>
     <string name="then_weather">entonces %s</string>
     <string name="weather_clear">Despejado</string>
-    <string name="weather_overcast">Cubierto</string>
     <string name="sensor">Sensor</string>
     <string name="temperature_high_low">Alta / Baja</string>
     <string name="altimeter_cache">Memoria caché del altímetro</string>
@@ -880,9 +868,6 @@
     <string name="icon">Icono</string>
     <string name="path_slope_steep">Empinado</string>
     <string name="path_slope">Inclinación</string>
-    <string name="weather_front">Frente meteorológico</string>
-    <string name="weather_warm_front">Cálido</string>
-    <string name="weather_cold_front">Frío</string>
     <string name="samples">Muestras</string>
     <string name="sensor_summary">Brújula, GPS, altímetro, barómetro, etc.</string>
     <string name="weather_alert_storm_description">Prepárate para fuertes vientos y precipitaciones intensas.</string>
@@ -1398,7 +1383,6 @@
     <string name="default_widget_theme">Tema predeterminado del widget</string>
     <string name="screen_timeout">Tiempo hasta apagar la pantalla</string>
     <string name="elevation_value">Elevación: %s</string>
-    <string name="show_pressure_forecast">Mostrar previsión de presión en gráfico</string>
     <string name="moa_amount">%s \' de ángulo</string>
     <string name="mil_amount">%s mil</string>
     <string name="uses_g1_drag_model">Usa el modelo de arrastre G1</string>
@@ -1650,4 +1634,5 @@
     <string name="navigation_remaining_loss">Pérdida restante</string>
     <string name="navigation_remaining_gain">Ganancia restante</string>
     <string name="navigation_arrive_format">Llegada %s</string>
+    <string name="navigation_facing">Apuntando al</string>
 </resources>

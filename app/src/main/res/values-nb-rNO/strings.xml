@@ -11,10 +11,6 @@
     <string name="pref_monitor_weather_title">Overvåk været</string>
     <string name="pref_monitor_weather_summary">I bakgrunnen</string>
     <string name="pressure_4_hours">4 timer</string>
-    <string name="pressure_12_hours">12 timer</string>
-    <string name="pressure_24_hours">24 timer</string>
-    <string name="pressure_48_hours">48 timer</string>
-    <string name="pref_pressure_history_title">Lufttrykkhistorikk</string>
     <string name="pref_adjust_for_temperature_title">Ta hensyn til temperatur</string>
     <string name="never">Aldri</string>
     <string name="altimeter_mode_gps_barometer">GPS + barometer</string>
@@ -378,14 +374,12 @@
     <string name="right_quick_action">Høyre hurtighandling</string>
     <string name="left_quick_action">Venstre hurtighandling</string>
     <string name="none">Ingen</string>
-    <string name="tomorrows_forecast">Morgendagens værvarsel</string>
     <string name="low">Lav</string>
     <string name="moderate">Moderat</string>
     <string name="high">Høy</string>
     <string name="battery_usage">%s batteribruk</string>
     <string name="no_gps_signal">Ikke noe GPS-signal</string>
     <string name="tides">Tidevann</string>
-    <string name="pedometer_disclaimer">Nøyaktigheten og batteribruken til skrittelleren er avhengig av produsenten av enheten og den angitte skrittlengden. Prøv det ut litt hjemme for å kontrollere batteritømming og nøyaktighet før du bruker det på stien.</string>
     <string name="pref_meteor_showers_title">Meteorsvermer</string>
     <string name="meteors_per_hour">Maks %d meteorer / t</string>
     <string name="meteor_shower">Meteorsverm</string>
@@ -666,8 +660,6 @@
     <string name="qr_text_too_long">Teksten er for lang, QR-kode ble avkortet</string>
     <string name="pref_flashlight_should_timeout_title">Slå av automatisk</string>
     <string name="pref_flashlight_timeout_title">Slå av etter</string>
-    <string name="very_soon">Veldig snart</string>
-    <string name="soon">Snart</string>
     <string name="weather_storm">Uvær</string>
     <string name="weather_no_change">Uendret</string>
     <string name="unit_inches_abbreviation">in</string>
@@ -677,9 +669,6 @@
     <string name="temporary">Midlertidig</string>
     <string name="importing">Importerer</string>
     <string name="saving">Lagrer</string>
-    <string name="low_amount">Lav (%s)</string>
-    <string name="medium_amount">Middels (%s)</string>
-    <string name="high_amount">Høy (%s)</string>
     <string name="diagnostic_message_template">%1$s: %2$s
 \n
 \n### Påvirkede verktøy
@@ -824,16 +813,12 @@
     <string name="clouds_clear">Klart</string>
     <string name="pref_tiles_enabled_summary">Kan hindre batterisparingsapper fra å stoppe Trail Sense helt</string>
     <string name="path">Sti</string>
-    <string name="weather_front">Værfront</string>
-    <string name="weather_warm_front">Varm</string>
-    <string name="weather_cold_front">Kald</string>
     <string name="sighting_compass">Peilekompass</string>
     <string name="then_weather">så %s</string>
     <string name="later">Senere</string>
     <string name="now">Nå</string>
     <string name="cloud_stratus_forecast">Kan indikere pent vær de neste %d timene hvis det er tåkete, ellers kan det indikere nedbør snart.</string>
     <string name="weather_clear">Klart</string>
-    <string name="weather_overcast">Overskyet</string>
     <string name="weather_precipitation">Nedbør</string>
     <string name="weather_wind">Vind</string>
     <string name="map_auto_calibrated">Kart auto-kalibrert, kontroller nøyaktigheten</string>
@@ -1191,7 +1176,6 @@
     <string name="sun_moon_chart">Sol- &amp; månediagram</string>
     <string name="pressure_chart">Lufttrykkdiagram</string>
     <string name="tide_chart">Tidevannsdiagram</string>
-    <string name="show_pressure_forecast">Vis lufttrykkprognose i diagram</string>
     <string name="map_layer_base_map_description">Farget verdenskart med lav oppløsning</string>
     <string name="map_layer_elevation_description">Fargekodede høyder fra den digitale høydemodellen</string>
     <string name="map_layer_hillshade_description">Skyggelagt terreng for å visualisere høydeendringer</string>

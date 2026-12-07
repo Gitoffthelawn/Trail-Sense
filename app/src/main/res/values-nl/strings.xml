@@ -40,11 +40,7 @@
     <string name="today">Vandaag</string>
     <string name="tomorrow">Morgen</string>
     <string name="yesterday">Gisteren</string>
-    <string name="pressure_48_hours">48 uur</string>
-    <string name="pressure_24_hours">24 uur</string>
-    <string name="pressure_12_hours">12 uur</string>
     <string name="pressure_4_hours">4 uur</string>
-    <string name="pref_pressure_history_title">Drukgeschiedenis</string>
     <string name="pref_elevation_override_sea_level_dialog_title">Voer druk op zeeniveau in</string>
     <string name="pref_elevation_override_sea_level_dialog_msg">Geef de huidige luchtdruk op zeeniveau in hPa in</string>
     <string name="elevation_override_updated_toast">Nieuwe hoogte ingesteld</string>
@@ -174,7 +170,6 @@
     <string name="service_update_frequency">Updates iedere %s</string>
     <string name="always_on">Altijd aan</string>
     <string name="pref_daily_weather_notification_title">Dagelijkse weermelding</string>
-    <string name="tomorrows_forecast">De voorspelling voor morgen</string>
     <string name="todays_forecast">De voorspelling van vandaag</string>
     <string name="guide_light_meter_description">De reikafstand van een zaklamp bepalen</string>
     <string name="gps_cache">GPS-cache</string>
@@ -496,7 +491,7 @@
     <string name="find_next_occurrence">Volgende gebeurtenis zoeken</string>
     <string name="daylight">Daglicht</string>
     <string name="pref_auto_low_power_title">Automatische energiebesparing</string>
-    <string name="pref_auto_low_power_summary">Wanneer je batterij bijna leeg is</string>
+    <string name="pref_auto_low_power_summary">Wanneer de batterij bijna leeg is</string>
     <string name="pref_flashlight_toggle_with_volume_title">Aanzetten met volumeknoppen</string>
     <string name="pref_flashlight_toggle_with_volume_summary">Terwijl Trail Sense open is</string>
     <string name="pref_tiles_enabled_summary">Kan voorkomen dat batterijbesparende apps Trail Sense volledig stoppen</string>
@@ -525,7 +520,7 @@
     <string name="convert">Omrekenen</string>
     <string name="pref_barometer_info_summary">De druk kan verschillen van die van nabijgelegen stations</string>
     <string name="battery_history">Batterijgeschiedenis - afgelopen %s</string>
-    <string name="weather_monitor">Weermonitor</string>
+    <string name="weather_monitor">Weermeting</string>
     <string name="whistle_signal_come_here">Kom hier</string>
     <string name="whistle_signal_acknowledged">Erkend</string>
     <string name="whistle_signal_where_are_you">Waar bent u\?</string>
@@ -554,7 +549,6 @@
     <string name="on_map">Op de kaart</string>
     <string name="no_maps">Geen kaarten</string>
     <string name="rename">Hernoemen</string>
-    <string name="pedometer_disclaimer">De nauwkeurigheid en het batterijgebruik van de stappenteller zijn afhankelijk van de fabrikant van je apparaat en de ingevoerde staplengte. Probeer het een tijdje thuis om het leeglopen van de batterij en de nauwkeurigheid te controleren voordat je op pad gaat.</string>
     <string name="pref_meteor_showers_title">Meteorenzwermen</string>
     <string name="meteors_per_hour">Max %d meteoren / h</string>
     <string name="meteor_shower">Meteorenzwerm</string>
@@ -703,9 +697,7 @@
     <string name="temporary">Tijdelijk</string>
     <string name="points">Punten</string>
     <string name="weather_no_change">Onveranderlijk</string>
-    <string name="very_soon">Zeer spoedig</string>
     <string name="weather_storm">Storm</string>
-    <string name="soon">Spoedig</string>
     <string name="diagnostic_message_template">%1$s: %2$s
 \n
 \n### Beïnvloedde gereedschappen
@@ -751,9 +743,7 @@
     <string name="units_mmhg_short">mm</string>
     <string name="path_exported">Pad geëxporteerd</string>
     <string name="export_path_error">Pad kon niet geëxporteerd worden</string>
-    <string name="low_amount">Laag (%s)</string>
     <string name="total">Geheel</string>
-    <string name="medium_amount">Gemiddeld (%s)</string>
     <string name="partial">Deels (%s)</string>
     <string name="lunar_eclipse">Maansverduistering</string>
     <string name="supermoon">Supermaan</string>
@@ -824,7 +814,6 @@
     <string name="sun">Zon</string>
     <string name="moon">Maan</string>
     <string name="humidity">Luchtvochtigheid</string>
-    <string name="high_amount">Hoog (%s)</string>
     <string name="lunar_eclipses">Maansverduisteringen</string>
     <string name="season_fall">Herfst</string>
     <string name="merging">Samenvoegen</string>
@@ -893,10 +882,7 @@
     <string name="sensor">Sensor</string>
     <string name="high_pressure_system_description">Geassocieerd met mooi weer, heldere hemel en koelere temperaturen.</string>
     <string name="low_pressure_system_description">Geassocieerd met slecht weer, bewolking en warmere temperaturen.</string>
-    <string name="weather_cold_front">Koud</string>
-    <string name="weather_overcast">Bewolkt</string>
     <string name="weather_precipitation">Neerslag</string>
-    <string name="weather_warm_front">Warm</string>
     <string name="later">Later</string>
     <string name="now">Nu</string>
     <string name="pref_show_map_previews_title">Kaartvoorbeelden weergeven</string>
@@ -917,7 +903,6 @@
     <string name="ascent">Opstijging</string>
     <string name="cloud_precipitation_forecast_hour_range">Kan duiden op neerslag in de komende %1$d tot %2$d uur.</string>
     <string name="altocumulus_forecast">Kan duiden op neerslag of onweer in de komende %d uren.</string>
-    <string name="weather_front">Weerfront</string>
     <string name="size">Omvang</string>
     <string name="pref_include_leading_zero_title">Voorloopnul aan tijd toevoegen</string>
     <string name="center">Centrum</string>
@@ -1439,7 +1424,6 @@
     <string name="widget_theme_white_text">Witte tekst</string>
     <string name="default_widget_theme">Standaard widgetthema</string>
     <string name="elevation_value">Hoogte: %s</string>
-    <string name="show_pressure_forecast">Drukverwachting op grafiek weergeven</string>
     <string name="moa_amount">%s Hoekminuut</string>
     <string name="mil_amount">%s mil</string>
     <string name="uses_g1_drag_model">Gebruikt G1-luchtweerstandsmodel</string>
@@ -1572,7 +1556,7 @@
     <string name="map_external">Extern</string>
     <string name="map_file_missing">Bestand ontbreekt</string>
     <string name="copy_to_trail_sense">Kopiëren naar Trail Sense</string>
-    <string name="pref_copy_trail_maps_summary">Bij importeren. Wanneer uitgeschakeld, wordt het originele bestand gebruikt en moet op je apparaat bewaard blijven.</string>
+    <string name="pref_copy_trail_maps_summary">Bij importeren. Indien uitgeschakeld, wordt het originele bestand gebruikt en moet op je apparaat bewaard blijven.</string>
     <string name="widget_icon_compatibility_mode_summary">Lost op sommige apparaten ontbrekende widgetpictogrammen op</string>
     <string name="widget_icon_compatibility_mode">Compatibiliteitsmodus voor widgetpictogrammen</string>
     <string name="history">Geschiedenis</string>
@@ -1687,4 +1671,42 @@
     <string name="navigation_arrive_format">Aankomst %s</string>
     <string name="bottom_navigation">Onderste navigatie</string>
     <string name="navigation_facing">Richting</string>
+    <string name="pref_extend_tools_under_status_bar_title">Hulpmiddelen uitbreiden onder de statusbalk</string>
+    <string name="pref_extend_tools_under_status_bar_summary">Laat hulpmiddelen zoals kaart en camera het scherm achter de statusbalk vullen</string>
+    <string name="pref_show_zoom_buttons_title">Zoomknoppen weergeven</string>
+    <string name="use_app_theme_for_widgets">Appthema voor widgets gebruiken</string>
+    <string name="use_app_theme_for_widgets_summary">Widgets volgen de dynamische kleuren van de app, in plaats van de systeemkleuren</string>
+    <string name="pref_release_notes_title">Publicatieopmerkingen</string>
+    <string name="medium">Gemiddeld</string>
+    <string name="weather_within_hours" tools:ignore="PluralsCandidate">Binnen %d uur</string>
+    <string name="weather_in_hour_range">over %1$d tot %2$d uur</string>
+    <string name="weather_likelihood_slight_chance">Kleine kans</string>
+    <string name="weather_likelihood_possible">Mogelijk</string>
+    <string name="weather_likelihood_likely">Waarschijnlijk</string>
+    <string name="pressure_6_hours">6 uur</string>
+    <string name="weather_hour_range">%1$d tot %2$d uur</string>
+    <string name="turn_on">Inschakelen</string>
+    <string name="weather_updated_time_ago">%s geleden bijgewerkt</string>
+    <string name="weather_based_on_readings">Gebaseerd op %s van metingen</string>
+    <string name="weather_not_enough_history">Druk opnemen. De voorspelling heeft %s van metingen nodig.</string>
+    <string name="typical_temperature_range">Normaal %1$s tot %2$s</string>
+    <string name="dew_point_value">Dauwpunt %s</string>
+    <string name="seen_time_ago">%s geleden gezien</string>
+    <string name="pressure_system_value">Druksysteem: %s</string>
+    <string name="pressure_falling_fast">Snel dalend</string>
+    <string name="pressure_falling">Dalend</string>
+    <string name="pressure_steady">Stabiel</string>
+    <string name="pressure_rising">Stijgend</string>
+    <string name="pressure_rising_fast">Snel stijgend</string>
+    <string name="show_more">Meer tonen</string>
+    <string name="show_less">Minder tonen</string>
+    <string name="climate_wind_amount">Wind: %1$s vanaf %2$s</string>
+    <string name="climate_cloud_cover_amount">Bewolking: %s</string>
+    <string name="weather_partly_cloudy">Gedeeltelijk bewolkt</string>
+    <string name="weather_mostly_cloudy">Overwegend bewolkt</string>
+    <string name="weather_time_range">%1$s – %2$s</string>
+    <string name="weather_forecast">Verwachting</string>
+    <string name="tonights_forecast">Verwachting voor vanavond</string>
+    <string name="weather_mostly_clear">Grotendeels helder</string>
+    <string name="weather_cloudy">Bewolkt</string>
 </resources>

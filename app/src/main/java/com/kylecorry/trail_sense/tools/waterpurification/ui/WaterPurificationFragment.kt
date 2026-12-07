@@ -16,6 +16,7 @@ import com.kylecorry.sol.units.DistanceUnits
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.databinding.FragmentToolWaterPurificationBinding
 import com.kylecorry.trail_sense.shared.FormatService
+import com.kylecorry.trail_sense.shared.permissions.requestNotifications
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.tools.waterpurification.domain.WaterService
@@ -43,7 +44,7 @@ class WaterPurificationFragment : BoundFragment<FragmentToolWaterPurificationBin
             if (isRunning()) {
                 stop()
             } else {
-                start()
+                requestNotifications { start() }
             }
         }
 
@@ -143,14 +144,12 @@ class WaterPurificationFragment : BoundFragment<FragmentToolWaterPurificationBin
 
     private suspend fun getSelectedDuration(): Duration = onDefault {
         if (selectedTime == TimeSelection.Auto) {
-            // Try to update the altimeter
             if (!altimeter.hasValidReading) {
                 withTimeoutOrNull(Duration.ofSeconds(10).toMillis()) {
                     altimeter.read()
                 }
             }
 
-            // Only use altimeter if there's a valid reading
             if (altimeter.hasValidReading) {
                 return@onDefault waterService.getPurificationTime(
                     Distance.from(altimeter.altitude, DistanceUnits.Meters)

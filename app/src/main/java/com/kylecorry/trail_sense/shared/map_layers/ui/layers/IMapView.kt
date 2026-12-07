@@ -24,14 +24,8 @@ interface IMapView {
      */
     val mapProjection: IMapViewProjection
 
-    /**
-     * Whether this map view is being rendered as a widget (e.g. home screen widget).
-     */
     var isWidget: Boolean
 
-    /**
-     * Whether layers should render at physical pixel resolution instead of density-adjusted resolution.
-     */
     val isHighDetailMode: Boolean
 
     var userLocation: Coordinate
@@ -45,9 +39,6 @@ interface IMapView {
      */
     var resolutionPixels: Float
 
-    /**
-     * Zoom level using resolution
-     */
     val zoom: Float
 
     /**
@@ -55,20 +46,10 @@ interface IMapView {
      */
     var resolution: Float
 
-    /**
-     * The scale for each layer element
-     * This is likely to be temporary until meters per pixel can be used
-     */
     val layerScale: Float
 
-    /**
-     * The center of the map
-     */
     var mapCenter: Coordinate
 
-    /**
-     * The azimuth of the MapView
-     */
     var mapAzimuth: Float
 
     /**
@@ -79,8 +60,12 @@ interface IMapView {
     val mapBounds: CoordinateBounds
 
     /**
-     * Set the feature click listener for the map
+     * The height in pixels at the top of the view covered by system UI (ex. the status bar), which
+     * overlays should stay clear of.
      */
+    val topInset: Int
+        get() = 0
+
     fun setOnGeoJsonFeatureClickListener(listener: ((GeoJsonFeature) -> Unit)?)
 }
 

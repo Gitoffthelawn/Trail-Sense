@@ -43,18 +43,24 @@ fun TestView.longClick(): TestView {
 }
 
 fun TestView.input(text: String, checkDescendants: Boolean = false): TestView {
-    if (!checkDescendants) {
-        uiObject.text = text
+    val field = if (!checkDescendants) {
+        uiObject
     } else {
-        val child = getMatchingChild(uiObject) {
+        getMatchingChild(uiObject) {
             it.className == "android.widget.EditText"
-            // TODO: See if this can be exposed
-//                    it.getAccessibilityNodeInfo().isEditable
         }
+    }
 
-        if (child != null) {
-            child.text = text
-        }
+    // The text field may not be in the view hierarchy yet, so fail and let the caller retry
+    if (field == null) {
+        throw AssertionError("No text field found in $uiObject")
+    }
+    field.text = text
+
+    // Setting the text only logs a warning when it fails (ex. while the view is still being laid out).
+    // An empty field reports no text, so clearing it can't be checked this way.
+    if (text.isNotEmpty() && field.text != text) {
+        throw AssertionError("Unable to set the text of $uiObject to $text")
     }
     return this
 }
@@ -68,7 +74,6 @@ fun TestView.scroll(direction: Direction = Direction.DOWN, percent: Float = 0.5f
 
 fun TestView.scrollToEnd(direction: Direction = Direction.DOWN): TestView {
     while (uiObject.scroll(direction, 1f)) {
-        // Do nothing
     }
     // Wait after scrolling (Android 16 issue)
     Thread.sleep(500)

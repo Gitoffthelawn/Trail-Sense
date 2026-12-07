@@ -7,6 +7,7 @@ import com.kylecorry.trail_sense.shared.CustomUiUtils.isDarkThemeOn
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickOk
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickQuickAction
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isNotVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
@@ -18,21 +19,19 @@ import com.kylecorry.trail_sense.test_utils.TestUtils
 import com.kylecorry.trail_sense.test_utils.TestUtils.handleExactAlarmsDialog
 import com.kylecorry.trail_sense.test_utils.TestUtils.waitFor
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
-import com.kylecorry.trail_sense.test_utils.views.quickAction
 import com.kylecorry.trail_sense.test_utils.views.view
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 class ToolAstronomyTest : ToolTestBase(Tools.ASTRONOMY, location) {
 
     @Test
     fun showsTheSunAndMoonForToday() {
-        // Verify the title
         hasText(R.id.astronomy_title) {
             val valid = listOf(
                 string(R.string.until_sunset),
@@ -43,10 +42,8 @@ class ToolAstronomyTest : ToolTestBase(Tools.ASTRONOMY, location) {
 
         hasText(R.id.astronomy_title, Regex("([0-9]+h)? ?([0-9]+m)?"))
 
-        // Verify that today is selected
         hasText(R.id.display_date, string(R.string.today))
 
-        // Verify the list of astronomy events is displayed
         hasText(R.id.astronomy_detail_list) {
             it.startsWith(string(R.string.sun))
         }
@@ -78,19 +75,17 @@ class ToolAstronomyTest : ToolTestBase(Tools.ASTRONOMY, location) {
     @Test
     fun canToggleTheSunsetAndSunriseAlerts() {
         TestUtils.openQuickActions()
-        click({ quickAction(Tools.QUICK_ACTION_SUNSET_ALERT) })
+        clickQuickAction(Tools.QUICK_ACTION_SUNSET_ALERT)
 
         handleExactAlarmsDialog()
 
-        click({ quickAction(Tools.QUICK_ACTION_SUNSET_ALERT) })
+        clickQuickAction(Tools.QUICK_ACTION_SUNSET_ALERT)
 
-        click({ quickAction(Tools.QUICK_ACTION_SUNRISE_ALERT) })
+        clickQuickAction(Tools.QUICK_ACTION_SUNRISE_ALERT)
 
         handleExactAlarmsDialog()
 
-        click({ quickAction(Tools.QUICK_ACTION_SUNRISE_ALERT) })
-
-        // TODO: Simulate time passing to verify the alerts are shown
+        clickQuickAction(Tools.QUICK_ACTION_SUNRISE_ALERT)
 
         TestUtils.closeQuickActions()
     }
@@ -98,7 +93,6 @@ class ToolAstronomyTest : ToolTestBase(Tools.ASTRONOMY, location) {
     @Test
     fun canViewTheSunAndMoonIn3D() {
         if (Tools.isToolAvailable(TestUtils.context, Tools.AUGMENTED_REALITY)) {
-            // Wait for the toast do disappear
             not {
                 hasText(
                     string(R.string.sunset_alerts_background_location_disclaimer)
@@ -106,7 +100,6 @@ class ToolAstronomyTest : ToolTestBase(Tools.ASTRONOMY, location) {
             }
             click(R.id.button_3d)
 
-            // Verify the AR tool is open
             click("Cancel")
             clickOk()
             if (!Sensors.hasGyroscope(TestUtils.context)) {
@@ -121,20 +114,18 @@ class ToolAstronomyTest : ToolTestBase(Tools.ASTRONOMY, location) {
     @Test
     fun verifyNightMode() {
         TestUtils.openQuickActions()
-        click(quickAction(Tools.QUICK_ACTION_NIGHT_MODE))
+        clickQuickAction(Tools.QUICK_ACTION_NIGHT_MODE)
 
-        // TODO: Need to find a way to test this on staging builds
         if (AutomationLibrary.packageName == null) {
             waitFor {
                 scenario.onActivity {
                     assertTrue(it.isDarkThemeOn())
-                    // TODO: Verify the color filter is applied
                 }
             }
         }
 
         TestUtils.openQuickActions()
-        click(quickAction(Tools.QUICK_ACTION_NIGHT_MODE))
+        clickQuickAction(Tools.QUICK_ACTION_NIGHT_MODE)
     }
 
     @Test

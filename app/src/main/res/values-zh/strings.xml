@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="navigation">导航</string>
     <string name="weather">天气</string>
     <string name="settings">设置</string>
@@ -40,11 +40,7 @@
     <string name="today">今天</string>
     <string name="tomorrow">明天</string>
     <string name="yesterday">昨天</string>
-    <string name="pressure_48_hours">四十八小时</string>
-    <string name="pressure_24_hours">二十四小时</string>
-    <string name="pressure_12_hours">十二小时</string>
     <string name="pressure_4_hours">四个小时</string>
-    <string name="pref_pressure_history_title">历史大气压</string>
     <string name="never">从不</string>
     <string name="altimeter_mode_gps_barometer">GPS + 气压表</string>
     <string name="pref_elevation_override_sea_level_title">使用已知的海平面气压</string>
@@ -436,7 +432,6 @@
     <string name="low_tide">落潮</string>
     <string name="high_tide">涨潮</string>
     <string name="pref_daily_weather_time_title">每日天气时间</string>
-    <string name="tomorrows_forecast">明日预报</string>
     <string name="screen_flashlight">屏幕</string>
     <string name="turn_off">关闭</string>
     <string name="speedometer">速度计</string>
@@ -448,7 +443,6 @@
     <string name="meteor_shower">流星雨</string>
     <string name="pref_meteor_showers_title">流星雨</string>
     <string name="meteors_per_hour">最多 %d 颗流星/小时</string>
-    <string name="pedometer_disclaimer">计步器的准确性和电池使用量取决于你设备的制造商和输入的步幅。在实际使用前，请先在家里试一下，验证电池消耗和准确性。</string>
     <string name="next">下一张</string>
     <string name="previous">上一张</string>
     <string name="on_map">在地图上</string>
@@ -646,9 +640,6 @@
     <string name="partial">偏食 (%s)</string>
     <string name="total">全食</string>
     <string name="lunar_eclipses">月食</string>
-    <string name="high_amount">高 (%s)</string>
-    <string name="medium_amount">中等 (%s)</string>
-    <string name="low_amount">低 (%s)</string>
     <string name="units_mmhg">毫米汞柱</string>
     <string name="season_fall">秋季</string>
     <string name="season_summer">夏季</string>
@@ -780,8 +771,6 @@
     </plurals>
     <string name="weather_no_change">不变</string>
     <string name="weather_storm">暴风雨</string>
-    <string name="very_soon">很快</string>
-    <string name="soon">不久</string>
     <string name="tool_temperature_estimation_title">温度预估</string>
     <string name="tool_temperature_estimation_description">预测不同海拔、风速和湿度的气温</string>
     <string name="pressure_tendency">趋势</string>
@@ -883,12 +872,8 @@
     <string name="high_pressure_system_description">与好天气、晴朗的天空和较凉爽的温度有关。</string>
     <string name="pressure_system">气压系统</string>
     <string name="low_pressure">低</string>
-    <string name="weather_front">锋面</string>
-    <string name="weather_warm_front">暖锋</string>
-    <string name="weather_cold_front">冷锋</string>
     <string name="then_weather">随后 %s</string>
     <string name="weather_clear">晴天</string>
-    <string name="weather_overcast">多云</string>
     <string name="weather_precipitation">降水</string>
     <string name="weather_wind">风</string>
     <string name="later">稍后</string>
@@ -1423,7 +1408,6 @@
     <string name="widget_theme_white_text">白色文本</string>
     <string name="default_widget_theme">默认小部件主题</string>
     <string name="elevation_value">海拔：%s</string>
-    <string name="show_pressure_forecast">在图表上显示气压预报</string>
     <string name="moa_amount">%s 角分</string>
     <string name="mil_amount">%s 密位</string>
     <string name="uses_g1_drag_model">使用 G1 阻力模型</string>
@@ -1668,4 +1652,44 @@
     <string name="navigation_facing">朝向</string>
     <string name="navigation_remaining_gain">剩余爬升高度</string>
     <string name="navigation_remaining_loss">剩余下降高度</string>
+    <string name="pref_extend_tools_under_status_bar_title">状态栏下方的扩展工具</string>
+    <string name="pref_extend_tools_under_status_bar_summary">让地图和相机工具等工具填充状态栏后面的屏幕</string>
+    <string name="pref_show_zoom_buttons_title">显示缩放按钮</string>
+    <string name="use_app_theme_for_widgets">小组件使用应用主题</string>
+    <string name="use_app_theme_for_widgets_summary">小组件遵照应用的动态颜色设置而不是始终使用系统颜色</string>
+    <string name="pref_release_notes_title">发行日志</string>
+    <string name="medium">中</string>
+    <string name="weather_within_hours" tools:ignore="PluralsCandidate">%d 小时内</string>
+    <string name="weather_in_hour_range">%1$d 到 %2$d 小时内</string>
+    <string name="weather_likelihood_slight_chance">不太可能</string>
+    <string name="weather_likelihood_possible">可能</string>
+    <string name="weather_likelihood_likely">较有可能</string>
+    <string name="weather_likelihood_arrival">%1$s %2$s</string>
+    <string name="pressure_6_hours">6 小时</string>
+    <string name="weather_hour_range">%1$d 到 %2$d 小时</string>
+    <string name="weather_monitor_off_banner">天气监测程序关闭。不会在后台更新预报。</string>
+    <string name="turn_on">打开</string>
+    <string name="weather_updated_time_ago">%s 前更新</string>
+    <string name="weather_not_enough_history">正在记录气压。预报需要读数的 %s。</string>
+    <string name="typical_temperature_range">通常 %1$s 到 %2$s</string>
+    <string name="dew_point_value">露点 %s</string>
+    <string name="seen_time_ago">%s 前见到</string>
+    <string name="pressure_system_value">气压系统：%s</string>
+    <string name="pressure_falling_fast">快速下降</string>
+    <string name="pressure_falling">下降</string>
+    <string name="pressure_steady">平稳</string>
+    <string name="pressure_rising">上升</string>
+    <string name="pressure_rising_fast">快速上升</string>
+    <string name="climate_wind_amount">风：来自 %2$s 的 %1$s</string>
+    <string name="climate_cloud_cover_amount">云层覆盖：%s</string>
+    <string name="show_more">显示更多</string>
+    <string name="show_less">显示较少</string>
+    <string name="weather_readings_out_of_date">过去 %s 没有气压读数。预测将在下个读数后更新。</string>
+    <string name="weather_partly_cloudy">局部多云</string>
+    <string name="weather_mostly_cloudy">大部多云</string>
+    <string name="weather_time_range">%1$s – %2$s</string>
+    <string name="weather_forecast">预测</string>
+    <string name="tonights_forecast">今夜预测</string>
+    <string name="weather_cloudy">多云</string>
+    <string name="weather_mostly_clear">大部晴朗</string>
 </resources>

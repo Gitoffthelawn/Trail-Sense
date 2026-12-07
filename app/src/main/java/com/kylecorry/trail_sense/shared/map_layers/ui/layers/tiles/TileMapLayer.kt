@@ -74,6 +74,9 @@ open class TileMapLayer<T : TileSource>(
         isAntiAlias = false
         isFilterBitmap = true
     }
+    private var layerAlpha = 255
+    private var tileAlpha = 255
+    private val fadeLayerPaint = Paint()
     var multiplyAlpha: Int = 255
         set(value) {
             field = value
@@ -95,6 +98,7 @@ open class TileMapLayer<T : TileSource>(
     private var renderedProjection: IMapViewProjection? = null
     private val projectedTiles = mutableMapOf<Tile, Array<PixelCoordinate>>()
     private var hasFadingTiles = false
+    private var hasOverlappingTiles = false
 
     private val loadTimer = CoroutineTimer(
         scope = CoroutineScope(tileLoadDispatcher),
@@ -153,12 +157,10 @@ open class TileMapLayer<T : TileSource>(
     }
 
     override fun draw(context: Context, drawer: ICanvasDrawer, map: IMapView) {
-        // Avoid drawing while in safe mode
         if (SafeMode.isEnabled()) {
             return
         }
 
-        // Render loaded tiles
         var shouldSaveLayer = false
         try {
             if (shouldMultiply) {
@@ -187,11 +189,9 @@ open class TileMapLayer<T : TileSource>(
     }
 
     override fun drawOverlay(context: Context, drawer: ICanvasDrawer, map: IMapView) {
-        // Do nothing
     }
 
     override fun invalidate() {
-        // Do nothing, invalidation is handled separately
     }
 
     protected fun notifyListeners() {
@@ -229,7 +229,7 @@ open class TileMapLayer<T : TileSource>(
             )
         }
 
-        // This runs every frame, so only log when the limit is first exceeded
+        // WHY: This runs every frame, so only log when the limit is first exceeded
         val isOverTileLimit = desiredTiles.size > MAX_TILES
         if (isOverTileLimit && !wasOverTileLimit) {
             getAppService<Logger>().debug(
@@ -239,7 +239,14 @@ open class TileMapLayer<T : TileSource>(
         }
         wasOverTileLimit = isOverTileLimit
 
-        getTilesToRender(desiredTiles).forEach { renderTile ->
+        val tilesToRender = getTilesToRender(desiredTiles)
+        val groupOpacity = layerAlpha != 255 && hasOverlappingTiles
+        tileAlpha = if (groupOpacity) 255 else layerAlpha
+        if (groupOpacity) {
+            fadeLayerPaint.alpha = layerAlpha
+            canvas.saveLayer(null, fadeLayerPaint)
+        }
+        tilesToRender.forEach { renderTile ->
             renderTile.imageTile.withImage { bitmap ->
                 bitmap ?: return@withImage
                 tryOrLog {
@@ -258,6 +265,9 @@ open class TileMapLayer<T : TileSource>(
                 }
             }
         }
+        if (groupOpacity) {
+            canvas.restore()
+        }
         if (hasFadingTiles) {
             notifyListeners()
         }
@@ -265,8 +275,11 @@ open class TileMapLayer<T : TileSource>(
 
     private fun getTilesToRender(desiredTiles: List<Tile>): List<RenderTile> {
         val toRender = mutableSetOf<RenderTile>()
+        hasOverlappingTiles = false
         desiredTiles.forEach { desired ->
-            getTilesToRender(desired).forEach { imageTile ->
+            val imageTiles = getTilesToRender(desired)
+            hasOverlappingTiles = hasOverlappingTiles || imageTiles.size > 1
+            imageTiles.forEach { imageTile ->
                 if (imageTile.tile.z < desired.z) {
                     toRender.add(RenderTile(imageTile, desired))
                 } else {
@@ -287,14 +300,12 @@ open class TileMapLayer<T : TileSource>(
             }
         }
 
-        // Try to replace with the direct children tiles
         val children = findChildren(desiredTile)
         tiles.addAll(children)
         if (children.size >= 4) {
             return tiles
         }
 
-        // Try to find the parent tile(s)
         val parent = findParent(desiredTile)
         if (parent != null) {
             tiles.add(parent)
@@ -393,31 +404,22 @@ open class TileMapLayer<T : TileSource>(
         val actualWidth = bitmap.width - 2 * borderPixels
         val actualHeight = bitmap.height - 2 * borderPixels
 
-        // Bitmap pixels, exclude the border pixels - this is the bitmap with the borders cropped off (since we only render a region of the bitmap)
-        // Top left
+        // WHY: The bitmap has border pixels around the rendered region, so they are cropped off
         srcPoints[0] = 0f
         srcPoints[1] = 0f
-        // Top right
         srcPoints[2] = actualWidth.toFloat()
         srcPoints[3] = 0f
-        // Bottom left
         srcPoints[4] = 0f
         srcPoints[5] = actualHeight.toFloat()
-        // Bottom right
         srcPoints[6] = actualWidth.toFloat()
         srcPoints[7] = actualHeight.toFloat()
 
-        // Canvas pixels
-        // Top left
         dstPoints[0] = topLeftPixel.x
         dstPoints[1] = topLeftPixel.y
-        // Top right
         dstPoints[2] = topRightPixel.x
         dstPoints[3] = topRightPixel.y
-        // Bottom left
         dstPoints[4] = bottomLeftPixel.x
         dstPoints[5] = bottomLeftPixel.y
-        // Bottom right
         dstPoints[6] = bottomRightPixel.x
         dstPoints[7] = bottomRightPixel.y
 
@@ -425,14 +427,12 @@ open class TileMapLayer<T : TileSource>(
         renderMatrix.setPolyToPoly(srcPoints, 0, dstPoints, 0, 4)
 
         canvas.withMatrix(renderMatrix) {
-            // The region of the bitmap that is valid (no borders)
             srcRect.set(
                 borderPixels,
                 borderPixels,
                 bitmap.width - borderPixels,
                 bitmap.height - borderPixels
             )
-            // The actual bitmap dimensions (after cropping)
             destRect.set(
                 0,
                 0,
@@ -440,11 +440,10 @@ open class TileMapLayer<T : TileSource>(
                 actualHeight
             )
 
-            // Calculate alpha for fade-in effect
             val originalAlpha = tilePaint.alpha
-            tilePaint.alpha = imageTile.getAlpha()
-            // There are still tiles being faded in, so keep re-rendering the map
-            if (tilePaint.alpha != 255) {
+            val fadeAlpha = imageTile.getAlpha()
+            tilePaint.alpha = fadeAlpha * tileAlpha / 255
+            if (fadeAlpha != 255) {
                 hasFadingTiles = true
             }
 
@@ -526,7 +525,6 @@ open class TileMapLayer<T : TileSource>(
         projectedTiles.clear()
         renderedProjection = null
         queue.clear()
-        // TODO: This isn't the ideal place to do cleanup since garbage can build up. Likely need some sort of LRU cache for all intermediates.
         sourceCleanupTask.start()
     }
 
@@ -577,10 +575,17 @@ open class TileMapLayer<T : TileSource>(
                 shouldClamp = true
             ).toInt()
         } else {
-            percentOpacity = preferences.getInt(
-                DefaultMapLayerDefinitions.OPACITY,
-                DefaultMapLayerDefinitions.DEFAULT_OPACITY
-            ) / 100f
+            layerAlpha = Interpolation.map(
+                preferences.getInt(
+                    DefaultMapLayerDefinitions.OPACITY,
+                    DefaultMapLayerDefinitions.DEFAULT_OPACITY
+                ) / 100f,
+                0f,
+                1f,
+                0f,
+                255f,
+                shouldClamp = true
+            ).toInt()
         }
     }
 

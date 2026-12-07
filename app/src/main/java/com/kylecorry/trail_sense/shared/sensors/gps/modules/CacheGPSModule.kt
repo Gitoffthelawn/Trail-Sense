@@ -40,9 +40,6 @@ data class GPSCacheData(
     val bootTimeMillis: Long? = null
 ) : ProguardIgnore
 
-/**
- * Persists accepted readings so the last known location survives a restart.
- */
 class CacheGPSModule(
     private val cache: IPreferences = getAppService<PreferencesSubsystem>().preferences,
     private val timeProvider: TimeProvider = SystemTimeProvider(),
@@ -80,12 +77,13 @@ class CacheGPSModule(
         return true
     }
 
-    /**
-     * The cache is written by every instance of this module, so another one may have recorded a
-     * newer reading than the given data.
-     */
+    // WHY: Every instance of this module writes the cache, so another one may have recorded a newer reading
     fun hasNewerReading(data: ModularGPSData): Boolean {
-        val cachedElapsedNanos = getCurrentBootCachedData()?.elapsedRealtimeNanos ?: return false
+        val cached = getCurrentBootCachedData() ?: return false
+        val cachedElapsedNanos = cached.elapsedRealtimeNanos ?: return false
+        if (Coordinate(cached.latitude, cached.longitude) == Coordinate.zero) {
+            return false
+        }
         return data.location == Coordinate.zero || cachedElapsedNanos > data.eventTimeElapsedNanos
     }
 
@@ -109,7 +107,7 @@ class CacheGPSModule(
         data.rawBearing = cached?.bearing?.takeIf { it.isFinite() }
         data.bearing = data.rawBearing?.let { Bearing.from(it) }
 
-        // The cache doesn't record these
+        // WHY: The cache doesn't record these
         data.quality = Quality.Unknown
         data.bearingAccuracy = null
         data.speedAccuracy = null

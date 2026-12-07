@@ -43,11 +43,14 @@ class RadarCompassView : BaseCompassView {
     @ColorInt
     private var textColor: Int = Color.WHITE
 
+    @ColorInt
+    private var azimuthIndicatorColor: Int = Color.WHITE
+
     private val formatService by lazy { FormatService.getInstance(context) }
 
     private var mapView: MapView? = null
 
-    // The radius depends on the map's width, which may not be known when the scale is first set
+    // WHY: The radius depends on the map's width, which may not be known when the scale is first set
     private val mapLayoutListener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
         updateRadius()
     }
@@ -88,11 +91,7 @@ class RadarCompassView : BaseCompassView {
 
     private fun drawAzimuth() {
         fill(Color.WHITE)
-        tint(
-            if (drawDialBezel) Color.WHITE.withAlpha(220) else Resources.androidTextColorPrimary(
-                context
-            )
-        )
+        tint(azimuthIndicatorColor)
         imageMode(ImageMode.Corner)
         image(
             getBitmap(R.drawable.ic_arrow_target, iconSize),
@@ -121,7 +120,6 @@ class RadarCompassView : BaseCompassView {
         circle(width / 2f, height / 2f, 3 * compassSize / 4f)
         circle(width / 2f, height / 2f, compassSize / 4f)
 
-        // Distance Text
         if (distanceText == null) {
             val distance = maxDistanceBaseUnits.toRelativeDistance()
             distanceText = formatService.formatDistance(
@@ -146,7 +144,6 @@ class RadarCompassView : BaseCompassView {
         pop()
 
 
-        // Directions
         if (shouldDrawDial) {
             drawCardinalDirections()
         }
@@ -225,6 +222,11 @@ class RadarCompassView : BaseCompassView {
         primaryColor = Resources.getCardinalDirectionColor(context)
         secondaryColor = Resources.color(context, R.color.colorSecondary)
         textColor = Resources.androidTextColorSecondary(context)
+        azimuthIndicatorColor = if (drawDialBezel) {
+            Color.WHITE.withAlpha(220)
+        } else {
+            Resources.androidTextColorPrimary(context)
+        }
         distanceText = null
         north = context.getString(R.string.direction_north)
         south = context.getString(R.string.direction_south)
@@ -309,9 +311,9 @@ class RadarCompassView : BaseCompassView {
 
     override fun draw(bearing: IMappableBearing, stopAt: Coordinate?) {
         push()
+        noStroke()
         fill(bearing.color)
 
-        // To end of compass
         opacity(if (stopAt != null) 25 else 100)
         val dp2 = dp(2f)
         arc(
@@ -324,7 +326,6 @@ class RadarCompassView : BaseCompassView {
             ArcMode.Pie
         )
 
-        // To highlighted location
         stopAt?.let {
             val pixel = mapView?.toPixel(it) ?: return@let
             val size = min(compassSize.toFloat(), pixel.distanceTo(centerPixel) * 2)

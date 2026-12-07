@@ -23,7 +23,7 @@ sealed class Destination : GuidanceProvider {
 
     class Path(
         val path: com.kylecorry.trail_sense.tools.paths.domain.Path,
-        points: List<PathPoint>
+        val points: List<PathPoint>
     ) : Destination() {
         val route = PathRoute(points)
         override fun getGuidance(input: GuidanceInput): Guidance {
@@ -64,7 +64,7 @@ sealed class Destination : GuidanceProvider {
                 return startingLocation?.plus(bearingDistance, trueBearing)
             }
 
-        // Bearings are recorded against the compass setting, so the override does not apply
+        // WHY: Bearings are recorded against the compass setting, so the override does not apply
         override fun usesTrueNorth(compassUsesTrueNorth: Boolean, trueNorthOverride: Boolean?): Boolean {
             return compassUsesTrueNorth
         }
@@ -91,7 +91,6 @@ sealed class Destination : GuidanceProvider {
             }
 
             return Guidance(
-                // Without a starting location, the recorded bearing is retained regardless of the north setting
                 targetBearing = vector?.direction ?: bearing,
                 traveledDistance = traveledDistance,
                 offRouteDistance = offRouteDistance

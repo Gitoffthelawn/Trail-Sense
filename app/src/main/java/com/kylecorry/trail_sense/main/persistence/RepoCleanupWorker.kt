@@ -34,7 +34,7 @@ class RepoCleanupWorker(
         val logger = getAppService<Logger>()
         val start = SystemClock.elapsedRealtime()
 
-        // Named explicitly because class names are obfuscated in release builds
+        // WHY: Named explicitly because class names are obfuscated in release builds
         val cleanables: List<Pair<String, ICleanable>> = listOf(
             "PathService" to PathService.getInstance(context),
             "WeatherRepo" to WeatherRepo.getInstance(context),
@@ -46,7 +46,6 @@ class RepoCleanupWorker(
             "StepTrackerService" to getAppService<StepTrackerService>()
         )
 
-        // One failing cleanup should not prevent the rest from running
         var failures = 0
         for ((name, repo) in cleanables) {
             try {

@@ -16,6 +16,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/status_bar_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="0dp" />
+
     <TextView
         android:id="@+id/map_attribution"
         android:layout_width="wrap_content"
@@ -46,7 +53,7 @@
         android:alpha="0.86"
         app:icon="@drawable/ic_menu_dots"
         app:layout_constraintEnd_toEndOf="@id/map"
-        app:layout_constraintTop_toTopOf="@id/map" />
+        app:layout_constraintTop_toBottomOf="@id/status_bar_guideline" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/time_btn"
@@ -60,7 +67,9 @@
         android:visibility="gone"
         app:icon="@drawable/ic_tool_clock"
         app:layout_constraintBottom_toTopOf="@+id/zoom_in_btn"
-        app:layout_constraintStart_toStartOf="@+id/zoom_in_btn"
+        app:layout_constraintEnd_toEndOf="@id/lock_btn"
+        app:layout_constraintStart_toStartOf="@id/lock_btn"
+        app:layout_goneMarginBottom="16dp"
         app:toggleCheckedStateOnClick="false"
         tools:visibility="visible" />
 

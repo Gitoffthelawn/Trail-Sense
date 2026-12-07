@@ -35,11 +35,10 @@ class MultilingualFuzzySearchStrategy(
         val parentMatch = percentMatch(queryKeywords, chapterKeywords)
 
         if (parentMatch > goodMatchThreshold) {
-            // If the chapter matches, boost the section match a little
             itemMatch *= parentMatchBoost
         }
 
-        // If the user exactly matched the header, they probably want to see that
+        // WHY: If the user exactly matched the header, they probably want to see that
         if (titleMatch == 1f && inverseTitleMatch == 1f) {
             titleMatch = titleMatchBoost
         }

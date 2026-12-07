@@ -4,6 +4,7 @@ import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickOk
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickQuickAction
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isFalse
@@ -16,7 +17,6 @@ import com.kylecorry.trail_sense.test_utils.TestUtils.waitFor
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
 import com.kylecorry.trail_sense.test_utils.notifications.hasTitle
 import com.kylecorry.trail_sense.test_utils.notifications.notification
-import com.kylecorry.trail_sense.test_utils.views.quickAction
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
 import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.WhiteNoiseService
 import org.junit.Test
@@ -26,10 +26,8 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
 
     @Test
     fun canTurnWhiteNoiseOnAndOff() {
-        // Turn on white noise
         click(R.id.white_noise_btn)
 
-        // TODO: Figure out how to check this on staging builds
         if (AutomationLibrary.packageName == null) {
             waitFor {
                 notification(WhiteNoiseService.NOTIFICATION_ID)
@@ -42,10 +40,8 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
         }
 
 
-        // Turn it off
         click(R.id.white_noise_btn)
 
-        // TODO: Figure out how to check this on staging builds
         if (AutomationLibrary.packageName == null) {
             not { notification(WhiteNoiseService.NOTIFICATION_ID) }
         }
@@ -56,9 +52,6 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
 
     @Test
     fun canChangeTheSleepSoundAndClearTheSleepTimerAfterPlaybackStops() {
-        // TODO: The UIAutomator can't enter text in the duration input
-//        canSetSleepTimer()
-
         canChangeSleepSound()
 
         sleepTimerUiClearsAfterPlaybackStops()
@@ -80,10 +73,8 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
         click(R.id.sleep_timer_switch)
         input(R.id.duration, "2")
 
-        // Turn on white noise
         click(R.id.white_noise_btn)
 
-        // TODO: Figure out how to check this on staging builds
         if (AutomationLibrary.packageName == null) {
             waitFor {
                 notification(WhiteNoiseService.NOTIFICATION_ID)
@@ -96,8 +87,6 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
         }
 
 
-        // Wait for the sleep timer to turn off the white noise
-        // TODO: Figure out how to check this on staging builds
         if (AutomationLibrary.packageName == null) {
             not { notification(WhiteNoiseService.NOTIFICATION_ID) }
         }
@@ -118,9 +107,8 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
 
     private fun verifyQuickAction() {
         TestUtils.openQuickActions()
-        click(quickAction(Tools.QUICK_ACTION_WHITE_NOISE))
+        clickQuickAction(Tools.QUICK_ACTION_WHITE_NOISE)
 
-        // TODO: Figure out how to check this on staging builds
         if (AutomationLibrary.packageName == null) {
             waitFor {
                 notification(WhiteNoiseService.NOTIFICATION_ID)
@@ -133,9 +121,8 @@ class ToolWhiteNoiseTest : ToolTestBase(Tools.WHITE_NOISE) {
         }
 
 
-        click(quickAction(Tools.QUICK_ACTION_WHITE_NOISE))
+        clickQuickAction(Tools.QUICK_ACTION_WHITE_NOISE)
 
-        // TODO: Figure out how to check this on staging builds
         if (AutomationLibrary.packageName == null) {
             not { notification(WhiteNoiseService.NOTIFICATION_ID) }
         }

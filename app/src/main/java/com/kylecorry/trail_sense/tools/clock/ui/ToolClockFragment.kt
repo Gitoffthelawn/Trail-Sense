@@ -20,6 +20,7 @@ import com.kylecorry.trail_sense.databinding.FragmentToolClockBinding
 import com.kylecorry.trail_sense.shared.CustomUiUtils
 import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.shared.permissions.requestNotifications
 import com.kylecorry.trail_sense.shared.permissions.requestScheduleExactAlarms
 import com.kylecorry.trail_sense.shared.sensors.CustomGPS
 import com.kylecorry.trail_sense.shared.sensors.SensorService
@@ -46,8 +47,10 @@ class ToolClockFragment : BoundFragment<FragmentToolClockBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.pipButton.setOnClickListener {
-            requestScheduleExactAlarms {
-                sendNextMinuteNotification()
+            requestNotifications {
+                requestScheduleExactAlarms {
+                    sendNextMinuteNotification()
+                }
             }
         }
         binding.clockTitle.rightButton.setOnClickListener {
@@ -98,14 +101,12 @@ class ToolClockFragment : BoundFragment<FragmentToolClockBinding>() {
     }
 
     private fun getGPSTime(): Instant {
-        // First try to use the system API
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tryOrNothing {
                 return SystemClock.currentGnssTimeClock().instant()
             }
         }
 
-        // That didn't work, so get the time from the GPS
         val fixTime = gps.eventTimeElapsedNanos
         if (fixTime == 0L) {
             return gps.eventTime
@@ -195,7 +196,6 @@ class ToolClockFragment : BoundFragment<FragmentToolClockBinding>() {
                 }
                 scheduler.once(sendTime.toZonedDateTime().toInstant())
                 getResult(Intent(Settings.ACTION_DATE_SETTINGS)) { _, _ ->
-                    // Do nothing
                 }
             }
         }

@@ -30,7 +30,6 @@ import com.kylecorry.trail_sense.tools.tools.widgets.WidgetPreferences
 
 class NearbyBeaconsToolWidgetView : ToolWidgetView {
     override fun onInAppEvent(context: Context, event: Lifecycle.Event, triggerUpdate: () -> Unit) {
-        // Do nothing
     }
 
     override suspend fun getPopulatedView(
@@ -112,7 +111,6 @@ class NearbyBeaconsToolWidgetView : ToolWidgetView {
         }
 
         if (appWidgetIds.isEmpty()) {
-            // Running in app, no widgets exist
             setRemoteAdapter(context, views, 0, R.id.widget_list, items)
         }
 
@@ -130,6 +128,5 @@ class NearbyBeaconsToolWidgetView : ToolWidgetView {
             prefs?.getTheme(),
             R.layout.widget_layout_list
         )
-//        return RemoteViews(Package.getPackageName(context), R.layout.widget_layout_list)
     }
 }

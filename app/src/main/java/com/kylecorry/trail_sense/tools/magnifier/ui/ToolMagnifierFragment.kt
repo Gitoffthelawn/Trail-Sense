@@ -5,6 +5,7 @@ import android.widget.ImageView
 import androidx.core.view.isVisible
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.extensions.TrailSenseReactiveFragment
+import com.kylecorry.trail_sense.shared.extensions.onTopInset
 import com.kylecorry.trail_sense.shared.extensions.usePauseEffect
 import com.kylecorry.trail_sense.shared.extensions.useResumeEffect
 import com.kylecorry.trail_sense.shared.permissions.alertNoCameraPermission
@@ -33,7 +34,10 @@ class ToolMagnifierFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_
             }
         }
 
-        // Start / stop camera
+        useEffect(cameraView) {
+            cameraView.onTopInset { top -> cameraView.setControlsTopInset(top) }
+        }
+
         useEffect(isCameraEnabled, resetOnResume, hasFrozenBitmap) {
             if (isCameraEnabled && !hasFrozenBitmap) {
                 cameraView.defaultZoomRatio = 2f
@@ -53,7 +57,6 @@ class ToolMagnifierFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_
             cameraView.stop()
         }
 
-        // Focus mode
         useEffect(isCloseUpFocus, isCameraEnabled) {
             if (isCloseUpFocus) {
                 cameraView.setFocus(0f)
@@ -65,7 +68,6 @@ class ToolMagnifierFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_
             )
         }
 
-        // Freeze frame
         useEffect(frozenFrameView, cameraView, focusToggleBtn, isFrozen) {
             if (isFrozen) {
                 focusToggleBtn.isVisible = false
@@ -89,11 +91,9 @@ class ToolMagnifierFragment : TrailSenseReactiveFragment(R.layout.fragment_tool_
         }
 
         useEffect(frozenFrameView){
-            // Consume touch events when the frozen frame view is visible to prevent interactions with the camera view behind it
             frozenFrameView.setOnTouchListener { _, _ -> true }
         }
 
-        // Button click listeners
         useEffect(freezeBtn, isFrozen) {
             freezeBtn.setOnClickListener {
                 setIsFrozen(!isFrozen)

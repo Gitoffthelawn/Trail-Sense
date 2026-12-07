@@ -40,11 +40,7 @@
     <string name="today">اليوم</string>
     <string name="tomorrow">غدًا</string>
     <string name="yesterday">أمس</string>
-    <string name="pressure_48_hours">48 ساعة</string>
-    <string name="pressure_24_hours">24 ساعة</string>
-    <string name="pressure_12_hours">12 ساعة</string>
     <string name="pressure_4_hours">4 ساعات</string>
-    <string name="pref_pressure_history_title">سجل الضغط</string>
     <string name="pref_monitor_weather_title">مراقبة الطقس</string>
     <string name="app_disclaimer_message_title">إخلاء المسؤولية / شروط الخدمة</string>
     <string name="direction_west">غرب</string>
@@ -319,7 +315,6 @@
     <string name="meteor_shower">زخة شهب</string>
     <string name="meteors_per_hour" tools:ignore="PluralsCandidate">الحد الأقصى %d شهاب/ساعة</string>
     <string name="pref_meteor_showers_title">زخات الشهب</string>
-    <string name="pedometer_disclaimer">دقة عداد الخطوات واستخدام البطارية يعتمدان على الشركة المصنعة لجهازك وطول الخطوة المدخل. جربها في المنزل لفترة للتحقق من استهلاك البطارية والدقة قبل استخدامها في المسار.</string>
     <string name="no_maps">لا توجد خرائط</string>
     <string name="previous">السابق</string>
     <string name="next">التالي</string>
@@ -410,7 +405,6 @@
     <string name="units_mmhg">مم زئبق</string>
     <string name="alerts">التنبيهات</string>
     <string name="delete">حذف</string>
-    <string name="soon">قريبًا</string>
     <string name="tool_triangulate_title">تحديد الموقع بالتثليث</string>
     <string name="edit_item_title">تعديل عنصر</string>
     <string name="create_item_title">إنشاء عنصر</string>
@@ -432,7 +426,6 @@
     <string name="yes">نعم</string>
     <string name="charging_wireless">الشحن (%s)</string>
     <string name="units_inhg_short">بوصة</string>
-    <string name="tomorrows_forecast">توقعات الغد</string>
     <string name="undo">التراجع</string>
     <string name="tool_metal_detector_title">كاشف المعادن</string>
     <string name="maps">الخرائط</string>
@@ -440,7 +433,6 @@
     <string name="dialog_item_amount">الكمية</string>
     <string name="beacon_invalid_name">اسم غير صالح</string>
     <string name="compass_auto_declination">تعديل الانحراف تلقائيًا</string>
-    <string name="very_soon">قريبًا جدًا</string>
     <string name="map_auto_calibrated">تمت معايرة الخريطة تلقائيًا، يرجى التحقق من دقتها</string>
     <string name="unit_nautical_miles">ميل بحري</string>
     <string name="pref_backtrack_save_cell_title">تسجيل إشارة الهاتف</string>
