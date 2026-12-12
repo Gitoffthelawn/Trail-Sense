@@ -102,7 +102,7 @@ class TideGeoJsonSource : GeoJsonSource {
             return emptyList()
         }
 
-        val coastal = LandModel.getCoastalLocations(DependencyRegistry.get(), bounds)
+        val coastal = LandModel.getCoastalLocations(bounds)
         return coastal.map {
             TideTable(
                 -2,
@@ -110,6 +110,7 @@ class TideGeoJsonSource : GeoJsonSource {
                 null,
                 estimator = TideEstimator.TideModel,
                 isEditable = false,
+                isRelativeToMllw = false,
                 location = it
             )
         }
