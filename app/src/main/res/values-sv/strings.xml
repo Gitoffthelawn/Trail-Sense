@@ -967,10 +967,6 @@
     <string name="last_lightning_strike_at">Senaste blixten kl. %s</string>
     <string name="historic_temperatures">Historiska temperaturer</string>
     <string name="historic_temperatures_full_disclaimer" tools:ignore="PluralsCandidate">Temperaturerna baseras på ett %d-årsmedelvärde av historiska data och kanske inte återspeglar de aktuella väderförhållandena.</string>
-    <string name="blank">Tom</string>
-    <string name="center">Centrera</string>
-    <string name="size">Storlek</string>
-    <string name="create_blank_map">Skapa tom karta</string>
     <string name="create_path">Skapa spår</string>
     <string name="map_is_not_calibrated">Kartan är inte kalibrerad</string>
     <string name="draft">Utkast</string>
@@ -1174,11 +1170,7 @@
     <string name="estimate_method">Uppskattningsmetod</string>
     <string name="tide_clock">Tidvattenklocka</string>
     <string name="lunitidal_interval">Lunitidalt intervall</string>
-    <string name="lunitidal_interval_auto">Lunitidalt intervall (automatiskt)</string>
-    <string name="lunitidal_interval_local">Lunitidalt intervall (lokalt)</string>
-    <string name="lunitidal_interval_utc">Lunitidalt intervall (UTC/Greenwich)</string>
     <string name="crafting">Hantverk</string>
-    <string name="field_required">%s (obligatoriskt)</string>
     <string name="reduce_photo_resolution">Minska fotots upplösning</string>
     <string name="on_import">Vid import</string>
     <string name="reduce_pdf_resolution">Minska PDF-filens upplösning</string>

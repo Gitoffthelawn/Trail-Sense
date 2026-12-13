@@ -906,11 +906,7 @@
         <item quantity="other">%d harita</item>
     </plurals>
     <string name="delete_map_group_message">%s ve tüm haritaları silinecek.</string>
-    <string name="blank">Boş</string>
     <string name="coordinate_format_osgb">OSGB</string>
-    <string name="create_blank_map">Boş harita oluştur</string>
-    <string name="center">Merkez</string>
-    <string name="size">Boyut</string>
     <string name="pref_include_leading_zero_title">Zamanın önüne sıfır ekle</string>
     <string name="create_path">Yol oluştur</string>
     <string name="solar_eclipses">Güneş tutulmaları</string>
@@ -1113,10 +1109,6 @@
     <string name="water">Su</string>
     <string name="overview">Genel görünüm</string>
     <string name="shelter">Barınma ve giyim</string>
-    <string name="lunitidal_interval_utc">Ay gelgit aralığı (UTC/Greenwich)</string>
-    <string name="lunitidal_interval_auto">Ay gelgit aralığı (otomatik)</string>
-    <string name="lunitidal_interval_local">Ay gelgit aralığı (yerel)</string>
-    <string name="field_required">%s (gerekli)</string>
     <string name="no_directory_selected">Hiçbir dizin seçilmedi</string>
     <string name="sun_moon_chart">Güneş ve ay çizelgesi</string>
     <string name="unit_millimeters">Milimetre</string>
