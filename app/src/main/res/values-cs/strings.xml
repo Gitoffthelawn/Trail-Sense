@@ -982,11 +982,7 @@
         <item quantity="other">%d mapy</item>
     </plurals>
     <string name="updating">Aktualizování</string>
-    <string name="center">Střed</string>
-    <string name="size">Velikost</string>
-    <string name="create_blank_map">Vytvořit prázdnou mapu</string>
     <string name="create_path">Vytvořit cestu</string>
-    <string name="blank">Prázdná</string>
     <string name="accelerometer">Akcelerometr</string>
     <string name="compass_source_legacy_android">Zastaralý (Android)</string>
     <string name="map_file">Soubor (JPG, PNG, PDF)</string>
@@ -1158,10 +1154,6 @@
     <string name="water">Voda</string>
     <string name="shelter">Přístřeší a oblečení</string>
     <string name="overview">Přehled</string>
-    <string name="lunitidal_interval_utc">Lunitidální interval (UTC/Greenwich)</string>
-    <string name="lunitidal_interval_auto">Lunitidální interval (automaticky)</string>
-    <string name="lunitidal_interval_local">Lunitidální interval (místní)</string>
-    <string name="field_required">%s (vyžadováno)</string>
     <string name="on_import">Při importu</string>
     <string name="reduce_photo_resolution">Snížit rozlišení fotky</string>
     <string name="reduce_pdf_resolution">Snížit rozlišení PDF</string>

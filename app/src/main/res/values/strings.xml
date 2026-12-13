@@ -57,7 +57,7 @@
     <string name="increase">+</string>
     <string name="elevation_diff_format">%1$s%2$s</string>
     <string name="replace_elevations">Replace elevations</string>
-    <string name="replace_elevations_confirmation">Replace all path elevations using the digital elevation model?</string>
+    <string name="replace_elevations_confirmation">Replace all elevations in this path using the digital elevation model?</string>
     <string name="degree_format">%.0f°</string>
     <string name="degree">%s°</string>
     <string name="precise_percent_format">%s%%</string>
@@ -417,6 +417,7 @@
     <string name="inventory_empty_text">No items</string>
     <string name="email" translatable="false">trailsense@protonmail.com</string>
     <string name="distance_from">From</string>
+    <!--Used to convert from one unit to another and in map scales, ex. 1 cm to 1 km. Not a travel destination.-->
     <string name="distance_to">To</string>
     <string name="unit_meters">Meters</string>
     <string name="unit_kilometers">Kilometers</string>
@@ -480,7 +481,7 @@
     <string name="battery_health_overheat">Overheat</string>
     <string name="battery_health_over_voltage">Over voltage</string>
     <string name="battery_health">Health: %s</string>
-    <!--%1$s is the percent of time spent in deep sleep over the last %2$s (e.g. "last 6h"), not how long deep sleep lasted-->
+    <!--%1$s is the percent of time spent in deep sleep over the last %2$s (e.g. "last 6h"), not how long deep sleep lasted. Deep sleep is the low power state of the phone, not a battery saver mode or an amount of energy saved.-->
     <string name="battery_deep_sleep">Deep sleep: %1$s (last %2$s)</string>
     <string name="power">Power</string>
     <string name="tool_category_angles">Angles</string>
@@ -494,7 +495,7 @@
     <string name="clock_sync_notification">Clock sync - %s</string>
     <string name="clock_sync_instructions">Set the time to %s when the notification arrives</string>
     <string name="clock_sync_time_settings">Open time settings?</string>
-    <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnetic_field_format_precise">%s µT</string>
     <string name="threshold">Threshold</string>
     <string name="tool_metal_detector_title">Metal Detector</string>
     <string name="metal_detector_disclaimer">Only detects magnetic metals (ex. iron)</string>
@@ -633,6 +634,7 @@
     <string name="pref_gps_power_usage" translatable="false">pref_gps_power_usage</string>
     <string name="pref_backtrack_gps_power_usage" translatable="false">pref_backtrack_gps_power_usage</string>
     <string name="pref_gps_power_usage_title">GPS power usage</string>
+    <!--Backtrack is the name of the feature. Use the same name as the backtrack string.-->
     <string name="pref_backtrack_gps_power_usage_title">Backtrack GPS power usage</string>
     <string name="gps_power_usage_low">Battery saving</string>
     <string name="gps_power_usage_balanced">Balanced</string>
@@ -881,7 +883,7 @@
     <string name="milligrams">Milligrams</string>
     <!--Weight unit grains-->
     <string name="grains">Grains</string>
-    <!--Weight unit stone-->
+    <!--The weight unit stone (14 pounds), not a rock.-->
     <string name="stone">Stone</string>
     <string name="pounds_format">%s lb</string>
     <string name="ounces_weight_format">%s oz</string>
@@ -904,6 +906,7 @@
     <string name="packed_amount">Packed amount</string>
     <string name="desired_amount">Desired amount</string>
     <string name="clear_amounts">Clear amounts</string>
+    <!--Amounts are the number of items packed in a packing list.-->
     <string name="packed_amounts_cleared">Packed amounts cleared</string>
     <string name="electronics">Electronics</string>
     <string name="documents">Documents</string>
@@ -1265,7 +1268,7 @@
     <string name="weather_in_hour_range">in %1$d to %2$d hours</string>
     <string name="weather_time_range">%1$s – %2$s</string>
     <string name="weather_forecast">Forecast</string>
-    <!--The weather monitor is the background process that records barometer readings to forecast the weather. It is not a physical device.-->
+    <!--The weather monitor is the background process that records barometer readings to forecast the weather. It is not a physical device. Use the same name as the weather_monitor string.-->
     <string name="weather_monitor_off_banner">Weather monitor is off. The forecast won\'t update in the background.</string>
     <string name="turn_on">Turn on</string>
     <!--%s is a duration of recorded pressure readings, ex. 6h. Reads as, Based on 6h of readings.-->
@@ -1333,11 +1336,6 @@
     <string name="historic_temperatures_full_disclaimer" tools:ignore="PluralsCandidate">Temperatures are based on a %d year average of historical data and may not reflect the current weather conditions.</string>
     <string name="pref_historic_temperatures_disclaimer_shown" translatable="false">pref_historic_temperatures_disclaimer_shown</string>
     <string name="pref_map_sort" translatable="false">pref_map_sort</string>
-    <string name="blank">Blank</string>
-    <!--    Center point-->
-    <string name="center">Center</string>
-    <string name="size">Size</string>
-    <string name="create_blank_map">Create blank map</string>
     <string name="create_path">Create path</string>
     <string name="create_path_on_map">Draw on map</string>
     <string name="path_edit_hint">Tap to add a point. Drag a point to move it. Hold a point to select it.</string>
@@ -1353,6 +1351,7 @@
     <string name="print">Print</string>
     <string name="autofill_source">Autofill source</string>
     <string name="map_calibration">Map calibration</string>
+    <!--The quoted button names are the finish_calibration and save_draft strings. Use the same translations as those strings.-->
     <string name="map_calibration_instructions">Choose two points that you can identify both on this map and in the real world. For each point, tap its exact position on the map, then enter its real-world coordinates.\n\nGood points are far apart and easy to recognize, such as a trailhead, parking lot, sign, landmark, map grid intersection, or trail junction.\n\nIf both points are valid, tap "Finish calibration". If you only have one point or want to finish later, tap "Save draft".</string>
     <string name="map_calibration_error_same_pixel">Select two different points on the map.</string>
     <string name="map_calibration_error_same_image_axis">Select two map points that are not directly beside or above each other.</string>
@@ -1644,9 +1643,9 @@
     <string name="estimate_method">Estimate method</string>
     <string name="tide_clock">Tide clock</string>
     <string name="lunitidal_interval">Lunitidal interval</string>
-    <string name="lunitidal_interval_auto">Lunitidal interval (auto)</string>
-    <string name="lunitidal_interval_local">Lunitidal interval (local)</string>
-    <string name="lunitidal_interval_utc">Lunitidal interval (UTC/Greenwich)</string>
+    <string name="lunitidal_interval_source_automatic">Automatic</string>
+    <string name="lunitidal_interval_source_local">Local</string>
+    <string name="lunitidal_interval_source_utc">UTC</string>
     <string name="survival_guide">Survival Guide</string>
     <string name="water">Water</string>
     <string name="shelter">Shelter</string>
@@ -1654,7 +1653,7 @@
     <string name="references">References</string>
     <string name="crafting">Crafting</string>
     <string name="survival_guide_disclaimer">This guide provides general educational information only. It is not professional training, medical advice, diagnosis, or treatment, and it does not replace emergency services, qualified healthcare providers, local guidance, or product/manufacturer instructions. In an emergency, contact emergency services as soon as possible, follow their instructions, and do not delay seeking help to consult this guide. Do not rely on this guide, Trail Sense, or your phone as your only safety plan or means of communication. Conditions, risks, laws, and recommended practices vary by location and situation; verify information before acting and use your own judgment.</string>
-    <string name="field_required">%s (required)</string>
+    <string name="required_field_label" translatable="false">%s*</string>
     <string name="reduce_photo_resolution">Reduce photo resolution</string>
     <string name="survival_guide_empty_desc">Search for survival topics like water, medical, food, weather, shelter, or navigation techniques.</string>
     <!--Occurs when the data/photo/file is imported. Shown as a summary in settings.-->
@@ -1688,12 +1687,22 @@
     <string name="pressure_chart">Pressure chart</string>
     <string name="tide_chart">Tide chart</string>
     <string name="nearby_beacons">Nearby beacons</string>
-    <string name="tide_model_auto">Tide model (auto)</string>
+    <string name="tide_model_auto">Tide model</string>
     <string name="tide_estimation_description_tide_clock">Uses the clock to estimate tides. Requires at least one known tide.</string>
-    <string name="tide_estimation_description_lunitidal_interval_auto">Uses the moon\'s position to estimate tides. Requires at least one known tide.</string>
-    <string name="tide_estimation_description_lunitidal_interval_local">Uses the moon\'s position to estimate tides. Requires the local lunitidal interval and the location.</string>
-    <string name="tide_estimation_description_lunitidal_interval_utc">Uses the moon\'s position to estimate tides. Requires the UTC lunitidal interval.</string>
-    <string name="tide_estimation_description_tide_model">Uses a built-in tide model to estimate tides for the entered location or your location if none is entered.</string>
+    <string name="tide_estimation_description_lunitidal_interval_auto">Calculated from your tide times. Requires at least one high tide.</string>
+    <string name="tide_estimation_description_lunitidal_interval_local">Requires the local lunitidal interval and the location.</string>
+    <string name="tide_estimation_description_lunitidal_interval_utc">Requires the UTC/Greenwich lunitidal interval.</string>
+    <string name="tide_estimation_description_tide_model">Estimates tides for a location. No tide table needed.</string>
+    <string name="tide_estimation_description_lunitidal_interval">Uses the moon\'s position to estimate tides.</string>
+    <string name="add_official_tide_times">Add official tide times (optional)</string>
+    <string name="tide_times">Tide times</string>
+    <string name="tide_times_required_description">Add at least one tide.</string>
+    <string name="tide_times_high_required_description">Add at least one high tide.</string>
+    <string name="required_field_error">Required</string>
+    <string name="required_fields_note">* Required</string>
+    <string name="add_tide">Add tide</string>
+    <string name="delete_tide">Delete tide</string>
+    <string name="error_description">Error: %s</string>
     <string name="star">Star</string>
     <string name="pref_show_ar_stars" translatable="false">pref_show_ar_stars</string>
     <string name="pref_show_ar_astronomy_below_horizon" translatable="false">pref_show_ar_astronomy_below_horizon</string>
@@ -1921,13 +1930,30 @@
     <string name="constellation">Constellation</string>
     <string name="no_sightings">No sightings</string>
     <string name="sighting">Sighting</string>
+    <string name="sounds">Sounds</string>
     <string name="sleep_sound_white_noise">White noise</string>
     <string name="sleep_sound_pink_noise">Pink noise</string>
     <string name="sleep_sound_brown_noise">Brown noise</string>
     <string name="sleep_sound_crickets">Crickets</string>
-    <string name="sleep_sound_crickets_no_chirping">Crickets (no chirping)</string>
     <string name="sleep_sound_ocean_waves">Ocean waves</string>
     <string name="sleep_sound_fan">Fan</string>
+    <string name="sleep_sound_campfire">Campfire</string>
+    <string name="sleep_sound_rain">Rain</string>
+    <string name="sleep_sound_thunder">Thunder</string>
+    <string name="sleep_sound_low_insects">Low insects</string>
+    <string name="sleep_sound_high_insects">High insects</string>
+    <string name="sleep_sound_katydids">Katydids</string>
+    <string name="sleep_sound_wind">Wind</string>
+    <string name="sleep_mix">Mix</string>
+    <string name="sleep_mix_custom">Custom</string>
+    <string name="sleep_mix_new">New mix</string>
+    <string name="sleep_mix_options">Mix options</string>
+    <string name="sleep_mix_save_as_new">Save as new</string>
+    <string name="sleep_mix_update">Update %s</string>
+    <string name="sleep_mix_delete">Delete mix</string>
+    <string name="sleep_mix_thunderstorm">Thunderstorm</string>
+    <string name="sleep_mix_campsite">Campsite</string>
+    <string name="sleep_mix_summer_night">Summer night</string>
     <string name="hillshade">Hillshade</string>
     <string name="color_usgs">USGS</string>
     <string name="color_grayscale">Grayscale</string>
