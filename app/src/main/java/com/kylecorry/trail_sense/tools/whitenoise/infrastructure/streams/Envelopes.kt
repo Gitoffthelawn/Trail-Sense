@@ -38,6 +38,9 @@ class AttackDecayEnvelope {
     private var attackSeconds = 0f
     private var decaySeconds = 0f
 
+    val peakTime: Float
+        get() = startTime + attackSeconds
+
     fun set(startTime: Float, peak: Float, attackSeconds: Float, decaySeconds: Float) {
         this.startTime = startTime
         this.peak = peak
@@ -55,27 +58,6 @@ class AttackDecayEnvelope {
             age < attackSeconds -> peak * (age / attackSeconds) * (age / attackSeconds)
             else -> peak * exp(-(age - attackSeconds) / decaySeconds)
         }
-    }
-}
-
-/**
- * Rises from silence to full level, which keeps the start of a sound from clicking
- */
-class AttackRamp {
-    private var level = 0f
-    private var step = 0f
-
-    fun start(seconds: Float, sampleRate: Int) {
-        level = 0f
-        step = 1f / (seconds * sampleRate)
-    }
-
-    /**
-     * @return the level of this frame
-     */
-    fun next(): Float {
-        level = (level + step).coerceAtMost(1f)
-        return level
     }
 }
 
