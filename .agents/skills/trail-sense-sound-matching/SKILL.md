@@ -90,6 +90,20 @@ A **tonal** call (a thin, steady line in the spectrogram, like a cricket) sounds
 Trace the loudness and pitch of each pulse instead and play it with a sine (`TracedTone`), then add back
 what the sine lacks, one layer at a time: the lingering tail, the hiss, faint sounds between calls.
 
+A **long swelling** sound (thunder) was matched without `fit`: first make noise whose level in each band
+follows the recording over time, so the user can approve the sound itself. Then describe that with a few
+surges plus a level, fade, and flutter per band, randomize the surges, and have them judge new rolls.
+`ThunderAudioStream` is the worked example.
+
+For **running water** and **rain**, don't draw bubbles or drops: single tones sounded like whining, and noise bursts like stock
+wet effects. What worked was copying the texture: split the recording into bands
+spaced for the ear, measure how widely and quickly each band's loudness moves and which bands move
+together, and drive noise in the same bands with random lines that do the same. `BandTextureStream` is the
+shared engine; `StreamAudioStream` and `RainAudioStream` hold their numbers. The bands are
+too smooth for sharp ticks, so rain adds a `Clicks` layer on top. First correct a whole clip
+offline until it measures like the recording and get the user to approve that sound, then build the live
+version toward it.
+
 `fit` and `synth` only fit sounds made of pulses. For a continuous sound (rain, wind, fan), compare with
 `spectrogram` and `bands --continuous`; this path has not been tried on a real sound yet.
 
@@ -122,11 +136,11 @@ the worked example for a noisy call, `CricketsAudioStream` and `CricketChirp` fo
 
   | File | Blocks |
   | --- | --- |
-  | `Sources.kt` | `WhiteNoiseSource`, `SineOscillator`, `SineTable` (`bump` for per-sample pulse shapes), `TracedTone` (a tonal call traced from a recording), `ToneBurst` (a distant peep) |
+  | `Sources.kt` | `WhiteNoiseSource`, `Clicks` (sharp random hits), `SineOscillator`, `SineTable` (`bump` for per-sample pulse shapes), `TracedTone` (a tonal call traced from a recording), `ToneBurst` (a distant peep) |
   | `Filters.kt` | `LowPass`, `HighPass`, `BandPass`, `ResonantFilter` (whistle, whoosh) |
-  | `Envelopes.kt` | `DecayEnvelope` (ring of a strike), `AttackRamp` (soft start), `AttackDecayEnvelope` (rumble), `BreakpointEnvelope` (straight lines between points) |
+  | `Envelopes.kt` | `DecayEnvelope` (ring of a strike), `AttackDecayEnvelope` (rumble), `BreakpointEnvelope` (straight lines between points) |
   | `ToneTail.kt` | `ToneTail` (a tone which lingers and fades) |
-  | `Modulators.kt` | `SmoothRandom` (slow wander), `Smoother`, `Flutter` |
+  | `Modulators.kt` | `SmoothRandom` (slow wander), `Smoother`, `Flutter`, `Autoregression` (wander at a measured speed) |
   | `Timing.kt` | `ControlClock.onStep`, `Countdown` |
   | `VoicePool.kt` | reused short sounds (drops, crackles, waves) |
   | `StereoSampleStream` | `setPanned`, `addPanned`, `silence` |
