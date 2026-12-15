@@ -115,7 +115,7 @@ class PreferenceMigrator private constructor() {
         internal const val LEGACY_LAST_VERTICAL_ACCURACY = "last_vertical_accuracy"
         internal const val LEGACY_AUTO_LOCATION = "pref_auto_location"
 
-        internal const val version = 44
+        internal const val version = 46
         internal val migrations = listOf(
             PreferenceMigration(0, 1) { _, prefs ->
                 if (prefs.contains("pref_enable_experimental")) {
@@ -677,6 +677,19 @@ class PreferenceMigrator private constructor() {
                     WhiteNoiseService.setSelectedSounds(prefs, sounds)
                 }
                 prefs.remove(key)
+            },
+            PreferenceMigration(44, 45) { context, prefs ->
+                // WHY: Both quick action panels used to display the saved IDs in ascending order.
+                val key = context.getString(R.string.pref_tool_quick_actions)
+                val actions = prefs.getIntArray(key) ?: return@PreferenceMigration
+                prefs.putIntArray(key, actions.sorted())
+            },
+            PreferenceMigration(45, 46) { context, prefs ->
+                // WHY: Returning users keep the previous default of showing the last selected tide
+                val key = context.getString(R.string.pref_show_nearest_tide)
+                if (AppState.isReturningUser && !prefs.contains(key)) {
+                    prefs.putBoolean(key, false)
+                }
             }
         )
 
