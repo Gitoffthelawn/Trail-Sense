@@ -35,14 +35,12 @@ class ToolWeatherTest : ToolTestBase(Tools.WEATHER) {
     fun showsTheWeatherFromTheDevicesSensors() {
         assumeTrue(Tools.isToolAvailable(context, Tools.WEATHER))
 
-        clickOk()
-
         not(waitForTime = AutomationLibrary.GPS_WAIT_FOR_TIMEOUT) {
             hasText("Updating weather")
         }
 
         hasText(R.id.forecast_condition) {
-            it == string(R.string.weather_no_change) ||
+            it == string(R.string.weather_no_forecast) ||
                     it == string(R.string.weather_cloudy) ||
                     it == string(R.string.weather_clear)
         }
@@ -80,8 +78,6 @@ class ToolWeatherTest : ToolTestBase(Tools.WEATHER) {
     fun canUseWeatherMonitor() {
         assumeTrue(Tools.isToolAvailable(context, Tools.WEATHER))
 
-        clickOk()
-
         hasText(R.id.play_bar_title, "Off - 30m")
         click(R.id.play_btn)
 
@@ -109,8 +105,6 @@ class ToolWeatherTest : ToolTestBase(Tools.WEATHER) {
     @Test
     fun canUseWeatherMonitorFromTheQuickAction() {
         assumeTrue(Tools.isToolAvailable(context, Tools.WEATHER))
-
-        clickOk()
 
         TestUtils.openQuickActions()
         clickQuickAction(Tools.QUICK_ACTION_WEATHER_MONITOR)
@@ -196,7 +190,7 @@ class ToolWeatherTest : ToolTestBase(Tools.WEATHER) {
             interval = Duration.ofMinutes(1)
         )
 
-        hasText(R.id.forecast_condition, string(R.string.weather_no_change))
+        hasText(R.id.forecast_condition, string(R.string.weather_no_forecast))
         doesNotHaveText(string(R.string.weather_storm), waitForTime = 0)
     }
 
@@ -240,7 +234,6 @@ class ToolWeatherTest : ToolTestBase(Tools.WEATHER) {
         relaunchTool {
             TestData.addPressureTrend(start, end, duration, interval = interval, location = TROMSO)
         }
-        optional { clickOk(waitForTime = 1000) }
     }
 
     companion object {
