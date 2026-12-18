@@ -101,7 +101,7 @@ object MapToolRegistration : ToolRegistration {
                         ),
                     ),
                     tileSource = ::ElevationMapTileSource,
-                    minZoomLevel = 10
+                    minZoomLevel = 9
                 ),
                 MapLayerDefinition(
                     HillshadeMapTileSource.SOURCE_ID,
@@ -129,7 +129,7 @@ object MapToolRegistration : ToolRegistration {
                         ),
                     ),
                     tileSource = ::HillshadeMapTileSource,
-                    minZoomLevel = 10,
+                    minZoomLevel = 9,
                     shouldMultiply = true,
                     isTimeDependent = true
                 ),
@@ -140,14 +140,9 @@ object MapToolRegistration : ToolRegistration {
                     description = context.getString(R.string.map_layer_ruggedness_description),
                     preferences = listOf(
                         demSettingsPreference,
-                        highResolutionPreference(
-                            context,
-                            RuggednessMapTileSource.HIGH_RESOLUTION,
-                            RuggednessMapTileSource.DEFAULT_HIGH_RESOLUTION
-                        ),
                     ),
                     tileSource = ::RuggednessMapTileSource,
-                    minZoomLevel = 10
+                    minZoomLevel = 11
                 ),
                 MapLayerDefinition(
                     SlopeMapTileSource.SOURCE_ID,
@@ -179,14 +174,9 @@ object MapToolRegistration : ToolRegistration {
                             type = MapLayerPreferenceType.Switch,
                             defaultValue = SlopeMapTileSource.DEFAULT_HIDE_FLAT_GROUND,
                         ),
-                        highResolutionPreference(
-                            context,
-                            SlopeMapTileSource.HIGH_RESOLUTION,
-                            SlopeMapTileSource.DEFAULT_HIGH_RESOLUTION
-                        ),
                     ),
                     tileSource = ::SlopeMapTileSource,
-                    minZoomLevel = 10
+                    minZoomLevel = 11
                 ),
                 MapLayerDefinition(
                     AspectMapTileSource.SOURCE_ID,
@@ -195,14 +185,9 @@ object MapToolRegistration : ToolRegistration {
                     description = context.getString(R.string.map_layer_aspect_description),
                     preferences = listOf(
                         demSettingsPreference,
-                        highResolutionPreference(
-                            context,
-                            AspectMapTileSource.HIGH_RESOLUTION,
-                            AspectMapTileSource.DEFAULT_HIGH_RESOLUTION
-                        ),
                     ),
                     tileSource = ::AspectMapTileSource,
-                    minZoomLevel = 10
+                    minZoomLevel = 11
                 ),
                 MapLayerDefinition(
                     ContourGeoJsonSource.SOURCE_ID,
@@ -230,7 +215,8 @@ object MapToolRegistration : ToolRegistration {
                         )
                     ),
                     geoJsonSource = ::ContourGeoJsonSource,
-                    minZoomLevel = 13
+                    minZoomLevel = 11,
+                    lineSimplificationToleranceDp = 0.5f
                 ),
                 MapLayerDefinition(
                     MyLocationGeoJsonSource.SOURCE_ID,
