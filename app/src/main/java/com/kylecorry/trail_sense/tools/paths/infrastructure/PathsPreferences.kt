@@ -37,6 +37,18 @@ class PathsPreferences(private val context: Context) : IPathPreferences {
         false
     )
 
+    var showBacktrackAutomationPrompt by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_show_backtrack_automation_prompt),
+        true
+    )
+
+    var stopOnlyAutomaticBacktrack by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_backtrack_stop_automatic_only),
+        true
+    )
+
     var backtrackSaveCellHistory by BooleanPreference(
         cache,
         context.getString(R.string.pref_backtrack_save_cell),
