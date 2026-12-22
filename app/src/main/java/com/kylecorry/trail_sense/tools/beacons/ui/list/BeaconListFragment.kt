@@ -37,6 +37,7 @@ import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.tools.beacons.domain.Beacon
 import com.kylecorry.trail_sense.tools.beacons.domain.BeaconGroup
 import com.kylecorry.trail_sense.tools.beacons.domain.IBeacon
+import com.kylecorry.trail_sense.tools.beacons.infrastructure.commands.BeaconCleanupCommand
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.commands.CreateBeaconGroupCommand
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.commands.DeleteBeaconCommand
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.commands.MoveBeaconCommand
@@ -53,7 +54,6 @@ import com.kylecorry.trail_sense.tools.beacons.infrastructure.sort.ClosestBeacon
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.sort.MostRecentBeaconSort
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.sort.NameBeaconSort
 import com.kylecorry.trail_sense.tools.navigation.infrastructure.Navigator
-import com.kylecorry.trail_sense.tools.navigation.ui.NavigatorFragment
 import com.kylecorry.trail_sense.tools.qr.infrastructure.BeaconQREncoder
 import java.time.Instant
 
@@ -99,6 +99,10 @@ class BeaconListFragment : BoundFragment<FragmentBeaconListBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
         navController = findNavController()
+
+        inBackground {
+            BeaconCleanupCommand(requireContext()).execute()
+        }
 
         sort = prefs.beacons.beaconSort
 
@@ -404,12 +408,7 @@ class BeaconListFragment : BoundFragment<FragmentBeaconListBinding>() {
     }
 
     private fun openNavigation() {
-        navController.navigate(
-            R.id.action_navigation,
-            Bundle().apply {
-                putBoolean(NavigatorFragment.ARG_NAVIGATION_STARTED, true)
-            }
-        )
+        navController.navigate(R.id.action_navigation)
     }
 
     private fun deleteCurrentGroup() {

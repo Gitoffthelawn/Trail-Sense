@@ -22,6 +22,7 @@ import com.kylecorry.trail_sense.shared.extensions.useNavController
 import com.kylecorry.trail_sense.shared.openTool
 import com.kylecorry.trail_sense.shared.toRelativeDistance
 import com.kylecorry.trail_sense.shared.views.DataPointView
+import com.kylecorry.trail_sense.shared.views.PhotoCarouselView
 import com.kylecorry.trail_sense.shared.views.Toolbar
 import com.kylecorry.trail_sense.tools.astronomy.domain.AstronomyService
 import com.kylecorry.trail_sense.tools.beacons.domain.Beacon
@@ -29,7 +30,6 @@ import com.kylecorry.trail_sense.tools.beacons.infrastructure.commands.DeleteBea
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.persistence.BeaconService
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.share.BeaconSender
 import com.kylecorry.trail_sense.tools.navigation.infrastructure.Navigator
-import com.kylecorry.trail_sense.tools.navigation.ui.NavigatorFragment
 import com.kylecorry.trail_sense.tools.tides.subsystem.TidesSubsystem
 import com.kylecorry.trail_sense.tools.tides.ui.TideFormatService
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
@@ -46,6 +46,7 @@ class BeaconDetailsFragment : TrailSenseReactiveFragment(R.layout.fragment_beaco
 
         val titleView = useView<Toolbar>(R.id.beacon_title)
         val commentView = useView<TextView>(R.id.comment_text)
+        val photosView = useView<PhotoCarouselView>(R.id.beacon_photos)
 
         val formatter = useService<FormatService>()
         val beaconService = useService<BeaconService>()
@@ -61,12 +62,18 @@ class BeaconDetailsFragment : TrailSenseReactiveFragment(R.layout.fragment_beaco
         }
 
         useEffect(titleView, beacon, formatter) {
-            titleView.title.text = beacon?.name ?: ""
-            titleView.subtitle.text = beacon?.let { formatter.formatLocation(it.coordinate) } ?: ""
+            titleView.title.text = beacon?.let { formatter.formatBeaconName(it) } ?: ""
+            titleView.subtitle.text = beacon?.takeIf { it.name.isNotBlank() }
+                ?.let { formatter.formatLocation(it.coordinate) } ?: ""
         }
 
         useEffect(commentView, beacon) {
             commentView.text = beacon?.comment ?: ""
+        }
+
+        val images = beacon?.images ?: emptyList()
+        useEffect(photosView, images) {
+            photosView.setPhotos(images)
         }
 
         useLocationDataPoints(beacon)
@@ -205,10 +212,7 @@ class BeaconDetailsFragment : TrailSenseReactiveFragment(R.layout.fragment_beaco
                 if (beacon != null) {
                     inBackground {
                         navigator.navigateTo(beacon)
-                        val bundle = Bundle().apply {
-                            putBoolean(NavigatorFragment.ARG_NAVIGATION_STARTED, true)
-                        }
-                        navController.openTool(Tools.NAVIGATION, bundle)
+                        navController.openTool(Tools.NAVIGATION)
                     }
                 }
             }

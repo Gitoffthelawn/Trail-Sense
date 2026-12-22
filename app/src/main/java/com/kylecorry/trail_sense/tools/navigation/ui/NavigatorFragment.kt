@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.widget.TextView
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
-import com.google.android.material.button.MaterialButton
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.kylecorry.andromeda.core.sensors.IAltimeter
 import com.kylecorry.andromeda.core.system.GeoUri
 import com.kylecorry.andromeda.core.ui.setTextDistinct
@@ -63,7 +63,7 @@ class NavigatorFragment : TrailSenseReactiveFragment(R.layout.activity_navigator
         val linearCompass = useView<LinearSightingCompassView>(R.id.linear_compass)
         val attributionView = useView<TextView>(R.id.map_attribution)
         val northReferenceBadge = useView<NorthReferenceBadge>(R.id.north_reference_indicator)
-        val navigationButton = useView<MaterialButton>(R.id.beaconBtn)
+        val navigationButton = useView<FloatingActionButton>(R.id.beaconBtn)
         val sensorStatusBadges = useView<SensorStatusBadgeView>(R.id.accuracy_view)
         val navigationSheet = useView<NavigationSheetView>(R.id.navigation_sheet)
 
@@ -193,11 +193,6 @@ class NavigatorFragment : TrailSenseReactiveFragment(R.layout.activity_navigator
 
         useNavigatorErrors(gps, showAccuracyTips, resetOnResume)
 
-        val wasNavigationStarted = useMemo {
-            arguments?.getBoolean(ARG_NAVIGATION_STARTED) ?: false
-        }
-        useCompassCalibrationPrompt(wasNavigationStarted, compass)
-
         val toggleDestinationBearing =
             useToggleDestinationBearing(destination, hasCompass, compass, gps, navigationSheet)
 
@@ -283,7 +278,7 @@ class NavigatorFragment : TrailSenseReactiveFragment(R.layout.activity_navigator
     }
 
     private fun useNavigationButton(
-        button: MaterialButton,
+        button: FloatingActionButton,
         gps: IGPS,
         compass: ICompass,
         altimeter: IAltimeter,
@@ -291,7 +286,7 @@ class NavigatorFragment : TrailSenseReactiveFragment(R.layout.activity_navigator
     ) {
         val navController = useNavController()
         val prefs = useService<UserPreferences>()
-        val showNavigationPicker = useNavigationPicker(gps, compass, declination)
+        val showNavigationPicker = useNavigationPicker(gps, declination)
         useEffect(button, navController, gps, altimeter, prefs, showNavigationPicker) {
             button.setOnClickListener {
                 if (!prefs.navigation.showNavigationMenu) {
@@ -321,12 +316,12 @@ class NavigatorFragment : TrailSenseReactiveFragment(R.layout.activity_navigator
         }
     }
 
-    private fun useNavigationPicker(gps: IGPS, compass: ICompass, declination: Float): () -> Unit {
+    private fun useNavigationPicker(gps: IGPS, declination: Float): () -> Unit {
         val context = useAndroidContext()
         val prefs = useService<UserPreferences>()
         val navigator = useService<Navigator>()
-        return useCallback<Unit>(context, gps, compass, declination, prefs, navigator) {
-            val picker = NavigationPicker(this, navigator, prefs, gps, compass, declination)
+        return useCallback<Unit>(context, gps, declination, prefs, navigator) {
+            val picker = NavigationPicker(this, navigator, prefs, gps, declination)
             picker.show()
         }
     }
@@ -392,7 +387,6 @@ class NavigatorFragment : TrailSenseReactiveFragment(R.layout.activity_navigator
     }
 
     companion object {
-        const val ARG_NAVIGATION_STARTED = "navigation_started"
         private const val RADAR_INVALIDATION_INTERVAL = 1000L
     }
 }

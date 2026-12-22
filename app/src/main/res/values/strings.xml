@@ -107,7 +107,6 @@
     <string name="pref_field_guide_name_display" translatable="false">pref_field_guide_name_display</string>
     <string name="common_name">Common name</string>
     <string name="both_names">Both names</string>
-    <string name="beacon_invalid_name">Invalid name</string>
     <string name="beacon_comment">Notes (Optional)</string>
     <!--Weather Tab-->
     <string name="units_hpa">hPa</string>
@@ -238,10 +237,6 @@
     <string name="calibrate">Calibrate</string>
     <string name="calibrate_compass_dialog_title">Calibrate compass</string>
     <string name="calibrate_compass_dialog_content">Rotate your phone in a figure 8 pattern or in all directions several times, click %s when finished.</string>
-    <string name="calibrate_compass_on_navigate_dialog_content">Rotate your phone in a figure 8 pattern or in all directions several times, click %s when finished.
-\n
-\nThis alert can be disabled in the app settings.</string>
-    <string name="do_not_ask_again">Do not ask again</string>
     <string name="compass_reported_accuracy">Reported accuracy: %s</string>
     <string name="compass_accuracy_improved">Compass accuracy improved to %s</string>
     <!--Settings - Sensors - GPS-->
@@ -281,7 +276,6 @@
     <string name="pref_num_visible_beacons_title">Nearby beacons</string>
     <string name="pref_display_multi_beacons_summary">Show closest beacons on the compass</string>
     <string name="pref_nearby_linear_only_title">Only show nearby beacons on linear compass</string>
-    <string name="pref_show_calibrate_on_navigate_dialog_title">Calibrate before navigating</string>
     <string name="pref_max_beacon_distance_title">Nearby beacon distance</string>
     <string name="pref_navigation_draw_compass_dial_bezel_title">Show compass dial bezel</string>
     <string name="pref_navigation_draw_compass_dial_bezel_summary">Draw degree markings around the compass dial</string>
@@ -376,7 +370,6 @@
     <string name="pref_calibrate_compass_btn" translatable="false">pref_calibrate_compass_btn</string>
     <string name="pref_app_version" translatable="false">pref_app_version</string>
     <string name="pref_category_licenses" translatable="false">pref_category_licenses</string>
-    <string name="pref_show_calibrate_on_navigate_dialog" translatable="false">pref_show_calibrate_on_navigate_dialog</string>
     <string name="pref_github" translatable="false">pref_github</string>
     <string name="pref_email" translatable="false">pref_email</string>
     <string name="pref_temperature_units" translatable="false">pref_temperature_units</string>
@@ -546,6 +539,9 @@
     <string name="pref_backtrack_stop_automatic_only" translatable="false">pref_backtrack_stop_automatic_only</string>
     <string name="backtrack_stop_automatic_only">Only if started automatically</string>
     <string name="backtrack_automation">Backtrack automation</string>
+    <string name="pref_backtrack_keep_automated" translatable="false">pref_backtrack_keep_automated</string>
+    <string name="pref_backtrack_keep_automated_title">Keep automatic paths</string>
+    <string name="pref_backtrack_keep_automated_summary">Otherwise, paths started automatically are deleted after the Backtrack history</string>
     <string name="pref_show_backtrack_automation_prompt" translatable="false">pref_show_backtrack_automation_prompt</string>
     <string name="backtrack_automation_prompt_message">Automatically record your route with Backtrack while navigating?</string>
     <string name="no_thanks">No thanks</string>
@@ -1391,6 +1387,7 @@
     <string name="astronomy_set">Set</string>
     <!--    as in sun / moon rise-->
     <string name="astronomy_rise">Rise</string>
+    <string name="astronomy_rise_set_direction">Rise / set direction</string>
     <string name="horizon">Horizon</string>
     <string name="offline_maps_summary">Use photos, PDFs, and map files offline</string>
     <string name="photo_map_disclaimer">Always carry a physical map for backup and verify the accuracy of Trail Sense.\n\nMap files are not included with Trail Sense and must be downloaded or calibrated from a photo. You can find maps to download at https://kylecorry.com/Trail-Sense/offline_maps.html</string>
@@ -1706,6 +1703,9 @@
     <string name="distance_to_path_end">%s to end</string>
     <string name="path_length_description">%s long</string>
     <string name="nothing_nearby">Nothing nearby</string>
+    <string name="retrace_your_steps">Retrace your steps</string>
+    <string name="follow_backtrack_path">Follow Backtrack path</string>
+    <string name="recorded_time_ago">Recorded %s ago</string>
     <string name="navigation_menu">Show Navigate menu</string>
     <string name="navigation_menu_description">Otherwise, the navigate button opens Beacons</string>
     <string name="pref_navigation_show_menu" translatable="false">pref_navigation_show_menu</string>
