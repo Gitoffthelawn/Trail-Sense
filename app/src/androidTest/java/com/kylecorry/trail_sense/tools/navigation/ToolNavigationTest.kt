@@ -1,7 +1,12 @@
 package com.kylecorry.trail_sense.tools.navigation
 
+import android.app.Notification
 import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.shared.alerts.AlertMode
+import com.kylecorry.trail_sense.shared.automations.AutomationRepo
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.tools.paths.domain.PathOwner
 import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
@@ -15,17 +20,30 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickRightToolbarB
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.doesNotHaveText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isChecked
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isNotChecked
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.longClick
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.optional
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
+import com.kylecorry.trail_sense.test_utils.TestUtils.waitFor
 import com.kylecorry.trail_sense.test_utils.TestData
 import com.kylecorry.trail_sense.test_utils.TestUtils.back
 import com.kylecorry.trail_sense.test_utils.TestUtils.context
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
+import com.kylecorry.trail_sense.test_utils.notifications.notification
+import com.kylecorry.trail_sense.tools.navigation.infrastructure.alerts.NavigationAlerter
+import com.kylecorry.trail_sense.tools.navigation.infrastructure.background.BackgroundNavigationAlerter
+import com.kylecorry.trail_sense.tools.paths.infrastructure.BacktrackAutomations
+import com.kylecorry.trail_sense.tools.paths.infrastructure.alerts.BacktrackAlerter
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeFalse
 import org.junit.Test
 import java.time.Instant
@@ -325,6 +343,215 @@ class ToolNavigationTest : ToolTestBase(Tools.NAVIGATION, Coordinate(42.03, -71.
         hasText(R.id.navigation_sheet_title, "Camp")
         hasText(R.id.navigation_primary_stat, "0.69 mi", childId = R.id.stat_value)
         doesNotHaveText("Summit")
+    }
+
+    @Test
+    fun canTurnOnBackgroundNavigationAndBacktrackOnTheFirstNavigation() {
+        openWithNavigationOptions()
+
+        navigateToBeacon("Camp")
+        hasText(string(R.string.navigation_options))
+        isNotChecked(R.id.background_navigation_switch)
+        isNotChecked(R.id.backtrack_switch)
+        click(R.id.background_navigation_switch)
+        click(R.id.backtrack_switch)
+        click(string(R.string.done))
+
+        hasBackgroundGuidance("Camp", Regex("0° N • 0\\.69 mi • .+ \\(\\d+:\\d+ [AP]M\\)"))
+        waitFor(10000) { notification(BacktrackAlerter.NOTIFICATION_ID) }
+        assertEquals(2, enabledBacktrackAutomations())
+        assertTrue(UserPreferences(context).paths.stopOnlyAutomaticBacktrack)
+
+        cancelNavigation()
+        not(waitForTime = 10000) { notification(BackgroundNavigationAlerter.NOTIFICATION_ID) }
+        not(waitForTime = 10000) { notification(BacktrackAlerter.NOTIFICATION_ID) }
+
+        navigateToBeacon("Camp")
+        hasBackgroundGuidance("Camp", Regex("0° N • 0\\.69 mi • .+"))
+        doesNotHaveText(string(R.string.navigation_options))
+        cancelNavigation()
+    }
+
+    @Test
+    fun dismissingTheNavigationOptionsKeepsTheSettings() {
+        openWithNavigationOptions()
+
+        navigateToBeacon("Camp")
+        hasText(string(R.string.navigation_options))
+        click(R.id.background_navigation_switch)
+        click(R.id.backtrack_switch)
+        back(requireSuccess = false)
+
+        not { hasText(string(R.string.navigation_options), waitForTime = 0) }
+        hasText(R.id.navigation_sheet_title, "Camp")
+        assertFalse(UserPreferences(context).navigation.isBackgroundNavigationEnabled)
+        assertEquals(0, enabledBacktrackAutomations())
+        cancelNavigation()
+
+        navigateToBeacon("Camp")
+        hasText(R.id.navigation_sheet_title, "Camp")
+        doesNotHaveText(string(R.string.navigation_options))
+    }
+
+    @Test
+    fun navigationOptionsHideBacktrackWhenItIsAlreadyAutomated() {
+        openWithNavigationOptions {
+            UserPreferences(context).navigation.isBackgroundNavigationEnabled = true
+            runBlocking { getAppService<AutomationRepo>().setEnabled(BacktrackAutomations.start, true) }
+        }
+
+        navigateToBeacon("Camp")
+        isChecked(R.id.background_navigation_switch)
+        not { isVisible(R.id.backtrack_switch, waitForTime = 0) }
+        click(R.id.background_navigation_switch)
+        click(string(R.string.done))
+
+        not(waitForTime = 10000) { notification(BackgroundNavigationAlerter.NOTIFICATION_ID) }
+        assertEquals(1, enabledBacktrackAutomations())
+        cancelNavigation()
+    }
+
+    @Test
+    fun backgroundNavigationOnlyShowsTheDirectionOfABearing() {
+        assumeFalse(isStagingBuild)
+        relaunchTool { UserPreferences(context).navigation.isBackgroundNavigationEnabled = true }
+
+        click(R.id.beaconBtn)
+        click(R.id.navigation_picker_bearing)
+        click(R.id.manual_bearing)
+        input(R.id.bearing, "90")
+        clickOk()
+        clickOk()
+
+        waitFor(10000) {
+            val extras = notification(BackgroundNavigationAlerter.NOTIFICATION_ID).notification.notification.extras
+            assertEquals(string(R.string.bearing), extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+            assertEquals("90° E", extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+            assertEquals(null, extras.getCharSequence(Notification.EXTRA_SUB_TEXT))
+        }
+        cancelNavigation()
+    }
+
+    @Test
+    fun backgroundNavigationFollowsAPathAsTheManualLocationChanges() {
+        assumeFalse(isStagingBuild)
+        relaunchTool {
+            UserPreferences(context).navigation.isBackgroundNavigationEnabled = true
+            TestData.addPath(
+                "Loop Trail",
+                listOf(
+                    PathPoint(0, 0, Coordinate(42.03, -71.97)),
+                    PathPoint(0, 0, Coordinate(42.05, -71.97))
+                )
+            )
+        }
+
+        click(R.id.beaconBtn)
+        openFromPicker(R.id.navigation_picker_paths)
+        click("Loop Trail")
+        click(R.id.path_direction_to_end)
+        hasBackgroundGuidance("Loop Trail", Regex("0° N • 1\\.38 mi • .+"))
+        assertEquals(0, backgroundProgress())
+
+        UserPreferences(context).gps.locationOverride = Coordinate(42.04, -71.97)
+        hasBackgroundGuidance("Loop Trail", Regex("0° N • 0\\.69 mi • .+"))
+        assertEquals(50, backgroundProgress())
+        cancelNavigation()
+    }
+
+    @Test
+    fun alertsWhenOffTrackAndOnArrival() {
+        assumeFalse(isStagingBuild)
+        relaunchTool {
+            UserPreferences(context).navigation.offTrackAlertMode = AlertMode.Alarm
+            TestData.addPath(
+                "Loop Trail",
+                listOf(
+                    PathPoint(0, 0, Coordinate(42.03, -71.97)),
+                    PathPoint(0, 0, Coordinate(42.05, -71.97))
+                )
+            )
+        }
+
+        click(R.id.beaconBtn)
+        openFromPicker(R.id.navigation_picker_paths)
+        click("Loop Trail")
+        click(R.id.path_direction_to_end)
+        hasText(R.id.navigation_sheet_title, "Loop Trail")
+        moveTo(Coordinate(42.04, -71.97))
+        hasText(R.id.navigation_primary_stat, "0.69 mi", childId = R.id.stat_value)
+
+        // 0.002 degrees of longitude is 165 m (543 ft) at this latitude
+        moveTo(Coordinate(42.04, -71.968))
+        hasText(R.id.navigation_subtitle, Regex("Off track • 54\\d ft away"))
+        hasAlert(
+            NavigationAlerter.OFF_TRACK_NOTIFICATION_ID,
+            NavigationToolRegistration.NOTIFICATION_CHANNEL_OFF_TRACK_ALARM,
+            "Off track",
+            Regex("Loop Trail • 54\\d ft away")
+        )
+
+        moveTo(Coordinate(42.041, -71.97))
+        not(waitForTime = 10000) { notification(NavigationAlerter.OFF_TRACK_NOTIFICATION_ID) }
+        not { isVisible(R.id.navigation_subtitle, waitForTime = 0) }
+
+        moveTo(Coordinate(42.0499, -71.97))
+        hasAlert(
+            NavigationAlerter.ARRIVED_NOTIFICATION_ID,
+            NavigationToolRegistration.NOTIFICATION_CHANNEL_ARRIVED_ALERT,
+            "Arrived",
+            Regex("Loop Trail")
+        )
+        hasText(R.id.navigation_sheet_title, "Loop Trail")
+
+        cancelNavigation()
+        not(waitForTime = 10000) { notification(NavigationAlerter.ARRIVED_NOTIFICATION_ID) }
+    }
+
+    private fun moveTo(location: Coordinate) {
+        UserPreferences(context).gps.locationOverride = location
+    }
+
+    private fun hasAlert(id: Int, channel: String, title: String, text: Regex) {
+        waitFor(10000) {
+            val alert = notification(id).notification.notification
+            assertEquals(channel, alert.channelId)
+            assertEquals(title, alert.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+            val actual = alert.extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+            assertTrue(actual, text.matches(actual))
+        }
+    }
+
+    private fun backgroundProgress(): Int {
+        return notification(BackgroundNavigationAlerter.NOTIFICATION_ID).notification.notification.extras
+            .getInt(Notification.EXTRA_PROGRESS)
+    }
+
+    private fun openWithNavigationOptions(beforeLaunch: () -> Unit = {}) {
+        assumeFalse(isStagingBuild)
+        relaunchTool {
+            seedBeacons()
+            UserPreferences(context).navigation.showNavigationOptions = true
+            beforeLaunch()
+        }
+    }
+
+    private fun hasBackgroundGuidance(title: String, text: Regex) {
+        waitFor(10000) {
+            val extras = notification(BackgroundNavigationAlerter.NOTIFICATION_ID).notification.notification.extras
+            assertEquals(title, extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+            val actual = extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+            assertTrue(actual, text.matches(actual))
+            assertEquals(
+                string(R.string.manual_location),
+                extras.getCharSequence(Notification.EXTRA_SUB_TEXT).toString()
+            )
+        }
+    }
+
+    private fun enabledBacktrackAutomations(): Int = runBlocking {
+        val rules = getAppService<AutomationRepo>().getAll().first()
+        listOf(BacktrackAutomations.start, BacktrackAutomations.stop).count { it in rules }
     }
 
     private fun cancelNavigation() {

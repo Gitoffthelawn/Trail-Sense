@@ -21,11 +21,14 @@
 - Navigation: performance improvements
 - Navigation: redesigned layout, with elevation and speed in a top bar and more degree marks on the compass
 - Navigation: new Navigate menu to choose beacons, paths, or a bearing, start or stop Backtrack, retrace your steps, and pick from nearby beacons and paths (the menu can be turned off in Settings > Navigation)
+- Navigation: background navigation shows directions in a notification while you navigate, and the first navigation asks if you want to turn on background navigation and automatic Backtrack
+- Navigation: alerts when you arrive (on by default) or go off track (off by default), with a check mark on arrival and your distance from the path in the navigation panel
 - Navigation: removed the reminder to calibrate the compass when you start navigating
 - Paths: Backtrack can start and stop automatically with navigation (automatically started paths are temporary unless you choose to keep them)
 - Beacons: attach photos to beacons
 - Beacons: a name is no longer required
 - Augmented reality: the sun and moon are hidden below the horizon when "Show below horizon" is off (thanks to @islam-engineer for the contribution)
+- Map: snap measurements and new paths to the paths and roads on your trail maps
 - Map: increased basemap resolution
 - Map: faster loading, lower memory use, and faster drawing of map layers, especially the elevation, hillshade, slope, contour, and lunar eclipse layers
 - Map: slope, aspect, and ruggedness layers are more accurate when zoomed in and only show when zoomed in enough to be useful, and their High resolution setting was removed
@@ -35,6 +38,7 @@
 - Offline maps: fixed a crash when adding a map and leaving the screen before it finished
 - Offline maps: redesigned the trail map style with smoother trails, clearer trail and river names, clearer protected area borders, and new markers for cliffs, bridges, fords, intermittent streams, and fixed ropes
 - Offline maps: faster trail map drawing and tile loading
+- Offline maps: the photo map you are calibrating is hidden when picking a location from the map
 - Offline maps: removed creating blank maps
 - Packing lists: clear packed amounts from a list's menu on the Packing Lists screen (thanks to @Aerososec for the contribution)
 - Quick actions: reorder your selected quick actions in Settings > Tools > Quick actions (thanks to @Aerososec for the contribution)
@@ -42,6 +46,9 @@
 - White noise: play several sounds together with a volume for each, and a new volume slider
 - White noise: reduced battery usage
 - White noise: save mixes of sounds, with a few included to start
+- Field guide: see a chart of your sightings by month on each page
+- Field guide: the Record Sighting quick action lists the pages with the most recent sightings
 - Field guide: removed the built-in pages (pages with sightings are copied to your own pages)
+- Alerts: choose Off, Send notification, or Sound alarm in one setting for storm, sunset, and sunrise alerts, and Send notification or Sound alarm for distance alerts, turn back alerts, and the water boil timer
 - Memory: caches are cleared when Android requests memory to be freed
 - Performance: faster loading of images and photo maps
