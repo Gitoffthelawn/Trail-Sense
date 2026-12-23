@@ -1,6 +1,7 @@
 package com.kylecorry.trail_sense.tools.navigation.infrastructure
 
 import android.content.Context
+import androidx.annotation.StringRes
 import com.kylecorry.luna.text.toFloatCompat
 import com.kylecorry.luna.text.toIntCompat
 import com.kylecorry.andromeda.preferences.BooleanPreference
@@ -9,11 +10,13 @@ import com.kylecorry.andromeda.preferences.StringEnumPreference
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.sol.units.DistanceUnits
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.shared.preferences.AlertModePreference
 import com.kylecorry.trail_sense.tools.navigation.infrastructure.ICompassStylePreferences
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.tools.navigation.domain.Destination
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
+import java.time.Duration
 
 class NavigationPreferences(private val context: Context) : ICompassStylePreferences {
 
@@ -32,6 +35,53 @@ class NavigationPreferences(private val context: Context) : ICompassStylePrefere
 
     val keepScreenUnlockedWhileOpen: Boolean
         get() = screenLockMode == ScreenLockMode.WhileOpen
+
+    var showNavigationOptions by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_show_navigation_options),
+        true
+    )
+
+    var isBackgroundNavigationEnabled by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_background_navigation_enabled),
+        false
+    )
+
+    var backgroundNavigationInterval: Duration
+        get() = cache.getDuration(context.getString(R.string.pref_background_navigation_interval))
+            ?: Duration.ofMinutes(1)
+        set(value) {
+            cache.putDuration(context.getString(R.string.pref_background_navigation_interval), value)
+        }
+
+    val lowPowerModeDisablesBackgroundNavigation by BooleanPreference(
+        cache,
+        context.getString(R.string.pref_low_power_mode_background_navigation),
+        false
+    )
+
+    var arrivedAlertMode by AlertModePreference(
+        cache,
+        context.getString(R.string.pref_navigation_arrived_alert),
+        context.getString(R.string.pref_navigation_arrived_alert_use_alarm),
+        enabledByDefault = true
+    )
+
+    var arrivalDistance: Distance
+        get() = getDistance(R.string.pref_navigation_arrival_distance)
+        set(value) = putDistance(R.string.pref_navigation_arrival_distance, value)
+
+    var offTrackAlertMode by AlertModePreference(
+        cache,
+        context.getString(R.string.pref_navigation_off_track_alert),
+        context.getString(R.string.pref_navigation_off_track_alert_use_alarm),
+        enabledByDefault = false
+    )
+
+    var offTrackDistance: Distance
+        get() = getDistance(R.string.pref_navigation_off_track_distance)
+        set(value) = putDistance(R.string.pref_navigation_off_track_distance, value)
 
     override val useLinearCompass: Boolean
         get() = cache.getBoolean(context.getString(R.string.pref_show_linear_compass)) ?: true
@@ -162,6 +212,14 @@ class NavigationPreferences(private val context: Context) : ICompassStylePrefere
             )
         }
 
+    private fun getDistance(@StringRes key: Int): Distance {
+        return Distance.meters(cache.getFloat(context.getString(key)) ?: DEFAULT_ALERT_DISTANCE_METERS)
+    }
+
+    private fun putDistance(@StringRes key: Int, distance: Distance) {
+        cache.putFloat(context.getString(key), distance.meters().value)
+    }
+
     enum class ScreenLockMode(val id: String) {
         Never("never"),
         WhileNavigating("navigating"),
@@ -173,5 +231,9 @@ class NavigationPreferences(private val context: Context) : ICompassStylePrefere
         GPS,
         CurrentPace,
         AveragePace
+    }
+
+    private companion object {
+        const val DEFAULT_ALERT_DISTANCE_METERS = 50f
     }
 }

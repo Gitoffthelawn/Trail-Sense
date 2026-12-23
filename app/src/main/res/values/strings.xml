@@ -542,9 +542,6 @@
     <string name="pref_backtrack_keep_automated" translatable="false">pref_backtrack_keep_automated</string>
     <string name="pref_backtrack_keep_automated_title">Keep automatic paths</string>
     <string name="pref_backtrack_keep_automated_summary">Otherwise, paths started automatically are deleted after the Backtrack history</string>
-    <string name="pref_show_backtrack_automation_prompt" translatable="false">pref_show_backtrack_automation_prompt</string>
-    <string name="backtrack_automation_prompt_message">Automatically record your route with Backtrack while navigating?</string>
-    <string name="no_thanks">No thanks</string>
     <string name="pref_backtrack_enabled_summary">Record location history</string>
     <string name="pref_backtrack_frequency" translatable="false">pref_backtrack_frequency_seconds</string>
     <string name="pref_backtrack_frequency_title">Backtrack interval</string>
@@ -792,6 +789,48 @@
     <string name="moved_to">Moved to %s</string>
     <string name="preview">Preview</string>
     <string name="map_perspective_instructions">Outline the map</string>
+    <string name="pref_show_navigation_options" translatable="false">pref_show_navigation_options</string>
+    <string name="navigation_options">Navigation options</string>
+    <string name="navigation_options_backtrack_description">Record your route automatically while you navigate</string>
+    <string name="background_navigation">Background navigation</string>
+    <string name="background_navigation_description">Show directions in a notification while you navigate. Uses more battery.</string>
+    <string name="background_navigation_no_permission">Background navigation requires location permission to run</string>
+    <string name="pref_background_navigation_enabled" translatable="false">pref_background_navigation_enabled</string>
+    <string name="pref_background_navigation_interval" translatable="false">pref_background_navigation_interval</string>
+    <string name="pref_background_navigation_interval_holder" translatable="false">pref_background_navigation_interval_holder</string>
+    <string name="pref_background_navigation_interval_title">Update interval</string>
+    <string name="pref_low_power_mode_background_navigation" translatable="false">pref_low_power_mode_background_navigation</string>
+    <string name="pref_low_power_mode_background_navigation_title">Pause in power saving mode</string>
+    <string name="pref_navigation_arrived_alert" translatable="false">pref_navigation_arrived_alert</string>
+    <string name="pref_navigation_arrived_alert_use_alarm" translatable="false">pref_navigation_arrived_alert_use_alarm</string>
+    <string name="pref_navigation_arrived_alert_holder" translatable="false">pref_navigation_arrived_alert_holder</string>
+    <string name="pref_navigation_arrival_distance" translatable="false">pref_navigation_arrival_distance</string>
+    <string name="pref_navigation_off_track_alert" translatable="false">pref_navigation_off_track_alert</string>
+    <string name="pref_navigation_off_track_alert_use_alarm" translatable="false">pref_navigation_off_track_alert_use_alarm</string>
+    <string name="pref_navigation_off_track_alert_holder" translatable="false">pref_navigation_off_track_alert_holder</string>
+    <string name="pref_navigation_off_track_distance" translatable="false">pref_navigation_off_track_distance</string>
+    <string name="pref_sunset_alert_mode_holder" translatable="false">pref_sunset_alert_mode_holder</string>
+    <string name="pref_sunrise_alert_mode_holder" translatable="false">pref_sunrise_alert_mode_holder</string>
+    <string name="pref_storm_alert_mode_holder" translatable="false">pref_storm_alert_mode_holder</string>
+    <string name="pref_distance_alert_mode_holder" translatable="false">pref_distance_alert_mode_holder</string>
+    <string name="pref_turn_back_alert_mode_holder" translatable="false">pref_turn_back_alert_mode_holder</string>
+    <string name="pref_water_boil_timer_alert_mode_holder" translatable="false">pref_water_boil_timer_alert_mode_holder</string>
+    <!--Shown when the user reaches the end of the path or the beacon they are navigating to-->
+    <string name="navigation_arrived">Arrived</string>
+    <string name="navigation_arrival_distance">Arrival distance</string>
+    <string name="navigation_arrival_distance_description">How close you must be to the destination to arrive</string>
+    <!--Shown when the user is too far from the path or bearing line they are following-->
+    <string name="navigation_off_track">Off track</string>
+    <string name="navigation_off_track_distance">Off track distance</string>
+    <string name="navigation_off_track_distance_description">How far you can be from a path or a locked bearing before you are off track</string>
+    <string name="navigation_alerts_background_description">To get alerts when Trail Sense isn\'t open, turn on background navigation</string>
+    <!--Options for what an alert does. The other option is Off.-->
+    <string name="alert_mode_notification">Send notification</string>
+    <string name="alert_mode_alarm">Sound alarm</string>
+    <string name="waiting_for_location">Waiting for location</string>
+    <string name="manual_location">Manual location</string>
+    <!-- %s is the time of the last GPS fix (ex. 5:00 PM) -->
+    <string name="updated_time_format">Updated %s</string>
     <string name="pref_navigation_lock_screen_mode" translatable="false">pref_navigation_lock_screen_mode</string>
     <string name="pref_navigation_lock_screen_title">Show on lock screen</string>
     <string name="pref_navigation_lock_screen_while_navigating">While navigating</string>
@@ -1703,6 +1742,7 @@
     <string name="distance_to_path_end">%s to end</string>
     <string name="path_length_description">%s long</string>
     <string name="nothing_nearby">Nothing nearby</string>
+    <string name="map_snap_to_trail_map">Snap to trail map</string>
     <string name="retrace_your_steps">Retrace your steps</string>
     <string name="follow_backtrack_path">Follow Backtrack path</string>
     <string name="recorded_time_ago">Recorded %s ago</string>
@@ -1875,6 +1915,8 @@
     <string name="record_sighting">Record sighting</string>
     <string name="harvested">Harvested</string>
     <string name="sightings">Sightings</string>
+    <string name="recent_sightings">Recent sightings</string>
+    <string name="categories">Categories</string>
     <string name="sightings_count">Sightings (%d)</string>
     <string name="show_on_map">Show on map</string>
     <string name="safe_mode_toast">Crashes detected, disabling some features for a few seconds.</string>
@@ -1885,6 +1927,7 @@
     <string name="pref_high_detail_mode_summary">Loads more tiles for higher quality. Uses more memory.</string>
     <string name="pref_map_keep_unlocked" translatable="false">pref_map_keep_unlocked</string>
     <string name="pref_map_high_detail_mode" translatable="false">pref_map_high_detail_mode</string>
+    <string name="pref_map_snap_to_trail_map" translatable="false">pref_map_snap_to_trail_map</string>
     <string name="pref_show_zoom_buttons" translatable="false">pref_show_zoom_buttons</string>
     <string name="pref_show_zoom_buttons_title">Show zoom buttons</string>
     <string name="pref_navigation_high_detail_mode" translatable="false">pref_navigation_high_detail_mode</string>
@@ -1896,13 +1939,6 @@
     <string name="pref_astronomy_use_alarm_for_sunrise_alert" translatable="false">pref_astronomy_use_alarm_for_sunrise_alert</string>
     <string name="pref_weather_use_alarm_for_storm_alert" translatable="false">pref_weather_use_alarm_for_storm_alert</string>
     <string name="pref_weather_mute_storm_alarm_at_night" translatable="false">pref_weather_mute_storm_alarm_at_night</string>
-    <string name="use_alarm_for_distance_alert">Use alarm for distance alert</string>
-    <string name="use_alarm_for_turn_back_alert">Use alarm for turn back alert</string>
-    <string name="use_alarm_for_water_boil_timer">Use alarm for water boil timer</string>
-    <string name="use_alarm_for_storm_alert">Use alarm for storm alert</string>
-    <string name="use_alarm_for_sunset_alert">Use alarm for sunset alert</string>
-    <string name="use_alarm_for_sunrise_alert">Use alarm for sunrise alert</string>
-    <string name="alarm_description">Plays a sound even if media and notifications are muted</string>
     <string name="mute_alarm_at_night">Mute alarm at night</string>
     <!--Start to end time (ex. 8AM to 8PM)-->
     <string name="alarm_time_range">Only plays from %1$s to %2$s</string>
