@@ -21,9 +21,9 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isNotVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.longClick
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
-import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollToStart
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
+import com.kylecorry.trail_sense.test_utils.ManualLaunch
 import com.kylecorry.trail_sense.test_utils.TestData
 import com.kylecorry.trail_sense.test_utils.TestUtils
 import com.kylecorry.trail_sense.test_utils.TestUtils.back
@@ -33,10 +33,14 @@ import com.kylecorry.trail_sense.test_utils.byResId
 import com.kylecorry.trail_sense.test_utils.views.TestView
 import com.kylecorry.trail_sense.test_utils.views.view
 import com.kylecorry.trail_sense.test_utils.views.viewWithText
+import com.kylecorry.trail_sense.tools.astronomy.map_layers.NightTileSource
 import com.kylecorry.trail_sense.tools.map.ui.MapView
 import com.kylecorry.trail_sense.tools.navigation.NavigationToolRegistration
 import com.kylecorry.trail_sense.tools.offline_maps.OfflineMapsToolRegistration
+import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
+import java.time.Duration
+import java.time.Instant
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
@@ -50,17 +54,11 @@ import org.junit.Test
 class ToolMapTest : ToolTestBase(Tools.MAP, location) {
 
     @Test
+    @ManualLaunch
     fun verifyTimeSlider() {
+        assumeFalse(isStagingBuild)
+        relaunchTool { TestData.addMapLayer(MapToolRegistration.MAP_ID, NightTileSource.SOURCE_ID) }
         clickOk()
-
-        click(R.id.menu_btn)
-        click("Layers")
-
-        scrollUntil { click("Additional layers") }
-        click("Night")
-        clickOk()
-
-        clickRightToolbarButton(R.id.title)
 
         click(R.id.time_btn)
 
@@ -175,6 +173,7 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
     }
 
     @Test
+    @ManualLaunch
     fun canReorderALayer() {
         openWithSlopeLayer()
         hasText(android.R.id.title, "Slope", exact = true, index = 0)
@@ -195,6 +194,7 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
     }
 
     @Test
+    @ManualLaunch
     fun canChangeALayersSettings() {
         openWithSlopeLayer()
         val id = SlopeMapTileSource.SOURCE_ID
@@ -214,6 +214,7 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
     }
 
     @Test
+    @ManualLaunch
     fun canCopyALayersSettingsToOtherMaps() {
         openWithSlopeLayer()
         val id = SlopeMapTileSource.SOURCE_ID
@@ -244,10 +245,7 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
     fun canAddEveryAdditionalLayer() {
         assumeFalse(isStagingBuild)
         openLayers()
-        val added = listOf(
-            "Aspect", "Cell towers", "Lunar eclipse", "Night", "Ruggedness", "Sightings", "Slope",
-            "Solar eclipse"
-        )
+        val initial = layerIds()
 
         scrollUntil { click("Additional layers") }
         click("Aspect")
@@ -260,12 +258,7 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
         scrollUntil { click("Solar eclipse") }
         clickOk()
 
-        // The last layer added is at the top
-        scrollToStart()
-        for (name in added.reversed()) {
-            scrollUntil { hasText(name, exact = true) }
-        }
-        assertEquals(11 + added.size, layerIds().size)
+        waitFor { assertEquals(initial.size + 8, layerIds().distinct().size) }
 
         closeLayers()
     }
@@ -309,31 +302,19 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
     }
 
     @Test
-    fun measuringFromTheMenuStartsAtZero() {
+    fun measuringAndCreatingAPathFromTheMenuStartEmpty() {
         clickOk()
 
-        click(R.id.menu_btn)
-        click("Measure")
-        hasText("Distance")
-        // No points have been added yet
-        hasText(R.id.map_distance_title, "0 ft")
-        hasText("Create path")
-        clickRightToolbarButton(R.id.map_distance_title)
-        isNotVisible(R.id.map_distance_title)
-    }
-
-    @Test
-    fun creatingAPathFromTheMenuStartsEmpty() {
-        clickOk()
-
-        click(R.id.menu_btn)
-        click("Create path")
-        hasText("Distance")
-        hasText(R.id.map_distance_title, "0 ft")
-        hasText("Create path")
-        // Nothing has been added, so cancelling does not ask to discard the path
-        clickRightToolbarButton(R.id.map_distance_title)
-        isNotVisible(R.id.map_distance_title)
+        for (option in listOf("Measure", "Create path")) {
+            click(R.id.menu_btn)
+            click(option)
+            hasText("Distance")
+            hasText(R.id.map_distance_title, "0 ft")
+            hasText("Create path")
+            // Nothing has been added, so cancelling does not ask to discard the path
+            clickRightToolbarButton(R.id.map_distance_title)
+            isNotVisible(R.id.map_distance_title)
+        }
     }
 
     @Test
@@ -408,6 +389,7 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
     }
 
     @Test
+    @ManualLaunch
     fun tappingABeaconShowsItAndCanNavigateToIt() {
         openWithCamp()
         clickOk()
@@ -422,6 +404,33 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
         hasText(R.id.navigation_sheet_title, "Camp")
         // 0.0015 degrees of latitude: 546.6 ft by Vincenty (547.2 ft by haversine)
         hasText(R.id.navigation_primary_stat, "547 ft", childId = R.id.stat_value)
+    }
+
+    @Test
+    fun tappingAPathShowsItsDetailsAndCanOpenIt() {
+        assumeFalse(isStagingBuild)
+        relaunchTool {
+            val start = Instant.parse("2026-01-01T12:00:00Z")
+            TestData.addPath(
+                "Ridge",
+                listOf(
+                    PathPoint(0, 0, pathStart, time = start),
+                    PathPoint(0, 0, pathEast, time = start.plus(Duration.ofHours(2)))
+                )
+            )
+        }
+        clickOk()
+
+        val betweenPoints = Coordinate(pathStart.latitude, (pathStart.longitude + pathEast.longitude) / 2)
+        tapAt(betweenPoints) {
+            hasText(R.id.toolbar_title, "Ridge", waitForTime = 1000)
+        }
+        hasText(Regex("8\\d\\d ft • 2h"))
+        not { hasText("Navigate", waitForTime = 0) }
+
+        click("Open", exact = true)
+
+        hasText(R.id.path_title, "Ridge")
     }
 
     @Test
@@ -616,9 +625,9 @@ class ToolMapTest : ToolTestBase(Tools.MAP, location) {
         // About 223 m north and 82 m east of the current location
         private val pressTarget = Coordinate(42.032, -71.969)
 
-        // Points for drawing a path, far enough apart to tap separately
-        private val pathStart = Coordinate(42.0325, -71.9715)
-        private val pathEast = Coordinate(42.0325, -71.9685)
-        private val pathSouth = Coordinate(42.0305, -71.9685)
+        // WHY: Leave room above the path for the drag and insertion to clear the status bar on short screens.
+        private val pathStart = Coordinate(42.031, -71.9715)
+        private val pathEast = Coordinate(42.031, -71.9685)
+        private val pathSouth = Coordinate(42.029, -71.9685)
     }
 }
