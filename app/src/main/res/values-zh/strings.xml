@@ -243,7 +243,6 @@
     <string name="delete">删除</string>
     <string name="subtract">减去</string>
     <string name="add">添加</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s 前</string>
     <string name="pressure_format">%1$s %2$s</string>
     <string name="accuracy_distance_format">± %s</string>
     <string name="dash">-</string>
@@ -504,7 +503,6 @@
     <string name="pref_tiles_enabled_title">系统磁贴</string>
     <string name="location_not_mocked">使用实际位置</string>
     <string name="location_mocked">使用模拟位置</string>
-    <string name="pref_experimental_metal_direction_title">显示金属方向</string>
     <string name="privacy">隐私</string>
     <string name="pref_privacy_screenshot_protection_title">防止截屏</string>
     <string name="pref_flashlight_toggle_with_volume_title">用音量键切换</string>
@@ -767,8 +765,6 @@
     <string name="tool_temperature_estimation_title">温度预估</string>
     <string name="tool_temperature_estimation_description">预测不同海拔、风速和湿度的气温</string>
     <string name="pressure_tendency">趋势</string>
-    <string name="humidity_history">历史湿度 — 过去 %s</string>
-    <string name="temperature_history">历史温度 — 过去 %s</string>
     <string name="average_speed">平均速度</string>
     <string name="steps">步数</string>
     <string name="distance_alert">距离提醒</string>
@@ -1250,8 +1246,6 @@
     <string name="feet_per_second">英尺/秒</string>
     <string name="meters_per_second">米/秒</string>
     <string name="speed">速度</string>
-    <string name="climate_temperature_amount">气温：%s</string>
-    <string name="climate_precipitation_amount">月降水量：%s</string>
     <string name="source_era5">数据源：ERA5</string>
     <string name="source_merra_2">数据源：MERRA-2</string>
     <string name="climate_tropical_rainforest">热带雨林</string>
@@ -1628,27 +1622,18 @@
     <string name="use_app_theme_for_widgets_summary">小组件遵照应用的动态颜色设置而不是始终使用系统颜色</string>
     <string name="pref_release_notes_title">发行日志</string>
     <string name="medium">中</string>
-    <string name="weather_within_hours" tools:ignore="PluralsCandidate">%d 小时内</string>
-    <string name="weather_in_hour_range">%1$d 到 %2$d 小时内</string>
-    <string name="weather_likelihood_slight_chance">不太可能</string>
-    <string name="weather_likelihood_possible">可能</string>
-    <string name="weather_likelihood_likely">较有可能</string>
-    <string name="weather_likelihood_arrival">%1$s %2$s</string>
     <string name="weather_monitor_off_banner">天气监测程序关闭。不会在后台更新预报。</string>
     <string name="turn_on">打开</string>
     <string name="weather_updated_time_ago">%s 前更新</string>
     <string name="weather_not_enough_history">正在记录气压。预报需要读数的 %s。</string>
     <string name="typical_temperature_range">通常 %1$s 到 %2$s</string>
     <string name="dew_point_value">露点 %s</string>
-    <string name="seen_time_ago">%s 前见到</string>
     <string name="pressure_system_value">气压系统：%s</string>
     <string name="pressure_falling_fast">快速下降</string>
     <string name="pressure_falling">下降</string>
     <string name="pressure_steady">平稳</string>
     <string name="pressure_rising">上升</string>
     <string name="pressure_rising_fast">快速上升</string>
-    <string name="climate_wind_amount">风：来自 %2$s 的 %1$s</string>
-    <string name="climate_cloud_cover_amount">云层覆盖：%s</string>
     <string name="weather_readings_out_of_date">过去 %s 没有气压读数。预测将在下个读数后更新。</string>
     <string name="weather_partly_cloudy">局部多云</string>
     <string name="weather_time_range">%1$s – %2$s</string>

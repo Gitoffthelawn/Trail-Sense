@@ -11,7 +11,6 @@
     <string name="notification_storm_alert_text">Vihar közeledhet</string>
     <string name="storm_alerts">Vihar riasztások</string>
     <string name="alerts">Riasztások</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s óta</string>
     <string name="pressure_format">%1$s %2$s</string>
     <string name="pressure_tendency_format_2">%s / 3ó</string>
     <string name="stop">Stop</string>
@@ -307,7 +306,6 @@
     <string name="no_tides">Nincsenek árapályok</string>
     <string name="whistle_signal_acknowledged">Értettem</string>
     <string name="units">Mértékegységek</string>
-    <string name="pref_experimental_metal_direction_title">Fém irányának mutatása</string>
     <string name="pint_format">%s pt</string>
     <string name="elevation_history_length">Magasság előzmények hossza</string>
     <string name="difficulty">Nehézség</string>
@@ -435,7 +433,6 @@
     <string name="importing_map">Térkép importálása</string>
     <string name="pref_weather_show_detailed_icon_title">Színezett értesítésikon mutatása</string>
     <string name="whistle_signal_come_here">Gyere ide</string>
-    <string name="humidity_history">Páratartalom előzmények - elmúlt %s</string>
     <string name="preview">Előnézet</string>
     <string name="location_not_mocked">Valós hely használata</string>
     <string name="pref_flashlight_toggle_with_volume_summary">Míg a Trail Sense meg van nyitva</string>
@@ -668,7 +665,6 @@
     <string name="pref_show_last_signal_beacon_summary">Létrehoz egy jelzőpontot azon a helyen, ahol utoljára volt térerő</string>
     <string name="pref_default_path_color_title">Alapértelmezett ösvény szín</string>
     <string name="battery_history">Akkuelőzmények - elmúlt %s</string>
-    <string name="temperature_history">Hőmérséklet előzmények - elmúlt %s</string>
     <string name="weather_monitor">Időjárás megfigyelő</string>
     <string name="convert">Átalakítás</string>
     <string name="pref_barometer_info_summary">A nyomás eltérhet a közeli állomásokétól</string>
@@ -1217,8 +1213,6 @@
     <string name="feet_per_second">Láb per másodperc</string>
     <string name="meters_per_second">Méter per másodperc</string>
     <string name="speed">Sebesség</string>
-    <string name="climate_temperature_amount">Hőmérséklet: %s</string>
-    <string name="climate_precipitation_amount">Csapadék: havonta összesen %s</string>
     <string name="source_era5">Forrás: ERA5</string>
     <string name="source_merra_2">Forrás: MERRA-2</string>
     <string name="ballistic_coefficient">Ballisztikus együttható</string>

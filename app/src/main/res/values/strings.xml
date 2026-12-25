@@ -122,7 +122,6 @@
     <string name="recording">Recording</string>
     <string name="pressure_tendency_format_2">%s / 3h</string>
     <string name="pressure_format">%1$s %2$s</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s ago</string>
     <string name="alerts">Alerts</string>
     <string name="storm_alerts">Storm alerts</string>
     <string name="notification_storm_alert_text">A storm might be approaching</string>
@@ -254,6 +253,8 @@
     <string name="pref_elevation_override_title">Elevation override</string>
     <!--    The popup which appears when the elevation override is updated from the GPS or barometer-->
     <string name="elevation_override_updated_toast">Elevation override updated</string>
+    <!--    The popup which appears when the elevation override can't be updated because the GPS did not provide an elevation-->
+    <string name="gps_elevation_unavailable">GPS elevation unavailable</string>
     <string name="quick_action_recalibrate_altimeter">Recalibrate altimeter</string>
     <string name="recalibrating">Recalibrating</string>
     <!--    The content of the edit text dialog which pops up when the user clicks the set override from barometer button (asks user to enter the sea level pressure)-->
@@ -775,8 +776,6 @@
     <string name="whistle_signal_come_here">Come here</string>
     <string name="weather_monitor">Weather monitor</string>
     <string name="battery_history">Battery history - last %s</string>
-    <string name="humidity_history">Humidity history - last %s</string>
-    <string name="temperature_history">Temperature history - last %s</string>
     <string name="pref_barometer_info_holder" translatable="false">pref_barometer_info_holder</string>
     <string name="pref_barometer_info_summary">The pressure may differ from that of nearby stations</string>
     <string name="pref_barometer_pressure_smoothing" translatable="false">pref_barometer_pressure_smoothing</string>
@@ -860,8 +859,6 @@
     <string name="pref_privacy_settings" translatable="false">pref_privacy_settings</string>
     <string name="pref_theme_settings" translatable="false">pref_theme_settings</string>
     <string name="pref_unit_settings" translatable="false">pref_unit_settings</string>
-    <string name="pref_experimental_metal_direction" translatable="false">pref_experimental_metal_direction</string>
-    <string name="pref_experimental_metal_direction_title">Show metal direction</string>
     <string name="pref_large_tile_cache" translatable="false">pref_large_tile_cache</string>
     <string name="pref_large_tile_cache_title">Use large map tile cache</string>
     <string name="pref_plugins_enabled" translatable="false">pref_plugins_enabled</string>
@@ -1239,6 +1236,7 @@
     <string name="map_export_error">Unable to export map to the chosen file</string>
     <string name="point">Point</string>
     <string name="point_added">Point added to path</string>
+    <string name="point_not_added_no_gps_signal">Point not added, no GPS signal</string>
     <string name="tide_diurnal">Diurnal</string>
     <string name="tide_semidiurnal">Semidiurnal</string>
     <string name="frequency">Frequency</string>
@@ -1299,16 +1297,12 @@
     <string name="wind_speed">Wind speed</string>
     <!--As in, Precipitation Later-->
     <string name="later">Later</string>
-    <string name="weather_within_hours" tools:ignore="PluralsCandidate">within %d hours</string>
-    <!--Shown under a forecast condition, ex. Slight chance within 3 hours.-->
-    <string name="weather_likelihood_slight_chance">Slight chance</string>
-    <!--Shown under a forecast condition, ex. Possible within 3 hours.-->
-    <string name="weather_likelihood_possible">Possible</string>
-    <!--Shown under a forecast condition, ex. Likely within 3 hours.-->
-    <string name="weather_likelihood_likely">Likely</string>
-    <!--%1$s is how likely the weather is, ex. Likely. %2$s is when it arrives, ex. within 3 hours.-->
-    <string name="weather_likelihood_arrival">%1$s %2$s</string>
-    <string name="weather_in_hour_range">in %1$d to %2$d hours</string>
+    <!--A weather alert and its chance, ex. Storm, 36% chance.-->
+    <string name="weather_alert_chance">%1$s, %2$s chance</string>
+    <!--The chance of rain, ex. 10% rain.-->
+    <string name="weather_rain_chance">%s rain</string>
+    <!--The chance of snow, ex. 10% snow.-->
+    <string name="weather_snow_chance">%s snow</string>
     <string name="weather_time_range">%1$s – %2$s</string>
     <string name="weather_forecast">Forecast</string>
     <!--The weather monitor is the background process that records barometer readings to forecast the weather. It is not a physical device. Use the same name as the weather_monitor string.-->
@@ -1324,7 +1318,6 @@
     <!--The usual temperature range for this place and time of year, based on historic data. Not an example value. %1$s is the low and %2$s is the high, ex. Typical 40°F to 60°F.-->
     <string name="typical_temperature_range">Typical %1$s to %2$s</string>
     <string name="dew_point_value">Dew point %s</string>
-    <string name="seen_time_ago">Seen %s ago</string>
     <string name="pressure_system_value">Pressure system: %s</string>
     <string name="pressure_falling_fast">Falling fast</string>
     <string name="pressure_falling">Falling</string>
@@ -1874,10 +1867,12 @@
     <string name="feet_per_second">Feet per second</string>
     <string name="meters_per_second">Meters per second</string>
     <string name="speed">Speed</string>
-    <string name="climate_temperature_amount">Temperature: %s</string>
-    <string name="climate_precipitation_amount">Precipitation: %s monthly total</string>
-    <string name="climate_wind_amount">Wind: %1$s from %2$s</string>
-    <string name="climate_cloud_cover_amount">Cloud cover: %s</string>
+    <!-- %s is an amount of precipitation (ex. 3.7 in) -->
+    <string name="climate_monthly_total">%s monthly total</string>
+    <!-- %1$s is a wind speed (ex. 5 mph), %2$s is the direction it comes from (ex. NW) -->
+    <string name="climate_wind_value" translatable="false">%1$s %2$s</string>
+    <!-- Labels the part of a temperature chart that is below freezing -->
+    <string name="below_freezing">Below freezing</string>
     <string name="source_era5">Source: ERA5</string>
     <string name="source_merra_2">Source: MERRA-2</string>
     <string name="climate_tropical_monsoon">Tropical monsoon</string>
@@ -2004,6 +1999,16 @@
     <string name="sleep_sound_katydids">Katydids</string>
     <string name="sleep_sound_wind">Wind</string>
     <string name="sleep_sound_stream">Stream</string>
+    <string name="sleep_sounds_choose">Choose sounds</string>
+    <!-- The volume of every sleep sound together -->
+    <string name="sleep_sounds_all">All sounds</string>
+    <!-- Starts the sleep sounds -->
+    <string name="play">Play</string>
+    <!-- The sleep sounds are playing -->
+    <string name="sleep_sounds_playing">Playing</string>
+    <!-- %s is the time the sleep sounds stop (ex. 10:28 PM) -->
+    <string name="sleep_sounds_playing_until">Playing, stops at %s</string>
+    <string name="sleep_timer_change">Change sleep timer</string>
     <string name="sleep_mix">Mix</string>
     <string name="sleep_mix_custom">Custom</string>
     <string name="sleep_mix_new">New mix</string>
@@ -2029,6 +2034,8 @@
     <string name="color_gray">Gray</string>
     <string name="color_white">White</string>
     <string name="background_color">Background color</string>
+    <!-- A map layer switch. When on, the background color drawn behind a path follows its line style (ex. dots, dashes, arrows) instead of being a solid line. -->
+    <string name="match_background_to_line_style">Match background to line style</string>
     <string name="add_to_homescreen">Add to homescreen</string>
     <string name="battery_tip_disable_services">Disable services you aren\'t using.</string>
     <string name="battery_tip_airplane_mode">Turn on airplane mode to disable all wireless connections.</string>

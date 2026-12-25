@@ -6,13 +6,22 @@ import android.content.Context
 import android.graphics.Path
 import android.os.Build
 import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.annotation.DimenRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.updateLayoutParams
+import androidx.core.widget.TextViewCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.google.android.material.loadingindicator.LoadingIndicator
 import com.kylecorry.andromeda.alerts.Alerts
 import com.kylecorry.andromeda.core.system.Resources
 import com.kylecorry.andromeda.core.units.PixelCoordinate
+import com.kylecorry.andromeda.views.list.AndromedaListView
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.receivers.ServiceRestartAlerter
 import com.kylecorry.trail_sense.shared.logging.Logger
@@ -208,4 +217,39 @@ inline fun Service.tryStartForegroundOrNotify(action: () -> Int): Int {
 fun isForegroundServiceStartError(error: Exception): Boolean {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             (error is ForegroundServiceStartNotAllowedException || error is SecurityException)
+}
+
+/**
+ * Replaces the full width dividers with ones that are inset on both sides and only between items
+ */
+fun AndromedaListView.useInsetDividers(@DimenRes inset: Int) {
+    while (itemDecorationCount > 0) {
+        removeItemDecorationAt(0)
+    }
+    addItemDecoration(
+        MaterialDividerItemDecoration(context, MaterialDividerItemDecoration.VERTICAL).apply {
+            setDividerInsetStartResource(context, inset)
+            setDividerInsetEndResource(context, inset)
+            isLastItemDecorated = false
+        }
+    )
+}
+
+/**
+ * Styles each item's title and description like the RowTitle and SupportingText styles
+ */
+fun AndromedaListView.useRowTextStyles() {
+    addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+        override fun onChildViewAttachedToWindow(view: View) {
+            val title = view.findViewById<TextView>(com.kylecorry.andromeda.views.R.id.title)
+            TextViewCompat.setTextAppearance(title, com.google.android.material.R.style.TextAppearance_Material3_TitleMedium)
+
+            val description = view.findViewById<TextView>(com.kylecorry.andromeda.views.R.id.description)
+            TextViewCompat.setTextAppearance(description, com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
+            description.setTextColor(Resources.androidTextColorSecondary(context))
+            description.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = 0 }
+        }
+
+        override fun onChildViewDetachedFromWindow(view: View) = Unit
+    })
 }

@@ -6,50 +6,39 @@ import org.junit.jupiter.api.Test
 
 internal class ForecastTimelineLayoutSelectorTest {
 
-    private val selector = ForecastTimelineLayoutSelector(3, 1f)
+    private val layouts = ForecastTimelineLayoutSelector(1f).getLayouts()
 
     @Test
-    fun showsAtLeastOneEntryWithoutNamesWhenThereIsNoRoom() {
-        val layout = selector.getLayout(0f)
-
-        assertEquals(ForecastTimelineEntryLayout(showConditionNames = false, entriesPerPeriod = 1), layout)
+    fun showsMoreAsTheHeightGrows() {
+        assertEquals(
+            listOf(
+                Triple(0, 12f, 0f),
+                Triple(0, 16f, 0f),
+                Triple(0, 20f, 0f),
+                Triple(0, 28f, 0f),
+                Triple(0, 28f, 4f),
+                Triple(0, 28f, 4f),
+                Triple(1, 28f, 4f),
+                Triple(2, 28f, 4f)
+            ),
+            layouts.toSortedMap().values.map { Triple(it.conditionLines, it.iconSizeDp, it.iconMarginDp) }
+        )
     }
 
     @Test
-    fun showsOnlyTheEntriesThatFit() {
-        val heights = selector.getBreakpointHeights().sorted()
-
-        val entries = heights.drop(1).map { selector.getLayout(it).entriesPerPeriod }
-
-        assertEquals(listOf(1, 2, 3, 3), entries)
-    }
-
-    @Test
-    fun showsNamesOnlyWhenEveryEntryFitsWithThem() {
-        val heights = selector.getBreakpointHeights().sorted()
-
-        assertTrue(heights.dropLast(1).none { selector.getLayout(it).showConditionNames })
-        assertTrue(selector.getLayout(heights.last()).showConditionNames)
+    fun shrinksTheIconForTheSmallestWidget() {
+        assertEquals(12f, layouts.getValue(0f).iconSizeDp)
     }
 
     @Test
     fun largerFontsNeedMoreHeight() {
-        val large = ForecastTimelineLayoutSelector(3, 1.5f)
+        val large = ForecastTimelineLayoutSelector(1.5f).getLayouts()
 
-        assertTrue(large.getBreakpointHeights().max() > selector.getBreakpointHeights().max())
+        assertTrue(large.keys.max() > layouts.keys.max())
     }
 
     @Test
     fun smallerFontsDoNotShrinkTheRows() {
-        val small = ForecastTimelineLayoutSelector(3, 0.8f)
-
-        assertEquals(selector.getBreakpointHeights(), small.getBreakpointHeights())
-    }
-
-    @Test
-    fun aSingleEntryHasOnlyOneCompactSize() {
-        val single = ForecastTimelineLayoutSelector(1, 1f)
-
-        assertEquals(3, single.getBreakpointHeights().size)
+        assertEquals(layouts, ForecastTimelineLayoutSelector(0.8f).getLayouts())
     }
 }

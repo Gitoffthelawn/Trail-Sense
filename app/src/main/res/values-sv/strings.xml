@@ -245,7 +245,6 @@
     <string name="stop">Stoppa</string>
     <string name="pressure_tendency_format_2">%s/3 tim</string>
     <string name="pressure_format">%1$s %2$s</string>
-    <string name="pressure_reading_time_ago">%1$s – för %2$s sedan</string>
     <string name="weather_no_change">Ingen förändring</string>
     <string name="sun_up_no_set">Solen är uppe</string>
     <string name="sun_down_no_set">Solen är nere</string>
@@ -599,8 +598,6 @@
     <string name="whistle_signal_come_here">Kom hit</string>
     <string name="weather_monitor">Väderövervakare</string>
     <string name="battery_history">Batterihistorik – senaste %s</string>
-    <string name="humidity_history">Luftfuktighetshistorik – senaste %s</string>
-    <string name="temperature_history">Temperaturhistorik – senaste %s</string>
     <string name="pref_barometer_info_summary">Trycket kan skilja sig från närliggande stationers värden</string>
     <string name="convert">Konvertera</string>
     <string name="distance">Avstånd</string>
@@ -623,7 +620,6 @@
     <string name="pref_privacy_screenshot_protection_title">Förhindra skärmbilder</string>
     <string name="units">Enheter</string>
     <string name="privacy">Integritet</string>
-    <string name="pref_experimental_metal_direction_title">Visa metallens riktning</string>
     <string name="pref_large_tile_cache_title">Använd stor cache för kartbilder</string>
     <string name="location_mocked">Använder simulerad position</string>
     <string name="location_not_mocked">Använder verklig position</string>
@@ -1289,8 +1285,6 @@
     <string name="feet_per_second">Fot per sekund</string>
     <string name="meters_per_second">Meter per sekund</string>
     <string name="speed">Hastighet</string>
-    <string name="climate_temperature_amount">Temperatur: %s</string>
-    <string name="climate_precipitation_amount">Nederbörd: totalt %s per månad</string>
     <string name="source_era5">Källa: ERA5</string>
     <string name="source_merra_2">Källa: MERRA-2</string>
     <string name="climate_tropical_monsoon">Tropiskt monsunklimat</string>

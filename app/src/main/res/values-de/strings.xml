@@ -96,7 +96,6 @@
     <string name="beacon_comment">Anmerkungen (optional)</string>
     <string name="pressure_tendency_format_2">%s / 3h</string>
     <string name="pressure_format">%1$s %2$s</string>
-    <string name="pressure_reading_time_ago">vor %1$s - %2$s</string>
     <string name="pref_altimeter_calibration_title">Höhenmesser</string>
     <string name="request_permission">Berechtigung anfordern</string>
     <string name="location">Standort</string>
@@ -513,7 +512,6 @@
     <string name="pref_tiles_enabled_title">Schnelleinstellungskacheln</string>
     <string name="location_not_mocked">Nutze echten Standort</string>
     <string name="location_mocked">Nutze simulierten Standort</string>
-    <string name="pref_experimental_metal_direction_title">Metallrichtung anzeigen</string>
     <string name="privacy">Privatsphäre</string>
     <string name="units">Einheiten</string>
     <string name="pref_privacy_screenshot_protection_title">Screenshots verhindern</string>
@@ -801,8 +799,6 @@
         <item quantity="one">%d Gezeit</item>
         <item quantity="other">%d Gezeiten</item>
     </plurals>
-    <string name="humidity_history">Luftfeuchtigkeitsverlauf - letzte %s</string>
-    <string name="temperature_history">Temperaturverlauf - letzte %s</string>
     <string name="tool_temperature_estimation_title">Temperaturschätzung</string>
     <string name="tool_temperature_estimation_description">Temperatur, Windgeschwindigkeit und Luftfeuchte in einer anderen Höhenlage schätzen</string>
     <string name="pressure_tendency">Tendenz</string>
@@ -1177,8 +1173,6 @@
     <string name="meters_per_second">Meter pro Sekunde</string>
     <string name="speed">Geschwindigkeit</string>
     <string name="direction_not_set">Richtung nicht gesetzt</string>
-    <string name="climate_temperature_amount">Temperatur: %s</string>
-    <string name="climate_precipitation_amount">Niederschlag: %s Monatssumme</string>
     <string name="urban">Städtisch</string>
     <string name="locate">Verorten</string>
     <string name="magnetometer_gyro_custom">Magnetometer + Gyroskop (angepasst)</string>
