@@ -77,7 +77,6 @@
     <string name="stop">Deter</string>
     <string name="pressure_tendency_format_2">%s / 3h</string>
     <string name="pressure_format">%1$s %2$s</string>
-    <string name="pressure_reading_time_ago">%1$s - fai %2$s</string>
     <string name="alerts">Alertas</string>
     <string name="storm_alerts">Alertas de tormenta</string>
     <string name="notification_storm_alert_text">Podería estar a chegar unha tormenta</string>
@@ -507,8 +506,6 @@
     <string name="whistle_signal_come_here">Vén aquí</string>
     <string name="weather_monitor">Monitor meteorolóxico</string>
     <string name="battery_history">Historial da batería - últimos %s</string>
-    <string name="humidity_history">Historial de humidade - últimos %s</string>
-    <string name="temperature_history">Historial de temperatura - últimos %s</string>
     <string name="pref_barometer_info_summary">A presión pode ser diferente da das estacións próximas</string>
     <string name="convert">Converter</string>
     <string name="distance">Distancia</string>
@@ -533,7 +530,6 @@
     <string name="pref_privacy_screenshot_protection_title">Evitar capturas de pantalla</string>
     <string name="units">Unidades</string>
     <string name="privacy">Privacidade</string>
-    <string name="pref_experimental_metal_direction_title">Amosar a dirección do metal</string>
     <string name="location_mocked">Usando unha localización simulada</string>
     <string name="location_not_mocked">Usando a localización real</string>
     <string name="pref_tiles_enabled_title">Mosaicos do sistema</string>
@@ -1197,8 +1193,6 @@
     <string name="feet_per_second">Pés por segundo</string>
     <string name="meters_per_second">Metros por segundo</string>
     <string name="speed">Velocidade</string>
-    <string name="climate_temperature_amount">Temperatura: %s</string>
-    <string name="climate_precipitation_amount">Precipitacións: %s total mensual</string>
     <string name="source_era5">Fonte: ERA5</string>
     <string name="source_merra_2">Fonte: MERRA-2</string>
     <string name="climate_tropical_monsoon">Monzón tropical</string>

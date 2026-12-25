@@ -154,7 +154,6 @@
     <string name="notification_storm_alert_title">Výstraha před bouří</string>
     <string name="storm_alerts">Výstrahy před bouřemi</string>
     <string name="alerts">Výstrahy</string>
-    <string name="pressure_reading_time_ago">před %1$s - %2$s</string>
     <string name="turn_off">Vypnout</string>
     <string name="precise_percent_format">%s%%</string>
     <string name="degree">%s°</string>
@@ -517,8 +516,6 @@
     <string name="move">Přesunout</string>
     <string name="move_to">Přesunout do</string>
     <string name="moved_to">Přesunuto do %s</string>
-    <string name="humidity_history">Historie vlhkosti - poslední %s</string>
-    <string name="temperature_history">Historie teploty - poslední %s</string>
     <string name="no_groups">Žádné skupiny</string>
     <string name="weather_monitor">Monitor počasí</string>
     <string name="coordinates_tab">Souřadnice</string>
@@ -536,7 +533,6 @@
     <string name="delete_path_group_message">%s a všechny jeho cesty budou smazány.</string>
     <string name="pref_cell_signal_refresh_cache_title">Aktualizovat mezipaměť signálu</string>
     <string name="location_mocked">Pomocí falešné polohy</string>
-    <string name="pref_experimental_metal_direction_title">Zobrazit směr magnetického pole kovu</string>
     <string name="location_not_mocked">Pomocí skutečné polohy</string>
     <string name="days">Dny</string>
     <string name="pref_auto_low_power_summary">Když je baterie téměř vybitá</string>
@@ -1290,8 +1286,6 @@
     <string name="speed">Rychlost</string>
     <string name="speed_format_feet_per_second">%s ft/s</string>
     <string name="speed_format_meters_per_second">%s m/s</string>
-    <string name="climate_precipitation_amount">Předpověď: měsíční úhrn %s</string>
-    <string name="climate_temperature_amount">Teplota: %s</string>
     <string name="source_era5">Zdroj: ERA5</string>
     <string name="source_merra_2">Zdroj: MERRA-2</string>
     <string name="climate_dry_winter_description">Během zimy je zde období sucha.</string>

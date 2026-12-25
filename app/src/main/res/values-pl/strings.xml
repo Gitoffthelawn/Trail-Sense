@@ -71,7 +71,6 @@
     <string name="notification_storm_alert_title">Alert burzowy</string>
     <string name="notification_storm_alert_text">Może zbliżać się burza</string>
     <string name="storm_alerts">Alerty burzowe</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s temu</string>
     <string name="pressure_format">%1$s %2$s</string>
     <string name="pressure_tendency_format_2">%s/3h</string>
     <string name="beacon_comment">Uwagi (opcjonalnie)</string>
@@ -465,7 +464,6 @@
     <string name="location_not_mocked">Używanie rzeczywistej lokalizacji</string>
     <string name="roll_pitch_yaw">Przechylenie: %1$s, Nachylenie: %2$s, Odchylenie: %3$s</string>
     <string name="sleep_timer">Minutnik</string>
-    <string name="pref_experimental_metal_direction_title">Pokaż kierunek wykrytego metalu</string>
     <string name="pref_backtrack_history_days_title">Historia Szlaku powrotnego</string>
     <string name="location_mocked">Używanie pozorowanej lokalizacji</string>
     <string name="pref_tiles_enabled_summary">Może zapobiec zatrzymaniu Trail Sense przez aplikacje oszczędzające baterię</string>
@@ -688,8 +686,6 @@
     <string name="off">Wyłączone</string>
     <string name="no_qr_code_found">Nie wykryto kodu QR</string>
     <string name="saved_to_note">Zapisano do notatki</string>
-    <string name="humidity_history">Historia wilgotności - ostatnio %s</string>
-    <string name="temperature_history">Historia temperatury - ostatnio %s</string>
     <string name="pref_auto_simplify_paths_title">Uprość ścieżki podczas importowania</string>
     <string name="beacon_created">Utworzono punkt nawigacyjny</string>
     <string name="pref_flashlight_should_timeout_title">Automatyczne wyłączanie</string>
@@ -1207,8 +1203,6 @@
     <string name="feet_per_second">Stopy na sekundę</string>
     <string name="meters_per_second">Metry na sekundę</string>
     <string name="speed">Prędkość</string>
-    <string name="climate_temperature_amount">Temperatura: %s</string>
-    <string name="climate_precipitation_amount">Opady: %s miesięcznie</string>
     <string name="source_era5">Źródło: ERA5</string>
     <string name="source_merra_2">Źródło: MERRA-2</string>
     <string name="climate_tropical_monsoon">Tropikalny (Monsun)</string>

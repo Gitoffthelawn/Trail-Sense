@@ -95,7 +95,6 @@
     <string name="sun_up_no_set">Sola er oppe</string>
     <string name="sun_does_not_rise">kommer ikke opp</string>
     <string name="sun_does_not_set">gå ikke ned</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s siden</string>
     <string name="units_inhg">inHg</string>
     <string name="units_hpa">hPa</string>
     <string name="beacon_comment">Notater (valgfritt)</string>
@@ -484,7 +483,6 @@
     <string name="no_beacons">Ingen navigeringsmarkører</string>
     <string name="backtrack">Tilbakesporing</string>
     <string name="qr_code">QR-kode</string>
-    <string name="pref_experimental_metal_direction_title">Vis retning til metall</string>
     <string name="pref_backtrack_save_cell_title">Registrer mobiltelefonsignal</string>
     <string name="pref_backtrack_save_cell_summary">Registrerer mobiltelefonsignal på rutepunktet. Bruker ikke Internett.</string>
     <string name="pack_sort_weight_high_to_low">Vekt (høy til lav)</string>
@@ -705,8 +703,6 @@
     </plurals>
     <string name="steps">Skritt</string>
     <string name="distance_alert_distance_reached">Du har nådd %s</string>
-    <string name="temperature_history">Temperaturhistorikk - siste %s</string>
-    <string name="humidity_history">Luftfuktighetshistorikk - siste %s</string>
     <string name="distance_alert">Distansevarsel</string>
     <string name="remove_distance_alert">Fjerne distansevarsel (%s)\?</string>
     <string name="off">Av</string>
@@ -1047,7 +1043,6 @@
     <string name="water">Vann</string>
     <string name="tool_signal_finder">Signalfinner</string>
     <string name="speed">Hastighet</string>
-    <string name="climate_temperature_amount">Temperatur: %s</string>
     <string name="active_period">Aktive fra %1$s til %2$s</string>
     <string name="automatic_backup">Automatisk sikkerhetskopi</string>
     <string name="select_backup_directory">Velg sikkerhetskopimappe</string>

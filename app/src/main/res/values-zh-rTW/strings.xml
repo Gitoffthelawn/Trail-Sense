@@ -211,7 +211,6 @@
     <string name="precise_temp_c_format">%s °C</string>
     <string name="precise_temp_f_format">%s °F</string>
     <string name="notification_storm_alert_title">暴風雨警報</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s 之前</string>
     <string name="pressure_tendency_format_2">%s／3 小時</string>
     <string name="share_action_send">傳送</string>
     <string name="accuracy_info_title">改善感測器數據準確度的訣竅</string>
@@ -407,7 +406,6 @@
     <string name="whistle_signal_acknowledged">已確認</string>
     <string name="weather_monitor">天氣監測器</string>
     <string name="whistle_signal_come_here">過來這裏</string>
-    <string name="humidity_history">濕度歷史記錄—過去 %s</string>
     <plurals name="number_days">
         <item quantity="other">%d 天</item>
     </plurals>
@@ -484,7 +482,6 @@
     <string name="pref_show_last_signal_beacon_summary">為最後一個手機訊號位置建立信標</string>
     <string name="battery_history">電池歷史記錄—過去 %s</string>
     <string name="activity_recognition_permission_denied">體能活動權限被拒絕，無法開啟計步器功能。你可以在設定中啟用它。</string>
-    <string name="temperature_history">溫度歷史記錄—過去 %s</string>
     <string name="pref_barometer_info_summary">氣壓可能與附近的監測站不同</string>
     <string name="pref_auto_low_power_summary">當你的電池電量低時</string>
     <string name="time">時間</string>
@@ -587,7 +584,6 @@
     <string name="high">高</string>
     <string name="pref_daily_weather_time_title">每天天氣時間</string>
     <string name="color">顏色</string>
-    <string name="pref_experimental_metal_direction_title">顯示金屬方向</string>
     <string name="us_pints">美制品脫</string>
     <string name="us_quarts">美制夸脫</string>
     <string name="num_satellites">%d 顆衛星</string>
@@ -1230,7 +1226,6 @@
     <string name="map_trace_instructions">移至陰影處或用布遮擋陽光，並將紙放在螢幕上，以便你可以透過紙張看到地圖。使用鋼筆或鉛筆描摹地圖，但要避免使用會滲透紙張的記號筆或鋼筆。\n\n底部導航欄將被停用，直至你關閉描摹模式。</string>
     <string name="grains">格林</string>
     <string name="cell_tower_disclaimer">訊號塔的位置是根據 OpenCelliD、Mozilla 定位服務和 FCC 天線註冊的資訊估算的。\n\n[OpenCelliD 專案](https://opencellid.org/)使用 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) 授權</string>
-    <string name="climate_temperature_amount">溫度：%s</string>
     <string name="survival_guide_disclaimer">本指南僅提供一般教育資訊，它並非專業培訓、醫療建議、診斷或治療，也不能取代緊急服務、合格的醫療服務提供者、在地導覽，或產品／製造商的使用說明。如遇緊急情況，請儘快聯絡緊急服務，並遵循其指示；請勿為查閱本指南而延誤求助。請勿將本指南、Trail Sense 或您的手機視為唯一的安全計畫或通訊方式。不同地點與情況的條件、風險、法律及建議做法可能有所不同；採取行動前請先確認相關資訊，並自行判斷。</string>
     <string name="scope">瞄準鏡</string>
     <string name="muzzle_velocity">槍口速度</string>
@@ -1239,7 +1234,6 @@
     <string name="speed_format_meters_per_second">%s 米／秒</string>
     <string name="feet_per_second">英尺／秒</string>
     <string name="meters_per_second">米／秒</string>
-    <string name="climate_precipitation_amount">降水量：每月總計 %s</string>
     <string name="source_era5">來源：ERA5</string>
     <string name="source_merra_2">來源：MERRA-2</string>
     <string name="ballistic_coefficient">彈道系數</string>
@@ -1628,11 +1622,6 @@
     <string name="use_app_theme_for_widgets">將應用程式主題套用至小工具</string>
     <string name="use_app_theme_for_widgets_summary">小工具會採用應用程式的動態色彩設定，而非一律使用系統色彩</string>
     <string name="pref_show_zoom_buttons_title">顯示縮放按鈕</string>
-    <string name="weather_within_hours" tools:ignore="PluralsCandidate">%d 小時內</string>
-    <string name="weather_likelihood_slight_chance">不太可能</string>
-    <string name="weather_likelihood_possible">可能</string>
-    <string name="weather_likelihood_likely">較有可能</string>
-    <string name="weather_in_hour_range">%1$d 至 %2$d 小時內</string>
     <string name="weather_time_range">%1$s — %2$s</string>
     <string name="weather_forecast">預測</string>
     <string name="turn_on">開啟</string>
@@ -1648,11 +1637,8 @@
     <string name="weather_mostly_clear">大致晴朗</string>
     <string name="weather_partly_cloudy">局部多雲</string>
     <string name="weather_cloudy">多雲</string>
-    <string name="weather_likelihood_arrival">%1$s %2$s</string>
     <string name="weather_monitor_off_banner">天氣監測器已關閉。天氣預測不會在背景更新。</string>
     <string name="weather_based_on_readings">基於 %s 的讀數</string>
     <string name="weather_not_enough_history">記錄氣壓中。預測需要 %s 的讀數。</string>
     <string name="weather_readings_out_of_date">過去 %s內沒有氣壓讀數。預測將在下次讀數後更新。</string>
-    <string name="seen_time_ago">%s前見到</string>
-    <string name="climate_cloud_cover_amount">雲層覆蓋：%s</string>
 </resources>

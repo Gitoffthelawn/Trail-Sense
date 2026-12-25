@@ -56,7 +56,6 @@
     <string name="notification_storm_alert_text">Podría estar acercándose una tormenta</string>
     <string name="storm_alerts">Alertas de tormenta</string>
     <string name="alerts">Alertas</string>
-    <string name="pressure_reading_time_ago">%1$s - hace %2$s</string>
     <string name="pressure_format">%1$s %2$s</string>
     <string name="pressure_tendency_format_2">%s / 3h</string>
     <string name="beacon_comment">Notas (opcional)</string>
@@ -557,7 +556,6 @@
     <string name="pref_privacy_screenshot_protection_title">Evitar capturas de pantalla</string>
     <string name="units">Unidades</string>
     <string name="privacy">Privacidad</string>
-    <string name="pref_experimental_metal_direction_title">Mostrar dirección del metal</string>
     <string name="location_mocked">Usar ubicación simulada</string>
     <string name="pref_tiles_enabled_title">Mosaico del sistema</string>
     <string name="pref_flashlight_toggle_with_volume_title">Alternar con botones de volumen</string>
@@ -764,7 +762,6 @@
     <string name="weather_monitor_disabled_resolution">Habilita el seguimiento meteorológico en ajustes</string>
     <string name="estimated">Estimado</string>
     <string name="disclaimer_estimated_tide">Las mareas estimadas podrían no ser precisas. Use una tabla de mareas oficial para saber los tiempos exactos.</string>
-    <string name="temperature_history">Historial de temperatura - últimas %s</string>
     <string name="explore">Explorar</string>
     <string name="file">Archivo</string>
     <string name="onboarding_explore">- Diseñado para senderismo, backpacking, camping, y geocaching \n \n- Coloca balizas y navega hacia ellas \n \n- Sigue rutas \n \n- Vuelve sobre tus pasos con retroceder \n \n- Planea qué llevar \n \n- Recibe alertas antes de que se ponga el sol \n \n- Predice el tiempo \n \n- Usa el teléfono como linterna \n \n- ¡Y mucho más!</string>
@@ -774,7 +771,6 @@
     <string name="square">Cuadrado</string>
     <string name="diamond">Diamante</string>
     <string name="cross">Cruz</string>
-    <string name="humidity_history">Historial de humedad - últimas %s</string>
     <string name="steps">Pasos</string>
     <string name="estimate_step_length">Estimar longitud de zancada</string>
     <string name="step_length_stand_still">Manténgase inmóvil</string>
@@ -1203,7 +1199,6 @@
     <string name="speed">Velocidad</string>
     <string name="feet_per_second">Pies por segundo</string>
     <string name="meters_per_second">Metros por segundo</string>
-    <string name="climate_temperature_amount">Temperatura: %s</string>
     <string name="source_era5">Fuente: ERA5</string>
     <string name="source_merra_2">Fuente: MERRA-2</string>
     <string name="climate_tropical_rainforest">Selva tropical</string>
@@ -1253,7 +1248,6 @@
     <string name="bullet_weight">Peso de la bala</string>
     <string name="speed_format_feet_per_second">%s pies/seg.</string>
     <string name="speed_format_meters_per_second">%s m/seg</string>
-    <string name="climate_precipitation_amount">Precipitación: %s total mensual</string>
     <string name="active_period">Activos de %1$s a %2$s</string>
     <string name="record_sighting">Registrar avistamiento</string>
     <string name="harvested">Cosechado</string>

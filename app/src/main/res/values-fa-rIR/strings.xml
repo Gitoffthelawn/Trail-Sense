@@ -145,7 +145,6 @@
     <string name="elevation_history_length">طول تاریخچه ارتفاع</string>
     <string name="no_paths">بدون مسیر</string>
     <string name="distance_unset">فاصله تنظیم نشده است</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s زمان</string>
     <string name="pref_github_title">گیت هاب</string>
     <string name="units_inhg_short">in</string>
     <string name="sunset_alerts">هشدارهای غروب آفتاب</string>
@@ -179,7 +178,6 @@
     <string name="whistle_signal_where_are_you">شما کجا هستید؟</string>
     <string name="weight">وزن</string>
     <string name="units">واحدها</string>
-    <string name="pref_experimental_metal_direction_title">جهت فلز را نشان دهید</string>
     <string name="location_mocked">استفاده از مکان مسخره شده</string>
     <string name="pref_tiles_enabled_battery_log_summary">درصد باتری را هر ساعت ثبت می کند تا زمان خالی شدن را تخمین بزند</string>
     <string name="time">زمان</string>
@@ -652,8 +650,6 @@
     <string name="noon">ظهر</string>
     <string name="whistle_signal_acknowledged">تصدیق کرد</string>
     <string name="weather_monitor">مانیتور آب و هوا</string>
-    <string name="humidity_history">سابقه رطوبت - آخرین %s</string>
-    <string name="temperature_history">تاریخچه دما - آخرین %s</string>
     <string name="pref_barometer_info_summary">فشار ممکن است با فشار ایستگاه های نزدیک متفاوت باشد</string>
     <string name="no_groups">بدون گروه</string>
     <string name="map_perspective_instructions">نقشه را مشخص کنید</string>

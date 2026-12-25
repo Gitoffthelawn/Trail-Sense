@@ -149,12 +149,13 @@ class FormatService private constructor(private val context: Context) {
     fun formatDate(
         date: ZonedDateTime,
         includeWeekDay: Boolean = true,
-        abbreviateMonth: Boolean = false
+        abbreviateMonth: Boolean = false,
+        includeYear: Boolean = true
     ): String {
         return DateUtils.formatDateTime(
             context,
             date.toEpochSecond() * 1000,
-            DateUtils.FORMAT_SHOW_DATE or (if (includeWeekDay) DateUtils.FORMAT_SHOW_WEEKDAY else 0) or DateUtils.FORMAT_SHOW_YEAR or (if (abbreviateMonth) DateUtils.FORMAT_ABBREV_MONTH else 0)
+            DateUtils.FORMAT_SHOW_DATE or (if (includeWeekDay) DateUtils.FORMAT_SHOW_WEEKDAY else 0) or (if (includeYear) DateUtils.FORMAT_SHOW_YEAR else DateUtils.FORMAT_NO_YEAR) or (if (abbreviateMonth) DateUtils.FORMAT_ABBREV_MONTH else 0)
         )
     }
 
@@ -446,12 +447,12 @@ class FormatService private constructor(private val context: Context) {
         return strings.getString(R.string.pressure_format, amt, symbol)
     }
 
-    fun formatSpeed(metersPerSecond: Float): String {
+    fun formatSpeed(metersPerSecond: Float, decimalPlaces: Int = 1): String {
         val distanceUnits = prefs.distanceUnits
         val isMetric = distanceUnits == UserPreferences.DistanceUnits.Meters
         val speedUnits = if (isMetric) DistanceUnits.Kilometers else DistanceUnits.Miles
         val unitsPerSecond = Distance.from(metersPerSecond, DistanceUnits.Meters).convertTo(speedUnits).value
-        val formattedSpeed = DecimalFormatter.format((unitsPerSecond * 60 * 60).toDouble(), 1)
+        val formattedSpeed = DecimalFormatter.format((unitsPerSecond * 60 * 60).toDouble(), decimalPlaces)
         return if (isMetric) {
             strings.getString(R.string.kilometers_per_hour_format, formattedSpeed)
         } else {

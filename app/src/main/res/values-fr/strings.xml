@@ -136,7 +136,6 @@
     <string name="moon_phase">Phase de la lune</string>
     <string name="full_moon">Pleine lune</string>
     <string name="copied_to_clipboard_toast">Copié dans le presse-papiers</string>
-    <string name="pressure_reading_time_ago">Il y a %1$s - %2$s</string>
     <string name="maps">Cartes</string>
     <string name="pref_adjust_for_temperature_summary">Utiliser la température pour convertir la pression au niveau de la mer</string>
     <string name="pref_sunset_alert_time_title">Heure de la notification de coucher du soleil</string>
@@ -463,12 +462,9 @@
     <string name="dotted">Pointillé</string>
     <string name="arrow">Flèche</string>
     <string name="pref_default_path_style_title">Style de chemin par défaut</string>
-    <string name="humidity_history">Historique d’humidité – dernières %s</string>
-    <string name="temperature_history">Historique de température – dernières %s</string>
     <string name="pref_barometer_info_summary">La pression peut différer des stations alentours</string>
     <string name="import_map">Importer une carte</string>
     <string name="roll_pitch_yaw">Roulis : %1$s, Tangage : %2$s, Lacet : %3$s</string>
-    <string name="pref_experimental_metal_direction_title">Afficher la direction du métal</string>
     <string name="location_not_mocked">Utilise la position réelle</string>
     <string name="pref_tiles_enabled_title">Tuiles système</string>
     <string name="pref_tiles_enabled_summary">Peut empêcher des applications d’économie de batterie de forcer l’arrêt de Trail Sense</string>
@@ -1317,8 +1313,6 @@
     <string name="feet_per_second">Pieds par seconde</string>
     <string name="meters_per_second">Mètres par seconde</string>
     <string name="speed">Vitesse</string>
-    <string name="climate_temperature_amount">Température : %s</string>
-    <string name="climate_precipitation_amount">Précipitations : %s total mensuel</string>
     <string name="source_era5">Source : ERA5</string>
     <string name="source_merra_2">Source : MERRA-2</string>
     <string name="climate_tropical_savanna">Savane tropicale</string>
@@ -1659,12 +1653,6 @@
     <string name="pref_extend_tools_under_status_bar_summary">Faire en sorte que des outils tels que la carte et l\'appareil photo occupent tout l\'écran derrière la barre d\'état</string>
     <string name="pref_release_notes_title">Notes de mise à jour</string>
     <string name="medium">Moyen</string>
-    <string name="weather_within_hours" tools:ignore="PluralsCandidate">dans un délai de %d heures</string>
-    <string name="weather_likelihood_slight_chance">Faible probabilité</string>
-    <string name="weather_likelihood_possible">Possible</string>
-    <string name="weather_likelihood_likely">Probablement</string>
-    <string name="weather_likelihood_arrival">%1$s %2$s</string>
-    <string name="weather_in_hour_range">dans %1$d à %2$d heures</string>
     <string name="use_app_theme_for_widgets">Utiliser le thème de l\'application pour les widgets</string>
     <string name="use_app_theme_for_widgets_summary">Les widgets reprennent les paramètres de couleurs dynamiques de l\'application au lieu d\'utiliser systématiquement les couleurs du système</string>
     <string name="pref_show_zoom_buttons_title">Afficher les boutons de zoom</string>
@@ -1674,7 +1662,6 @@
     <string name="weather_updated_time_ago">Mis à jour il y a %s</string>
     <string name="weather_not_enough_history">Enregistrement de la pression. Les prévisions nécessitent %s mesures.</string>
     <string name="dew_point_value">Point de rosée %s</string>
-    <string name="seen_time_ago">Vu il y a %s</string>
     <string name="pressure_system_value">Système de pression : %s</string>
     <string name="pressure_falling_fast">Chute vertigineuse</string>
     <string name="pressure_falling">Chute</string>
@@ -1682,7 +1669,5 @@
     <string name="pressure_rising">En hausse</string>
     <string name="pressure_rising_fast">En progression rapide</string>
     <string name="weather_readings_out_of_date">Aucune mesure de pression n\'a été enregistrée au cours des %s derniers. Les prévisions seront mises à jour après la prochaine mesure.</string>
-    <string name="climate_wind_amount">Vent : %1$s de %2$s</string>
-    <string name="climate_cloud_cover_amount">Couverture nuageuse : %s</string>
     <string name="weather_partly_cloudy">Partiellement nuageux</string>
     </resources>

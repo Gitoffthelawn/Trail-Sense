@@ -1,76 +1,48 @@
 package com.kylecorry.trail_sense.tools.climate.ui
 
 import com.kylecorry.andromeda.core.system.Resources
+import com.kylecorry.andromeda.core.ui.Colors.withAlpha
 import com.kylecorry.andromeda.views.chart.Chart
-import com.kylecorry.andromeda.views.chart.data.HistogramChartLayer
-import com.kylecorry.andromeda.views.chart.data.ScatterChartLayer
 import com.kylecorry.sol.math.Vector2
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.sol.units.DistanceUnits
+import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.colors.AppColor
+import com.kylecorry.trail_sense.shared.views.chart.DottedYAxis
+import com.kylecorry.trail_sense.shared.views.chart.MonthChartAxis
+import com.kylecorry.trail_sense.shared.views.chart.data.BarChartLayer
+import com.kylecorry.trail_sense.shared.views.chart.data.MarkerChartLayer
 import java.time.Month
+import kotlin.math.max
 
 
 class MonthlyPrecipitationChart(
     private val chart: Chart,
-    private val onClick: (month: Month) -> Unit
+    private val marker: MarkerChartLayer
 ) {
 
-    private val bars = HistogramChartLayer(emptyList(), AppColor.Blue.color, width = 0.6f) {
-        onClick(Month.of(it.x.toInt()))
-        true
-    }
+    private val formatter = FormatService.getInstance(chart.context)
 
-    private val highlight = ScatterChartLayer(
-        emptyList(),
-        Resources.androidTextColorPrimary(chart.context),
-        8f
-    )
+    private val yAxis = DottedYAxis(chart)
 
-    init {
-        chart.configureXAxis(
-            labelCount = 5,
-            drawGridLines = true,
-            labelFormatter = MonthChartLabelFormatter(chart.context)
-        )
-        chart.configureYAxis(labelCount = 14, drawGridLines = true)
-        chart.plot(bars, highlight)
-        chart.setShouldRerenderEveryCycle(false)
-    }
+    private val unselectedColor =
+        Resources.androidTextColorPrimary(chart.context).withAlpha(70)
 
-    fun highlight(month: Month) {
-        val x = month.value
-        val value = bars.data.firstOrNull { it.x.toInt() == x }
-        highlight.data = listOfNotNull(value)
-        chart.invalidate()
-    }
+    private val bars = BarChartLayer(emptyList(), unselectedColor, unselectedColor, AppColor.Blue.color)
 
-    fun plot(data: Map<Month, Distance>, units: DistanceUnits) {
+    fun plot(data: Map<Month, Distance>, units: DistanceUnits, selected: Month) {
         val values = data.map {
-            Vector2(
-                it.key.value.toFloat(),
-                it.value.convertTo(units).value
-            )
-        }.sortedBy { it.x }
-        val range = Chart.getYRange(
-            values,
-            Distance.from(0.5f, DistanceUnits.Inches).convertTo(units).value,
-            Distance.from(1f, DistanceUnits.Inches).convertTo(units).value
-        )
-        chart.configureYAxis(
-            labelCount = 5,
-            drawGridLines = true,
-            minimum = 0f,
-            maximum = range.end
-        )
-        chart.configureXAxis(
-            labelCount = 14,
-            drawGridLines = true,
-            labelFormatter = MonthChartLabelFormatter(chart.context),
-            minimum = 0f,
-            maximum = 13f
-        )
+            Vector2(it.key.value.toFloat(), it.value.convertTo(units).value)
+        }
+        val minimumTop = Distance.from(1f, DistanceUnits.Inches).convertTo(units).value
+        yAxis.configureFromZero(max(values.maxOfOrNull { it.y } ?: 0f, minimumTop)) {
+            formatter.formatDistance(Distance.from(it, units), 1, false)
+        }
+        MonthChartAxis.configure(chart)
+
         bars.data = values
-        chart.invalidate()
+        bars.selected = values.firstOrNull { it.x.toInt() == selected.value }
+        marker.data = listOfNotNull(bars.selected)
+        chart.plot(yAxis.grid, marker, bars)
     }
 }

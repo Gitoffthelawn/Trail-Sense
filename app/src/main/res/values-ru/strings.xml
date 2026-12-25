@@ -93,7 +93,6 @@
     <string name="access_background_location">Обновить настройки местоположения</string>
     <string name="copied_to_clipboard_toast">Скопировано в буфер обмена</string>
     <string name="tools">Инструменты</string>
-    <string name="pressure_reading_time_ago">%1$s - %2$s тому назад</string>
     <string name="pressure_format">%1$s %2$s</string>
     <string name="pressure_tendency_format_2">%s / 3ч</string>
     <string name="pref_show_pressure_in_notification_title">Показывать давление в уведомлении</string>
@@ -595,7 +594,6 @@
     <string name="pref_tiles_enabled_title">Системные плитки</string>
     <string name="location_not_mocked">Использование фактического местоположения</string>
     <string name="location_mocked">Использование фиктивного местоположения</string>
-    <string name="pref_experimental_metal_direction_title">Показать направление металла</string>
     <string name="privacy">Конфиденциальность</string>
     <string name="units">Единицы измерения</string>
     <string name="pref_privacy_screenshot_protection_title">Запретить снимки экрана</string>
@@ -799,9 +797,7 @@
     <string name="disclaimer_estimated_tide">Приблизительное время приливов может быть неточным. Используйте официальную таблицу приливов для точного времени.</string>
     <string name="pressure_tendency">Тенденция</string>
     <string name="weather_no_change">Без изменений</string>
-    <string name="temperature_history">История температуры - последняя %s</string>
     <string name="tool_temperature_estimation_title">Оценка температуры</string>
-    <string name="humidity_history">История влажности - последняя %s</string>
     <string name="tool_temperature_estimation_description">Предсказать температуру на другой высоте</string>
     <string name="onboarding_explore">- Предназначен для походов, путешествий, кемпинга и геокэшинга
 \n
@@ -1263,8 +1259,6 @@
     <string name="feet_per_second">Футов в секунду</string>
     <string name="meters_per_second">Метров в секунду</string>
     <string name="speed">Скорость</string>
-    <string name="climate_temperature_amount">Температура: %s</string>
-    <string name="climate_precipitation_amount">Осадки: %s всего за месяц</string>
     <string name="source_era5">Источник: ERA5</string>
     <string name="source_merra_2">Источник: MERRA-2</string>
     <string name="climate_tropical_monsoon">Тропический муссонный</string>

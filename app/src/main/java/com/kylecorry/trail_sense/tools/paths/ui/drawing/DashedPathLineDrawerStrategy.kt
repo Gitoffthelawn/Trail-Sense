@@ -8,15 +8,17 @@ class DashedPathLineDrawerStrategy : IPathLineDrawerStrategy {
         canvasDrawer: ICanvasDrawer,
         color: Int,
         strokeScale: Float,
+        outline: Float,
         block: ICanvasDrawer.() -> Unit
     ) {
         val dotted = DashPathEffect(
-            floatArrayOf(3f / strokeScale, 10f / strokeScale), 0f
+            floatArrayOf((12f + 2 * outline) / strokeScale, (14f - 2 * outline) / strokeScale),
+            outline / strokeScale
         )
         canvasDrawer.apply {
             pathEffect(dotted)
             noFill()
-            strokeWeight(4f / strokeScale)
+            strokeWeight((6f + 2 * outline) / strokeScale)
             stroke(color)
             block()
         }
