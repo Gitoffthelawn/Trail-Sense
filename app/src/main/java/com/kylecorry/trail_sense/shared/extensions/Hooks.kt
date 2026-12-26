@@ -45,8 +45,10 @@ import com.kylecorry.sol.units.Speed
 import com.kylecorry.sol.units.TimeUnits
 import com.kylecorry.sol.units.Weight
 import com.kylecorry.sol.units.WeightUnits
+import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.main.MainActivity
 import com.kylecorry.trail_sense.shared.CustomUiUtils
+import com.kylecorry.trail_sense.shared.ErrorBannerReason
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.alerts.ILoadingIndicator
 import com.kylecorry.trail_sense.shared.declination.DeclinationFactory
@@ -61,7 +63,9 @@ import com.kylecorry.trail_sense.shared.sensors.gps.ISatelliteGPS
 import com.kylecorry.trail_sense.shared.views.CoordinateInputView
 import com.kylecorry.trail_sense.shared.views.ElevationInputView
 import com.kylecorry.trail_sense.shared.views.SearchView
+import com.kylecorry.trail_sense.shared.views.UserError
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
+import com.kylecorry.trail_sense.tools.tools.infrastructure.diagnostics.GPSDiagnosticScanner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -255,20 +259,88 @@ fun ReactiveAndromedaFragment.useNavigationSensors(
     }
 }
 
-fun ReactiveAndromedaFragment.useLocation(refreshPolicy: SensorSubsystem.SensorRefreshPolicy = SensorSubsystem.SensorRefreshPolicy.RefreshIfInvalid): Pair<Coordinate, Boolean> {
+/**
+ * @param location the last known location until the current one is found, or Coordinate.zero if it is unknown
+ * @param isUpToDate true once it is done looking for the current location, even if it timed out
+ * @param isTimedOut true if the GPS didn't find the current location in time
+ */
+data class CurrentLocation(
+    val location: Coordinate,
+    val isUpToDate: Boolean,
+    val isTimedOut: Boolean,
+    val retry: () -> Unit
+)
+
+/**
+ * @param values gets the location again when these change, such as when the screen resumes
+ */
+fun ReactiveAndromedaFragment.useLocation(
+    vararg values: Any?,
+    refreshPolicy: SensorSubsystem.SensorRefreshPolicy = SensorSubsystem.SensorRefreshPolicy.RefreshIfInvalid
+): CurrentLocation {
     val sensors = useService<SensorSubsystem>()
     val lastLocation = useMemo(sensors) {
         sensors.lastKnownLocation
     }
     val (location, setLocation) = useState(lastLocation)
     val (isUpToDate, setIsUpToDate) = useState(refreshPolicy == SensorSubsystem.SensorRefreshPolicy.Cache)
+    val (isTimedOut, setIsTimedOut) = useState(false)
+    val (retryKey, setRetryKey) = useState(0)
 
-    useBackgroundEffect(refreshPolicy, cancelWhenRerun = true) {
-        setLocation(sensors.getLocation(refreshPolicy))
+    useBackgroundEffect(refreshPolicy, retryKey, *values, cancelWhenRerun = true) {
+        setIsTimedOut(false)
+        setLocation(sensors.lastKnownLocation)
+        val currentLocation = sensors.getLocationOrNull(refreshPolicy)
+        currentLocation?.let(setLocation)
+        setIsTimedOut(currentLocation == null)
         setIsUpToDate(true)
     }
 
-    return location to isUpToDate
+    return CurrentLocation(location, isUpToDate, isTimedOut) { setRetryKey(retryKey + 1) }
+}
+
+/**
+ * Tells the user when the GPS is off or doesn't have a signal, or their manual location isn't set
+ * @param values checks again when these change, such as when the screen resumes
+ */
+fun <T> T.useLocationErrorBanner(current: CurrentLocation, vararg values: Any?) where T : ReactiveComponent, T : Fragment {
+    val activity = useMainActivity()
+    val navController = useNavController()
+
+    useEffect(activity, current.location, current.isTimedOut, *values) {
+        activity.errorBanner.dismiss(ErrorBannerReason.GPSTimeout)
+        val issues = GPSDiagnosticScanner().quickScan(activity).map { it.id }
+        if (GPSDiagnosticScanner.LOCATION_UNSET in issues) {
+            activity.errorBanner.report(
+                UserError(
+                    ErrorBannerReason.LocationNotSet,
+                    getString(R.string.location_not_set),
+                    R.drawable.satellite,
+                    getString(R.string.set)
+                ) {
+                    activity.errorBanner.dismiss(ErrorBannerReason.LocationNotSet)
+                    navController.navigate(R.id.calibrateGPSFragment)
+                }
+            )
+        } else if (GPSDiagnosticScanner.GPS_UNAVAILABLE in issues && current.location == Coordinate.zero) {
+            activity.errorBanner.report(
+                UserError(ErrorBannerReason.NoGPS, getString(R.string.location_disabled), R.drawable.satellite)
+            )
+        } else if (current.isTimedOut) {
+            val hasOlderLocation = current.location != Coordinate.zero
+            activity.errorBanner.report(
+                UserError(
+                    ErrorBannerReason.GPSTimeout,
+                    getString(
+                        if (hasOlderLocation) R.string.no_gps_signal_using_last_location else R.string.no_gps_signal
+                    ),
+                    R.drawable.satellite,
+                    getString(R.string.retry),
+                    current.retry
+                )
+            )
+        }
+    }
 }
 
 fun ReactiveComponent.useMainActivity(): MainActivity {
@@ -279,8 +351,12 @@ fun <T> T.useNavController(): NavController where T : ReactiveComponent, T : Fra
     return useMemo(useRootView()) { findNavController() }
 }
 
+/**
+ * @param isEnabled false to let Android handle the back button instead of [callback]
+ */
 fun <T> T.useBackPressedCallback(
     vararg values: Any?,
+    isEnabled: Boolean = true,
     callback: OnBackPressedCallback.() -> Boolean
 ) where T : Fragment, T : ReactiveComponent {
     val navController = useNavController()
@@ -295,6 +371,7 @@ fun <T> T.useBackPressedCallback(
             }
         }
     }
+    useEffect(*values, isEnabled) { listenerRef.current?.isEnabled = isEnabled }
     useDestroyEffect {
         listenerRef.current?.remove()
     }
@@ -328,9 +405,16 @@ fun <T> T.useBottomSheetBackPressedCallback(
 }
 
 fun <T> T.useUnsavedChangesPrompt(hasChanges: Boolean) where T : Fragment, T : ReactiveComponent {
+    useUnsavedChangesPrompt(hasChanges) { hasChanges }
+}
+
+fun <T> T.useUnsavedChangesPrompt(
+    vararg values: Any?,
+    hasChanges: () -> Boolean
+) where T : Fragment, T : ReactiveComponent {
     val activity = useActivity() as? FragmentActivity
-    useBackPressedCallback(hasChanges, activity) {
-        if (hasChanges && activity != null) {
+    useBackPressedCallback(*values, activity) {
+        if (activity != null && hasChanges()) {
             CustomUiUtils.confirmDiscardChanges(activity) {
                 remove()
                 activity.onBackPressedDispatcher.onBackPressed()
@@ -619,7 +703,7 @@ fun ReactiveComponent.useResumeEffect(vararg values: Any?, action: () -> Unit) {
 }
 
 
-fun <T : Any, V> ReactiveComponent.useLiveData(
+fun <T, V> ReactiveComponent.useLiveData(
     data: LiveData<T>,
     default: V,
     mapper: (T) -> V
@@ -636,7 +720,7 @@ fun <T : Any, V> ReactiveComponent.useLiveData(
     return state
 }
 
-fun <T : Any, V> ReactiveComponent.useLiveData(
+fun <T, V> ReactiveComponent.useLiveData(
     data: LiveData<T>,
     mapper: (T) -> V?
 ): V? {

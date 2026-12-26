@@ -146,6 +146,8 @@
     <string name="today">Today</string>
     <string name="tomorrow">Tomorrow</string>
     <string name="yesterday">Yesterday</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
     <string name="sunrise_label">Sunrise</string>
     <string name="sunset_label">Sunset</string>
     <string name="new_moon">New moon</string>
@@ -2198,4 +2200,8 @@
     <string name="navigation_remaining_loss">Remaining loss</string>
     <!-- %s is the time of arrival (ex. 5:00 PM) -->
     <string name="navigation_arrive_format">Arrive %s</string>
+    <string name="back_to_now">Back to now</string>
+    <string name="close">Close</string>
+    <string name="retry">Retry</string>
+    <string name="no_gps_signal_using_last_location">No GPS signal, using your last known location</string>
 </resources>
