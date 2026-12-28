@@ -8,6 +8,8 @@ import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.tools.paths.infrastructure.BacktrackAutomations
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.shared.sensors.speedometer.BacktrackSpeedometer
+import java.util.concurrent.atomic.AtomicReference
 import com.kylecorry.trail_sense.shared.automations.AutomationRepo
 import com.kylecorry.trail_sense.shared.io.GpxIOService
 import com.kylecorry.trail_sense.shared.io.UriPicker
@@ -71,6 +73,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.time.Instant
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
@@ -83,6 +86,47 @@ import org.junit.Assume.assumeFalse
 import org.junit.Test
 
 class ToolPathsTest : ToolTestBase(Tools.PATHS, Coordinate(42.03, -71.97)) {
+
+    @Test
+    fun speedometerFollowsNewSessionAndPublishesExpiry() = runBlocking {
+        val context = TestUtils.context
+        val service = PathService.getInstance(context)
+        val sensor = BacktrackSpeedometer(context)
+        val speed = AtomicReference<Float>()
+        sensor.start {
+            speed.set(sensor.speed.value)
+            true
+        }
+        try {
+            waitFor { assertEquals(0f, speed.get()) }
+            val interval = UserPreferences(context).paths.backtrackRecordFrequency
+            val last = Instant.now().minus(interval.multipliedBy(2)).minusSeconds(27)
+            service.addBacktrackPoint(PathPoint(0, 0, Coordinate(42.0, -71.0), time = last.minusSeconds(60)))
+            service.addBacktrackPoint(PathPoint(0, 0, Coordinate(42.01, -71.0), time = last))
+            waitFor { assertTrue(speed.get() > 0f) }
+            waitFor(6000) { assertEquals(0f, speed.get()) }
+        } finally {
+            sensor.stop(null)
+            service.endBacktrackPath()
+        }
+    }
+
+    @Test
+    fun activeMergeRetainsConcurrentPointAndFollowsSession() = runBlocking {
+        val service = PathService.getInstance(TestUtils.context)
+        val other = TestData.addPath("Other", emptyList())
+        val first = PathPoint(0, 0, Coordinate(42.0, -71.0), time = Instant.now())
+        val second = first.copy(coordinate = Coordinate(42.01, -71.0), time = first.time?.plusSeconds(10))
+        service.addBacktrackPoint(first)
+        val active = requireNotNull(service.getBacktrackPathId())
+        val merge = async { service.mergePaths(other, active) }
+        service.addBacktrackPoint(second)
+        val merged = merge.await()
+        assertEquals(merged, service.getBacktrackPathId())
+        assertEquals(listOf(first.coordinate, second.coordinate), service.getWaypoints(merged).map { it.coordinate })
+        service.endBacktrackPath()
+        assertNull(service.getBacktrackPathId())
+    }
 
     @Test
     fun navigationStartsAndStopsBacktrack() = runBlocking {
@@ -292,9 +336,9 @@ class ToolPathsTest : ToolTestBase(Tools.PATHS, Coordinate(42.03, -71.97)) {
         waitFor { assertEquals("Test Path", runBlocking { service.getPath(id) }!!.name) }
         assertFalse(runBlocking { service.getPath(id) }!!.temporary)
 
-        click(ListItem.trailingIconButton)
+        clickListItemMenu("Test Path", string(R.string.hide))
         waitFor { assertFalse(runBlocking { service.getPath(id) }!!.style.visible) }
-        click(ListItem.trailingIconButton)
+        clickListItemMenu("Test Path", string(R.string.show))
         waitFor { assertTrue(runBlocking { service.getPath(id) }!!.style.visible) }
     }
 
@@ -751,6 +795,33 @@ class ToolPathsTest : ToolTestBase(Tools.PATHS, Coordinate(42.03, -71.97)) {
         doesNotHaveText("Durfee Short")
         hasText("Mansfield")
         hasText("Sprague")
+    }
+
+    @Test
+    @ManualLaunch
+    fun groupsIncludeNestedPathsInCountsAndSortOrder() {
+        assumeFalse(isStagingBuild)
+        relaunchTool {
+            val group = TestData.addPathGroup("Trips")
+            val nested = TestData.addPathGroup("Day Hikes", group)
+            TestData.addPathFromGpx("Durfee Short", "paths/durfee short.gpx", nested)
+            TestData.addPathFromGpx("Sprague", "paths/sprague.gpx")
+            TestData.addPathFromGpx("Mansfield", "paths/mount mansfield.gpx", group)
+            TestData.addPathGroup("Empty")
+        }
+
+        hasTitlesInOrder("Trips", "Sprague", "Empty")
+        hasText("2 paths")
+
+        sortBy(string(R.string.most_recent), string(R.string.longest))
+        hasTitlesInOrder("Trips", "Sprague", "Empty")
+
+        sortBy(string(R.string.longest), string(R.string.shortest))
+        hasTitlesInOrder("Trips", "Sprague", "Empty")
+
+        click("Trips")
+        hasTitlesInOrder("Day Hikes", "Mansfield")
+        hasText("1 path")
     }
 
     private fun sortBy(current: String, new: String) {
