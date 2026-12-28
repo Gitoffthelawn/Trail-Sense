@@ -36,8 +36,10 @@ class BackupServiceTest {
 
     @Test
     fun restoreTruncatedBackupThrowsInvalidBackup() {
-        // Without an app version file, a zip that somehow passes listing fails as a newer backup and never restores
         ZipOutputStream(file.outputStream()).use {
+            it.putNextEntry(ZipEntry("files/app-version-1.txt"))
+            it.putNextEntry(ZipEntry("shared_prefs/${context.packageName}_preferences.xml"))
+            it.write("<map />".toByteArray())
             it.putNextEntry(ZipEntry("files/a.txt"))
             it.write("a".toByteArray())
             it.closeEntry()
@@ -50,6 +52,59 @@ class BackupServiceTest {
         val service = BackupService(context)
         assertThrows(BackupService.InvalidBackupException::class.java) {
             runBlocking { service.restore(Uri.fromFile(file)) }
+        }
+    }
+
+    @Test
+    fun restoreFileThatIsNotABackupThrowsInvalidBackup() {
+        val service = BackupService(context)
+        file.writeText("not a zip")
+        assertThrows(BackupService.InvalidBackupException::class.java) {
+            runBlocking { service.restore(Uri.fromFile(file)) }
+        }
+
+        ZipOutputStream(file.outputStream()).use {
+            it.putNextEntry(ZipEntry("photos/a.txt"))
+        }
+        assertThrows(BackupService.InvalidBackupException::class.java) {
+            runBlocking { service.restore(Uri.fromFile(file)) }
+        }
+    }
+
+    @Test
+    fun restoreBackupFromNewerVersionThrowsNewerBackup() {
+        ZipOutputStream(file.outputStream()).use {
+            it.putNextEntry(ZipEntry("files/app-version-999999.txt"))
+            it.putNextEntry(ZipEntry("shared_prefs/${context.packageName}_preferences.xml"))
+            it.write("<map />".toByteArray())
+        }
+
+        assertThrows(BackupService.NewerBackupException::class.java) {
+            runBlocking { BackupService(context).restore(Uri.fromFile(file)) }
+        }
+    }
+
+    @Test
+    fun extractionFailureKeepsPreferencesAndFiles() {
+        val preferences = AppData.getSharedPrefsDirectory(context).apply { mkdirs() }
+        val marker = File.createTempFile("restore", ".xml", preferences)
+        try {
+            ZipOutputStream(file.outputStream()).use { zip ->
+                zip.putNextEntry(ZipEntry("files/app-version-1.txt"))
+                zip.putNextEntry(ZipEntry("shared_prefs/${context.packageName}_preferences.xml"))
+                zip.write("<map />".toByteArray())
+                zip.putNextEntry(ZipEntry("files/${largeFile.name}"))
+                zip.write(1)
+                zip.putNextEntry(ZipEntry("files/${largeFile.name}/child"))
+                zip.write(2)
+            }
+            assertThrows(BackupService.InvalidBackupException::class.java) {
+                runBlocking { BackupService(context).restore(Uri.fromFile(file)) }
+            }
+            assertTrue(marker.exists())
+            assertFalse(largeFile.exists())
+        } finally {
+            marker.delete()
         }
     }
 
@@ -99,6 +154,21 @@ class BackupServiceTest {
         } finally {
             directory.deleteRecursively()
         }
+    }
+
+    @Test
+    fun restoresBackupCreatedByTheApp() = runBlocking {
+        val service = BackupService(context)
+        largeFile.writeText("backed up")
+        assertTrue(service.backup(Uri.fromFile(file)))
+        largeFile.writeText("changed")
+
+        service.restore(Uri.fromFile(file))
+
+        assertTrue(largeFile.readText() == "backed up")
+        assertFalse(context.filesDir.parentFile!!.listFiles().orEmpty().any {
+            it.name.startsWith("app-version-")
+        })
     }
 
     @Test
