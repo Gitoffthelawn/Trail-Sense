@@ -14,13 +14,10 @@ import com.kylecorry.andromeda.core.system.Resources
 import com.kylecorry.andromeda.core.units.PixelCoordinate
 import com.kylecorry.andromeda.geojson.GeoJsonFeature
 import com.kylecorry.andromeda.geojson.GeoJsonLineString
-import com.kylecorry.andromeda.geojson.GeoJsonPosition
 import com.kylecorry.luna.concurrency.onDefault
 import com.kylecorry.sol.math.MathExtensions.toDegrees
 import com.kylecorry.sol.math.trigonometry.Trigonometry.deltaAngle
-import com.kylecorry.sol.math.filters.RDPFilter
 import com.kylecorry.sol.math.geometry.Geometry
-import com.kylecorry.sol.math.geometry.Line
 import com.kylecorry.sol.math.geometry.Rectangle
 import com.kylecorry.sol.science.geology.CoordinateBounds
 import com.kylecorry.sol.units.Coordinate
@@ -35,7 +32,6 @@ import com.kylecorry.trail_sense.shared.extensions.getStrokeWeight
 import com.kylecorry.trail_sense.shared.extensions.isClickable
 import com.kylecorry.trail_sense.shared.map_layers.ui.layers.IMapView
 import com.kylecorry.trail_sense.shared.map_layers.ui.layers.IMapViewProjection
-import com.kylecorry.trail_sense.shared.toVector2
 import com.kylecorry.trail_sense.tools.paths.domain.LineStyle
 import com.kylecorry.trail_sense.tools.paths.ui.PathBackgroundColor
 import com.kylecorry.trail_sense.tools.paths.ui.drawing.PathLineDrawerFactory
@@ -76,11 +72,7 @@ class GeoJsonLineStringRenderer : FeatureRenderer() {
         path: Path,
         bounds: Rectangle
     ): FloatArray {
-        val segments = mutableListOf<Float>()
-
-        clipper.clip(pixels, bounds, segments)
-
-        val segmentArray = segments.toFloatArray()
+        val segmentArray = clipper.clipPaths(listOf(pixels), bounds)
         path.reset()
         if (segmentArray.isEmpty()) {
             return segmentArray
@@ -141,18 +133,6 @@ class GeoJsonLineStringRenderer : FeatureRenderer() {
         return features.filter { it.geometry is GeoJsonLineString }
     }
 
-    private fun simplify(
-        line: List<GeoJsonPosition>,
-        projection: IMapViewProjection,
-        tolerance: Float
-    ): List<Coordinate> {
-        val pixels = line.map { projection.toPixels(it.coordinate).toVector2(0f) }
-        val filter = RDPFilter<Int>(tolerance) { point, start, end ->
-            Geometry.pointLineDistance(pixels[point], Line(pixels[start], pixels[end]))
-        }
-        return filter.filter(line.indices.toList()).map { line[it].coordinate }
-    }
-
     private suspend fun renderFeaturesInBackground(
         context: Context,
         viewBounds: Rectangle,
@@ -169,10 +149,11 @@ class GeoJsonLineStringRenderer : FeatureRenderer() {
             viewBounds.bottom - margin
         )
 
-        val projectedNW = projection.toPixels(bounds.northWest)
-        val projectedNE = projection.toPixels(bounds.northEast)
-        val projectedSE = projection.toPixels(bounds.southEast)
-        val projectedSW = projection.toPixels(bounds.southWest)
+        val referenceBounds = bounds.renderReferenceBounds(projection.center.longitude)
+        val projectedNW = projection.toPixels(referenceBounds.northWest)
+        val projectedNE = projection.toPixels(referenceBounds.northEast)
+        val projectedSE = projection.toPixels(referenceBounds.southEast)
+        val projectedSW = projection.toPixels(referenceBounds.southWest)
 
         val projectedCorners = floatArrayOf(
             projectedNW.x, projectedNW.y,
@@ -201,7 +182,8 @@ class GeoJsonLineStringRenderer : FeatureRenderer() {
                 return@mapNotNull null
             }
 
-            val simplified = simplifiedLines[geometry] ?: simplify(line, projection, simplificationTolerance)
+            val simplified = simplifiedLines[geometry]
+                ?: LineSimplifier.simplify(line, projection, simplificationTolerance, geometryBounds)
             nextSimplifiedLines[geometry] = simplified
             val pixelPoints = simplified.map { coordinate -> projection.toPixels(coordinate) }
             val path = pathPool.get()
@@ -221,7 +203,7 @@ class GeoJsonLineStringRenderer : FeatureRenderer() {
                 (it.getStrokeWeight()
                     ?: DEFAULT_LINE_STRING_STROKE_WEIGHT_DP) / DEFAULT_LINE_STRING_STROKE_WEIGHT_DP,
                 path,
-                bounds,
+                referenceBounds,
                 projectedCorners,
                 simplified
             )
@@ -230,8 +212,12 @@ class GeoJsonLineStringRenderer : FeatureRenderer() {
         simplifiedLines = nextSimplifiedLines
 
         val zoomLevel = projection.zoom.roundToInt()
-        val namedPaths = precomputed.filter { it.name != null }
-        if (shouldRenderLabels && zoomLevel >= MIN_LABEL_ZOOM && namedPaths.isNotEmpty()) {
+        val namedPaths = if (shouldRenderLabels && zoomLevel >= MIN_LABEL_ZOOM) {
+            precomputed.filter { it.name != null }
+        } else {
+            emptyList()
+        }
+        if (namedPaths.isNotEmpty()) {
             val labels = LineLabelPlacer.getLabels(namedPaths.map { it.coordinates }, bounds, zoomLevel)
             namedPaths.zip(labels).forEach { (path, pathLabels) ->
                 path.labelPlacements = pathLabels.map {
