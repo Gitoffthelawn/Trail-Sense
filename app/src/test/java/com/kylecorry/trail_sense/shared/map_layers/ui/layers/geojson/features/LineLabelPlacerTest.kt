@@ -18,16 +18,18 @@ class LineLabelPlacerTest {
         "-33.9, 151.2",
         "75, -71.06"
     )
-    fun labelsStayInPlaceWhenPanning(latitude: Double, longitude: Double) {
+    fun `labels stay in place when panning`(latitude: Double, longitude: Double) {
         val lines = getWindingLines(latitude, longitude)
         val radius = 0.04
         val start = LineLabelPlacer.getLabels(lines, around(latitude, longitude, radius), 14)
+        assertEquals(lines.size, start.size)
         assertTrue(start.sumOf { it.size } > 5)
 
         for (step in 1..10) {
             val offset = radius * step / 47
             val view = around(latitude + offset, longitude + offset, radius)
             val moved = LineLabelPlacer.getLabels(lines, view, 14)
+            assertEquals(lines.size, moved.size)
             start.zip(moved).forEach { (before, after) ->
                 before.filter { view.contains(it.location) }.forEach { label ->
                     assertTrue(after.any { it.location.distanceTo(label.location) < 1f })
@@ -37,7 +39,7 @@ class LineLabelPlacerTest {
     }
 
     @Test
-    fun placesLabelsOnTheLine() {
+    fun `places labels on the line`() {
         val line = listOf(Coordinate(42.0, -71.03), Coordinate(43.0, -71.03))
         val labels = LineLabelPlacer.getLabels(listOf(line), around(42.5, -71.0, 0.05), 14).first()
 
@@ -49,7 +51,7 @@ class LineLabelPlacerTest {
     }
 
     @Test
-    fun skipsLabelsThatOverlap() {
+    fun `skips labels that overlap`() {
         val lines = (0 until 20).map {
             listOf(Coordinate(42.0, -71.0 + it * 0.0002), Coordinate(43.0, -71.0 + it * 0.0002))
         }
@@ -59,7 +61,7 @@ class LineLabelPlacerTest {
     }
 
     @Test
-    fun labelsOnlyTheVisibleSideOfAnAntimeridianCrossing() {
+    fun `labels only the visible side of an antimeridian crossing`() {
         val line = listOf(Coordinate(0.0, 179.9), Coordinate(0.0, -179.9))
         val lines = listOf(line)
         val visible = LineLabelPlacer.getLabels(lines, around(0.0, 180.0, 0.05), 14).single()
